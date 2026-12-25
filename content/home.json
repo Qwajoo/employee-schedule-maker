@@ -14,71 +14,49 @@
     {
       "id": "tool-support",
       "title": "What the free tool does",
-      "body": "The free tier is the whole scheduling job for a small team: build, check and export one week's schedule without an account.",
+      "body": "The free tier is the whole scheduling job for a small team, and it all runs on your device: one staff list box, a Generate button, and a checked schedule with the numbers that matter. No account, nothing uploaded, nothing installed.",
       "items": [
         {
-          "title": "Auto scheduling in one click",
-          "body": "The solver assigns your staff to every required shift from their availability. It is deterministic: the same staff, availability and shifts always produce the same schedule, so you can rerun and compare without surprises."
+          "title": "Auto-fills every shift",
+          "body": "Set one or two shifts per day and the solver assigns a person to each slot across Monday–Sunday, respecting days off and the weekly hours cap."
         },
         {
-          "title": "Conflict check before you publish",
-          "body": "Every slot is checked for double-booking and availability conflicts. Problems are flagged on the schedule itself, so a shift nobody can cover never reaches your staff quietly."
+          "title": "Checks the result",
+          "body": "The result carries a checks line — Conflicts, Overtime and Unfilled shifts — so you know the week is coverable before you print it."
         },
         {
-          "title": "Overtime and labor cost checks",
-          "body": "Hours are totaled per person against the max-hours limits you set, and the panel shows the estimated labor cost of the week as you adjust it."
+          "title": "Totals hours and labor cost",
+          "body": "Each person's shifts are summed into weekly hours and, with your hourly rate entered, dollar cost, with team totals underneath."
         },
         {
-          "title": "A weekly schedule your team can read",
-          "body": "The result is a weekly schedule laid out by day and shift. 12 hour shifts, split shifts and weekend patterns enter like any other shift; availability constraints keep nights and weekends with the staff who agreed to them."
+          "title": "Prints the week",
+          "body": "A print-friendly view puts the grid and the totals on paper. The free tier's print and PDF carry a small watermark; Pro removes it."
         },
         {
-          "title": "Export the finished week",
-          "body": "Download the schedule as a watermarked PDF or print it for the break-room wall. Excel export, CSV and .ics calendar files, watermark-free, come with Pro."
+          "title": "Stays private and free",
+          "body": "Free covers up to 5 staff on a one-week schedule. Your staff list never leaves the browser, so there is nothing to sign up for."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "From a blank page to a checked, exportable schedule in five steps.",
-      "steps": [
-        {
-          "title": "Add your staff",
-          "body": "List each person with their role. Roles make it easier to match the right people to the right shifts."
-        },
-        {
-          "title": "Set availability constraints",
-          "body": "Mark when each person cannot work: school hours, a second job, weekend limits. These are the rules the solver obeys."
-        },
-        {
-          "title": "List the shifts to fill",
-          "body": "For the week, enter each shift you need covered, its times and the skills or roles it requires."
-        },
-        {
-          "title": "Run auto scheduling",
-          "body": "One click fills every shift, respects every availability constraint, and stays inside each person's max hours."
-        },
-        {
-          "title": "Review the checks, then export",
-          "body": "Walk the flags, fix what needs a human decision, then export the watermarked PDF or print it. If a check flags something the solver should have caught, tell us on the [contact page](/contact/)."
-        }
-      ]
+      "body": "From a staff list to a checked, printable schedule in five steps."
     },
     {
       "id": "start-now",
       "title": "Start with this week's schedule",
-      "body": "Your next weekly schedule is one click away, and it stays on your device."
+      "body": "The tool above is pre-filled with a five-person sample team. Press Generate to see the solver work, then replace the list with your own staff and run it again — everything happens on your device."
     }
   ],
   "faq": [
     {
       "question": "What is an employee schedule maker?",
-      "answer": "A tool that turns a staff list, their availability and a list of required shifts into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver fills every shift, checks for conflicts and overtime, and gives you a weekly schedule to export — free, with no sign-up."
+      "answer": "A tool that turns a staff list and their availability into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver assigns every shift, checks for conflicts and overtime, and gives you a weekly schedule with hours and cost per person — free, with no sign-up."
     },
     {
       "question": "Which shift patterns can it handle?",
-      "answer": "Any shift you can write down: 12 hour shifts, split shifts, early-and-late rotations, weekend-only patterns. You enter each shift once with its times, and availability constraints keep each pattern with the people who can actually work it."
+      "answer": "One or two shifts per day, across the Monday–Sunday week. Days-off notes in the staff list (for example “Ben | cook | Sat, Sun”) create weekend-only, weekday-only, part-time and early/late rotation patterns; the solver keeps each person inside their availability and the weekly hours cap you set."
     },
     {
       "question": "Is my staff information uploaded anywhere?",
@@ -86,11 +64,11 @@
     },
     {
       "question": "Who is this built for?",
-      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff — a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher — who needs a fair, conflict-free schedule without spreadsheets."
+      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff — a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher — who needs a fair, conflict-free schedule without spreadsheets. The free tier covers up to 5 staff on a one-week schedule."
     },
     {
       "question": "What happens when my team grows past the free limits?",
-      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free exports and labor-cost reports. It starts with a 14-day free trial, then $9 a month, cancel anytime — refund details are on the [refund page](/refund/)."
+      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free PDF, Excel, CSV and .ics exports and labor-cost reports. It starts with a 14-day free trial, then $9 a month, cancel anytime — refund details are on the [refund page](/refund/)."
     }
   ],
   "schema": {

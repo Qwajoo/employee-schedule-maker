@@ -47,14 +47,6 @@ export default function HomePage() {
             lead={inline(howItWorks.body)}
             band
           >
-            <ol className="esm-steps">
-              {(howItWorks.steps as Step[]).map((step) => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong>
-                  <p>{inline(step.body)}</p>
-                </li>
-              ))}
-            </ol>
           </Section>
         ) : null}
 

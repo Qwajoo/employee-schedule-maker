@@ -178,7 +178,8 @@ export default function ScheduleTool({ strings: t }: Props) {
               </tbody>
             </table>
           </div>
-          <table className="esm-hours">
+          <div className="ss-scroll">
+            <table className="esm-hours">
             <caption className="esm-hours-caption">{t.hoursHeading}</caption>
             <thead>
               <tr>
@@ -200,7 +201,8 @@ export default function ScheduleTool({ strings: t }: Props) {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
           <div className="esm-export-row">
             <button type="button" className="esm-btn-secondary" onClick={() => window.print()}>
               {t.printExport}
