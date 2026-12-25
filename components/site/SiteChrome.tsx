@@ -30,6 +30,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
   return (
     <header className="esm-header" style={{ position: "relative" }}>
       <SiteEvents />
+      <a className="esm-skip-link" href="#main">Skip to main content</a>
       <div className="esm-header-inner">
         <a className="esm-brand" href="/" aria-label={`${brand} home`}>
           {config.brandLogo

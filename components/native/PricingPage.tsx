@@ -58,7 +58,7 @@ export default function PricingPage() {
               billing="year"
               features={[proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon — not on sale yet</span>
+                <span className="esm-plan-soon">Checkout opens after the app-store review — the monthly plan goes on sale first</span>
               }
             />
           </Plans>

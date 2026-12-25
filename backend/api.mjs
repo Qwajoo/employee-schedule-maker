@@ -43,8 +43,11 @@ export async function handleContact(request, env) {
     if (await rateLimited(env.DB, `contact:${ip}`, 5, 3600_000)) {
       return json({ error: "rate_limited", detail: "Too many messages from this address this hour. Please try again later." }, 429);
     }
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (email, message, created_at) VALUES (?, ?, ?)")
-      .bind(email, message, Date.now()).run();
+    const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    const path = new URL(request.url).pathname;
+    const payload = JSON.stringify({ name: String(body?.name ?? "").trim().slice(0, 200), email, message, created_at: Date.now() });
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, email, message, payload, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, path, email, message, payload, Date.now()).run();
     return json({ ok: true, stored: true });
   } catch (error) {
     console.error("contact-store-failed:", error?.message ?? error);

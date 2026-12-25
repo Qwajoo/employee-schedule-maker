@@ -19,9 +19,11 @@ CREATE TABLE IF NOT EXISTS shipsite_orders (
   created_at INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY,
+  path TEXT,
   email TEXT NOT NULL,
   message TEXT NOT NULL,
+  payload TEXT,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_contact_created ON shipsite_contact_messages(created_at);
