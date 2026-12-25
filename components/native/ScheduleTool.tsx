@@ -94,22 +94,23 @@ export default function ScheduleTool({ strings: t }: Props) {
     try {
       const dates = weekDates();
       const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
+      const row = (cells: string[]) => cells.join(",");
       const rows: string[] = [
-        ["Day", "Date", "Shift", "Time", "Name", "Role"].join(","),
+        row(["Day", "Date", "Shift", "Time", "Name", "Role"]),
         ...result.assignments.map((a) =>
-          [
+          row([
             q(DAY_NAMES[a.day]),
             q(dates[a.day].toISOString().slice(0, 10)),
             q(result.shifts[a.shiftIndex].label),
             q(result.shifts[a.shiftIndex].time),
             q(a.staffIndex !== null ? result.staff[a.staffIndex].name : "Unfilled"),
             q(a.staffIndex !== null ? result.staff[a.staffIndex].role : ""),
-          ].join(",")
+          ])
         ),
-        "",
-        ["Name", "Role", "Shifts", "Hours", "Cost"].join(","),
+        row(["", "", "", "", "", ""]),
+        row(["Name", "Role", "Shifts", "Hours", "Cost", ""]),
         ...result.hours.map((p) =>
-          [q(p.name), q(p.role), String(p.shifts), String(p.hours), p.cost.toFixed(2)].join(",")
+          row([q(p.name), q(p.role), String(p.shifts), String(p.hours), p.cost.toFixed(2), ""])
         ),
       ];
       const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });

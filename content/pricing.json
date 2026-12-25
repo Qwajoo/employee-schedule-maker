@@ -8,15 +8,13 @@
       "label": "Start the 14-day free trial",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
-      "product": "pro"
+      "note": "coming-soon"
     },
     {
       "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
+      "note": "coming-soon"
     },
     {
       "label": "Start free — no account",
