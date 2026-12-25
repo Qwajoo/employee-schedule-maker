@@ -1,12 +1,26 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { generateSchedule, sampleStaffText, type ScheduleOptions, type ScheduleResult } from "@/lib/schedule";
+import { DAY_NAMES, generateSchedule, sampleStaffText, type ScheduleOptions, type ScheduleResult } from "@/lib/schedule";
+import { schedulePdf } from "@/lib/pdf";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Props = { strings: UiStrings };
 
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+type Issue = { line: number; message: string };
+
+/** Names the offending lines instead of one generic message, so pasted prose or a typo is diagnosable. */
+function describeIssues(issues: Issue[], t: UiStrings): string {
+  const problem = (message: string) =>
+    message.startsWith("use weekday") ? t.errorBadDay : t.errorMissingName;
+  const shown = issues.slice(0, 3).map((i) =>
+    i.line > 0 ? formatMessage(t.errorLine, { line: String(i.line), problem: problem(i.message) }) : t.errorNoStaff
+  );
+  const rest = issues.length - shown.length;
+  return shown.join(" ") + (rest > 0 ? formatMessage(t.errorMore, { count: String(rest) }) : "");
+}
 
 export default function ScheduleTool({ strings: t }: Props) {
   const [text, setText] = useState(sampleStaffText());
@@ -29,7 +43,7 @@ export default function ScheduleTool({ strings: t }: Props) {
       const outcome = generateSchedule(text, options);
       if (!outcome.ok) {
         setResult(null);
-        setError(outcome.issues.some((i) => i.message.startsWith("use weekday")) ? t.errorBadDay : t.errorNoStaff);
+        setError(describeIssues(outcome.issues, t));
         setPhase("error");
         return;
       }
@@ -48,6 +62,107 @@ export default function ScheduleTool({ strings: t }: Props) {
     setPhase("idle");
   }
 
+  function downloadPdf() {
+    if (!result) return;
+    try {
+      const blob = schedulePdf(result, t.printWatermark);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "team-schedule.pdf";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch {
+      setError(t.pdfError);
+      setPhase("error");
+    }
+  }
+
+  /** The Monday of the current week, so exports carry real dates. */
+  function weekDates(): Date[] {
+    const now = new Date();
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    return Array.from({ length: 7 }, (_, d) => {
+      const day = new Date(monday);
+      day.setDate(monday.getDate() + d);
+      return day;
+    });
+  }
+
+  function downloadCsv() {
+    if (!result) return;
+    try {
+      const dates = weekDates();
+      const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
+      const rows: string[] = [
+        ["Day", "Date", "Shift", "Time", "Name", "Role"].join(","),
+        ...result.assignments.map((a) =>
+          [
+            q(DAY_NAMES[a.day]),
+            q(dates[a.day].toISOString().slice(0, 10)),
+            q(result.shifts[a.shiftIndex].label),
+            q(result.shifts[a.shiftIndex].time),
+            q(a.staffIndex !== null ? result.staff[a.staffIndex].name : "Unfilled"),
+            q(a.staffIndex !== null ? result.staff[a.staffIndex].role : ""),
+          ].join(",")
+        ),
+        "",
+        ["Name", "Role", "Shifts", "Hours", "Cost"].join(","),
+        ...result.hours.map((p) =>
+          [q(p.name), q(p.role), String(p.shifts), String(p.hours), p.cost.toFixed(2)].join(",")
+        ),
+      ];
+      const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "team-schedule.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch {
+      setError(t.exportError);
+      setPhase("error");
+    }
+  }
+
+  function downloadIcs() {
+    if (!result) return;
+    try {
+      const dates = weekDates();
+      const pad = (n: number) => String(n).padStart(2, "0");
+      const stamp = () => new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      const lines: string[] = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Employee Schedule Maker//EN"];
+      for (const a of result.assignments) {
+        const shift = result.shifts[a.shiftIndex];
+        const [start, end] = shift.time.split("–").map((s) => s.trim());
+        if (!start || !end) continue;
+        const d = dates[a.day];
+        const dateKey = (hm: string) =>
+          `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(Number(hm.split(":")[0]))}${pad(Number(hm.split(":")[1]))}00`;
+        const person = a.staffIndex !== null ? result.staff[a.staffIndex] : null;
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:esm-${stamp()}-${a.day}-${a.shiftIndex}@employeeschedulemaker.app`,
+          `DTSTAMP:${stamp()}`,
+          `DTSTART:${dateKey(start)}`,
+          `DTEND:${dateKey(end)}`,
+          `SUMMARY:${person ? `${person.name} — ${shift.label}` : `Unfilled — ${shift.label}`}`,
+          `DESCRIPTION:${person ? person.role : "No one assigned"} (${shift.time})`,
+          "END:VEVENT"
+        );
+      }
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "team-schedule.ics";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch {
+      setError(t.exportError);
+      setPhase("error");
+    }
+  }
+
   const grid = result
     ? result.days.map((_, day) => result.assignments.filter((a) => a.day === day).sort((a, b) => a.shiftIndex - b.shiftIndex))
     : null;
@@ -64,6 +179,7 @@ export default function ScheduleTool({ strings: t }: Props) {
         {t.toolTitle}
       </label>
       <p id="esm-hint" className="esm-tool-hint">{t.toolHint}</p>
+      <p className="esm-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
       <textarea
         id="esmstaff"
         className="esm-textarea"
@@ -127,8 +243,8 @@ export default function ScheduleTool({ strings: t }: Props) {
             {phase === "working" ? t.generating : ready ? t.generateReady : t.generateNotReady}
           </button>
         </span>
-        <button type="button" className="esm-btn-quiet" onClick={reset}>
-          {t.resetToSample}
+        <button type="button" className="esm-btn-quiet" data-shipsite-example onClick={reset}>
+          {t.exampleButton}
         </button>
       </div>
 
@@ -204,10 +320,16 @@ export default function ScheduleTool({ strings: t }: Props) {
             </table>
           </div>
           <div className="esm-export-row">
-            <button type="button" className="esm-btn-secondary" onClick={() => window.print()}>
+            <button type="button" className="esm-btn-secondary" onClick={downloadPdf}>
               {t.printExport}
             </button>
-            <span className="esm-export-note">Watermarked on the free plan — Pro prints clean.</span>
+            <button type="button" className="esm-btn-secondary" onClick={downloadCsv}>
+              {t.csvExport}
+            </button>
+            <button type="button" className="esm-btn-secondary" onClick={downloadIcs}>
+              {t.icsExport}
+            </button>
+            <span className="esm-export-note">{t.printNote}</span>
           </div>
           <p className="esm-print-watermark" aria-hidden="true">{t.printWatermark}</p>
         </div>

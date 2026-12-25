@@ -477,6 +477,11 @@ a:hover { color: var(--accent-strong); }
 }
 
 /* Free-tier watermarked print/PDF export */
+.esm-example-credit {
+  font-size: 0.8rem;
+  color: var(--esm-ink-soft, #5b6779);
+  margin: -0.35rem 0 0.4rem;
+}
 .esm-export-row {
   display: flex;
   align-items: center;
