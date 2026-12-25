@@ -1,0 +1,67 @@
+{
+  "title": "Employee Schedule Maker Pro – Auto-Scheduling for Larger Teams",
+  "description": "Employee Schedule Maker Pro: auto-scheduling for teams up to 50 staff, real-time hours, overtime and labor-cost totals, and PDF, Excel, CSV and .ics export.",
+  "h1": "Employee Schedule Maker Pro",
+  "heroText": "The same browser-local scheduling tool from the [home page](/), presented for larger teams. One-click auto-scheduling, live conflict and overtime checks, labor-cost totals and clean exports. The free tier works out of the box for up to 5 staff and one week; the 5-person, one-week cap lifts once a Pro plan is active — exactly as stated on the [pricing page](/pricing/). The tool is on this page: try it below with the sample team.",
+  "ctas": [
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool, ready for your team",
+      "body": "This is the working scheduler, right here on the page. It loads with a pre-filled sample team so you can see a real schedule immediately — no sign-up. Enter your own staff with roles, availability and days-off constraints, or press Generate on the sample to watch the solver work. When a Pro plan is active, the free tier's 5-person, one-week cap is lifted and you can schedule up to 50 staff across up to 52 weeks ahead, as the [pricing page](/pricing/) states it."
+    },
+    {
+      "id": "auto-scheduling",
+      "title": "One-click auto-scheduling for larger teams",
+      "body": "Add up to 50 staff with their roles, availability and days-off constraints, then press Generate. The deterministic solver fills the whole weekly schedule automatically, respecting every constraint you entered. Manual grid-filling is only for fine-tuning the result — drag a shift to another person and the schedule updates. The solver is deterministic: the same inputs produce the same schedule, so you can trust and reproduce the result."
+    },
+    {
+      "id": "checks",
+      "title": "Conflicts and overtime flagged live",
+      "body": "The checks line under the schedule and the highlighted cells on the grid show conflicts, overtime and unfilled shifts as they happen. Try it now on the pre-filled sample team: the sample is deliberately set up so you can see flagged items before entering anything of your own. To fix a flag, drag the shift to another person — the check re-runs instantly."
+    },
+    {
+      "id": "totals",
+      "title": "Real-time totals per person",
+      "body": "Weekly hours are totaled for each person as the schedule stands. Enter an hourly rate and the tool adds a dollar labor cost per person, with team totals underneath. On the sample schedule these totals are already updating — change a shift and watch them move."
+    },
+    {
+      "id": "exports",
+      "title": "Export: PDF, Excel, CSV and .ics",
+      "body": "Export the finished schedule as a PDF, an Excel file, a CSV, or an .ics calendar file you can import into Google, Apple and Outlook calendars. Exports are watermark-free on an active Pro plan, per the free/Pro boundary as stated on the [pricing page](/pricing/). One honest note: the check outputs are a reference for the scheduler, not compliance advice — labor-law rules vary, so always confirm against your local requirements."
+    },
+    {
+      "id": "browser-local",
+      "title": "Runs entirely in your browser",
+      "body": "Staff names, availability and schedules never leave your device — everything is computed and stored locally in the browser. No account is needed to try the free version first; you only create one if you choose to activate Pro."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Generate your schedule now",
+      "body": "The tool is at the top of this page — press Generate on the sample team, or enter your own staff and let the solver fill the week for you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does Pro differ from the free tier?",
+      "answer": "As stated on the [pricing page](/pricing/): the free tier covers up to 5 staff scheduling one week at a time, while Pro lifts that to up to 50 staff and schedules up to 52 weeks ahead, with watermark-free PDF, Excel, CSV and .ics export and labor-cost reports."
+    },
+    {
+      "question": "Do I need an account to try the free version?",
+      "answer": "No. The free version works right here in your browser with no sign-up and no card — you only need an account if you decide to activate Pro."
+    },
+    {
+      "question": "Is my staff data uploaded to a server?",
+      "answer": "No. Staff names, availability and schedules are computed and stored entirely in your browser and never leave your device."
+    },
+    {
+      "question": "Which export formats does Pro include?",
+      "answer": "PDF, Excel, CSV and .ics calendar files that import into Google, Apple and Outlook calendars. On an active Pro plan all of these are watermark-free, per the free/Pro boundary on the [pricing page](/pricing/)."
+    }
+  ]
+}

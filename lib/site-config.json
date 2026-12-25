@@ -207,6 +207,17 @@
       "copyContractRef": "copy:83517dbbf8aedf4f72d07767c5160d0d94668e66424b53b0cbd6dbbadd5b50dc",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/employee-schedule-maker-pro/",
+      "contentKey": "employee-schedule-maker-pro",
+      "role": "landing_variant",
+      "title": "Employee Schedule Maker Pro – Auto-Scheduling for Larger Teams",
+      "description": "Employee Schedule Maker Pro: auto-scheduling for teams up to 50 staff, real-time hours, overtime and labor-cost totals, and PDF, Excel, CSV and .ics export.",
+      "index": true,
+      "navLabel": "Pro",
+      "lastModified": "2026-12-25",
+      "canonical": "/employee-schedule-maker-pro/"
     }
   ],
   "nav": [
@@ -217,6 +228,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Pro",
+      "href": "/employee-schedule-maker-pro/"
     }
   ],
   "navGroups": [],

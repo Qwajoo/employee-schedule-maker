@@ -37,6 +37,10 @@ export default function HomePage() {
                 </article>
               ))}
             </Cards>
+            <p>
+              Scheduling a larger team? See the same solver presented for bigger rosters on the{" "}
+              <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
+            </p>
           </Section>
         ) : null}
 

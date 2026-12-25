@@ -62,6 +62,10 @@ export default function PricingPage() {
               }
             />
           </Plans>
+          <p>
+            Scheduling more than 5 staff? The same tool, ready for up to 50, is on the{" "}
+            <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
+          </p>
         </Section>
 
         {comparison ? (
