@@ -1,0 +1,111 @@
+{
+  "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
+  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Export to PDF, Excel or calendar.",
+  "h1": "Employee Schedule Maker",
+  "heroText": "Paste in your staff, their availability and the shifts you need filled, and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. It is free for teams of up to 5 staff on a one-week schedule, with no sign-up. [See what Pro unlocks](/pricing/).",
+  "ctas": [
+    {
+      "label": "Make my schedule now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-support",
+      "title": "What the free tool does",
+      "body": "The free tier is the whole scheduling job for a small team: build, check and export one week's schedule without an account.",
+      "items": [
+        {
+          "title": "Auto scheduling in one click",
+          "body": "The solver assigns your staff to every required shift from their availability. It is deterministic: the same staff, availability and shifts always produce the same schedule, so you can rerun and compare without surprises."
+        },
+        {
+          "title": "Conflict check before you publish",
+          "body": "Every slot is checked for double-booking and availability conflicts. Problems are flagged on the schedule itself, so a shift nobody can cover never reaches your staff quietly."
+        },
+        {
+          "title": "Overtime and labor cost checks",
+          "body": "Hours are totaled per person against the max-hours limits you set, and the panel shows the estimated labor cost of the week as you adjust it."
+        },
+        {
+          "title": "A weekly schedule your team can read",
+          "body": "The result is a weekly schedule laid out by day and shift. 12 hour shifts, split shifts and weekend patterns enter like any other shift; availability constraints keep nights and weekends with the staff who agreed to them."
+        },
+        {
+          "title": "Export the finished week",
+          "body": "Download the schedule as a watermarked PDF or print it for the break-room wall. Excel export, CSV and .ics calendar files, watermark-free, come with Pro."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "From a blank page to a checked, exportable schedule in five steps.",
+      "steps": [
+        {
+          "title": "Add your staff",
+          "body": "List each person with their role. Roles make it easier to match the right people to the right shifts."
+        },
+        {
+          "title": "Set availability constraints",
+          "body": "Mark when each person cannot work: school hours, a second job, weekend limits. These are the rules the solver obeys."
+        },
+        {
+          "title": "List the shifts to fill",
+          "body": "For the week, enter each shift you need covered, its times and the skills or roles it requires."
+        },
+        {
+          "title": "Run auto scheduling",
+          "body": "One click fills every shift, respects every availability constraint, and stays inside each person's max hours."
+        },
+        {
+          "title": "Review the checks, then export",
+          "body": "Walk the flags, fix what needs a human decision, then export the watermarked PDF or print it. If a check flags something the solver should have caught, tell us on the [contact page](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "start-now",
+      "title": "Start with this week's schedule",
+      "body": "Your next weekly schedule is one click away, and it stays on your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an employee schedule maker?",
+      "answer": "A tool that turns a staff list, their availability and a list of required shifts into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver fills every shift, checks for conflicts and overtime, and gives you a weekly schedule to export — free, with no sign-up."
+    },
+    {
+      "question": "Which shift patterns can it handle?",
+      "answer": "Any shift you can write down: 12 hour shifts, split shifts, early-and-late rotations, weekend-only patterns. You enter each shift once with its times, and availability constraints keep each pattern with the people who can actually work it."
+    },
+    {
+      "question": "Is my staff information uploaded anywhere?",
+      "answer": "No. Scheduling runs entirely browser local, so your staff names, availability and schedules stay on your device and never reach this site's servers. Details are in the [privacy policy](/privacy/) and [terms](/terms/)."
+    },
+    {
+      "question": "Who is this built for?",
+      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff — a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher — who needs a fair, conflict-free schedule without spreadsheets."
+    },
+    {
+      "question": "What happens when my team grows past the free limits?",
+      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free exports and labor-cost reports. It starts with a 14-day free trial, then $9 a month, cancel anytime — refund details are on the [refund page](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Employee Schedule Maker",
+    "url": "https://employeeschedulemaker.app/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0",
+      "highPrice": "90",
+      "offerCount": "3"
+    }
+  }
+}

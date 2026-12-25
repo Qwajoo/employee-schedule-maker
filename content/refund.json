@@ -1,0 +1,68 @@
+{
+  "title": "Refunds and Cancellations - Employee Schedule Maker",
+  "description": "How to cancel Pro at $9 a month or $90 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
+  "h1": "Refunds and cancellations",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your subscription",
+      "body": "You can cancel Pro at any time, through the billing link in your Stripe receipt email or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for. A subscription started on the 14 days free trial and cancelled before the trial ends is never charged.",
+      "items": [
+        {
+          "title": "Monthly, $9 a month",
+          "body": "Cancelling stops the next monthly charge. Your access to up to 50 staff, 52 schedule weeks and the unwatermarked PDF export continues to the end of the current month."
+        },
+        {
+          "title": "Yearly, $90 a year",
+          "body": "Cancelling stops the next yearly charge. Access continues to the end of the year you paid for; the remaining months are not refunded automatically."
+        }
+      ]
+    },
+    {
+      "id": "asking-for-a-refund",
+      "title": "Asking for a refund",
+      "body": "If a charge went out in error, or the tool does not do what you need it to, write to us through the form on the contact page and we will make it right. Include the email address the subscription is under and what went wrong; that is all we need to find the payment with Stripe and process a refund to the same card. Requests are handled by the person who runs the site, usually within a few business days.",
+      "items": [
+        {
+          "title": "Good cases for a refund",
+          "body": "A double charge, a charge after you cancelled, or a first paid month where the auto scheduling or the labor cost report clearly failed to work for your team."
+        },
+        {
+          "title": "What refunds do not cover",
+          "body": "Periods you already used without a fault. If the tool is not what you expected within your first paid days, say so in the same message: we would rather refund you than keep a payment that did not earn itself."
+        }
+      ]
+    },
+    {
+      "id": "free-preview",
+      "title": "The free preview needs no payment",
+      "body": "Free use, up to 5 staff for one week with no sign up, takes no card and cannot cause a charge. The only way money moves is an explicit Pro checkout, so if you see a charge and never bought Pro, contact us and dispute it with your bank as well if you prefer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I stop future charges?",
+      "answer": "Cancel through the billing link in your Stripe receipt email, or send a cancellation through the form on the contact page. The next charge stops immediately and access runs to the end of what you already paid."
+    },
+    {
+      "question": "Will I lose my schedules when I cancel?",
+      "answer": "Schedules live in your browser, not in an account with us, so cancelling removes nothing from your device. Pro features such as schedules beyond 5 staff and the ICS calendar export stop when the paid period ends."
+    },
+    {
+      "question": "Who processes payments and refunds?",
+      "answer": "Payments run through Stripe. Refunds are issued by us to the card you paid with after we identify the charge, usually within a few business days of your message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellations",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Employee Schedule Maker",
+      "url": "https://employeeschedulemaker.app/"
+    }
+  }
+}

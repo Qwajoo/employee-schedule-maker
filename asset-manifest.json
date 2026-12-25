@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/staff-per-schedule.svg",
+    "/images/entities/schedule-weeks-ahead.svg",
+    "/images/entities/pdf-export.svg",
+    "/images/entities/excel-and-csv-export.svg",
+    "/images/entities/ics-calendar-file.svg",
+    "/images/entities/labor-cost-reports.svg",
+    "/images/entities/sign-up.svg"
+  ],
+  "missing": []
+}

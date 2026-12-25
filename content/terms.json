@@ -1,0 +1,59 @@
+{
+  "title": "Terms of Use - Employee Schedule Maker",
+  "description": "The rules for using Employee Schedule Maker: free browser-local scheduling, the Pro plan and its limits, fair use, and what the tool does not promise.",
+  "h1": "Terms of use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Employee Schedule Maker is a browser-based tool that builds a shift schedule for teams of up to 50 staff. You enter your staff, their roles and their availability constraints, and the auto scheduling fills your required shifts without double-booking, availability conflicts or overtime check breaches beyond the hour caps you set. Free use covers schedules of up to 5 staff for a single week, in the browser, with no sign up. Pro, at $9 a month or $90 a year, unlocks up to 50 staff and 52 schedule weeks plus unwatermarked PDF export, Excel/CSV and ICS calendar downloads and a labor cost report."
+    },
+    {
+      "id": "your-responsibilities",
+      "title": "Your responsibilities",
+      "body": "You use the schedules you make to run your own team, and you are responsible for them complying with your local employment rules, working-time laws and any agreements with your staff. The overtime check and conflict check in the tool follow the caps you enter; they are a scheduling aid, not legal advice, and a schedule the tool produces can still need a human review before you publish it.",
+      "items": [
+        {
+          "title": "Acceptable use",
+          "body": "Do not use the site to break the law, to resell access, or to attempt to disrupt or reverse engineer the service."
+        },
+        {
+          "title": "Your staff data",
+          "body": "Staff names, roles and availability constraints you enter stay on your device. You are responsible for having a lawful basis for processing that data about your employees, and for keeping your exports safe."
+        }
+      ]
+    },
+    {
+      "id": "pro-plan",
+      "title": "Pro subscriptions",
+      "body": "Pro is billed at $9 a month or $90 a year through Stripe. A new subscription starts with 14 days free, then $9 a month, and can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty, limits of liability",
+      "body": "The tool is provided as is. We aim for a correct, deterministic schedule every run, but we do not promise the service will be uninterrupted or error free, and we are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish. Nothing in these terms takes away rights you have under consumer law that cannot be waived."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the schedules commercially?",
+      "answer": "Yes. Schedules you build are yours to use for running your business, on the free tier and on Pro. Exported files carry no licence restrictions; Pro removes the watermark from the PDF export that the free preview adds."
+    },
+    {
+      "question": "What happens to my schedule if I cancel Pro?",
+      "answer": "Export what you need before the paid period ends. After it ends the tool returns to the free limits of 5 staff and one schedule week, and Pro features such as the full-year schedule and the ICS calendar download stop."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Employee Schedule Maker",
+      "url": "https://employeeschedulemaker.app/"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Contact – Employee Schedule Maker",
+  "description": "Questions about a schedule, a result that looks wrong, billing or your data — write to the team behind Employee Schedule Maker.",
+  "h1": "Contact Employee Schedule Maker",
+  "heroText": "Use the form on this page. Tell us what you were scheduling and what you expected, and we will get back to you.",
+  "ctas": [
+    {
+      "label": "Back to the schedule maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One topic per message helps us answer faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the staff list, availability and shifts you entered, and the result you expected. That is what we need to reproduce the schedule."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the shift pattern, export format or check your team needs. Requests steer what gets built next."
+        },
+        {
+          "title": "Billing and the Pro plan",
+          "body": "Trial, subscription, renewal or refund questions. Include the email you paid with."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Ask what is stored or request deletion of your account data. Schedules you never saved exist only in your browser."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cant-help-with",
+      "title": "What we cannot help with",
+      "body": "Employee Schedule Maker builds schedules; it is not a payroll, time-clock or legal service.",
+      "items": [
+        {
+          "title": "Payroll and wages",
+          "body": "We cannot process pay, calculate taxes or produce payslips from your schedule."
+        },
+        {
+          "title": "Labor-law compliance",
+          "body": "Whether a schedule meets your local labor rules is a question for a professional in your jurisdiction, not for us."
+        },
+        {
+          "title": "Time-clock records",
+          "body": "Hours actually worked are tracked by your clock-in system; we only plan the hours you assign."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact – Employee Schedule Maker",
+    "url": "https://employeeschedulemaker.app/contact/"
+  }
+}

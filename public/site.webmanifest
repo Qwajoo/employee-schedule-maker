@@ -1,0 +1,16 @@
+{
+  "name": "Employee Schedule Maker",
+  "short_name": "Employee Schedule Maker",
+  "description": "Free employee schedule maker that runs in your browser. Auto-schedule shifts for your team, check conflicts and labor cost, export PDF or Excel. No sign up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffd95a",
+  "theme_color": "#ffd95a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

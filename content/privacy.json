@@ -1,0 +1,63 @@
+{
+  "title": "Privacy Policy - Employee Schedule Maker",
+  "description": "How Employee Schedule Maker handles your staff lists and schedules: everything runs in your browser, nothing is uploaded. What payments collect.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "Employee Schedule Maker does the scheduling work in your browser. Your staff list, roles, availability constraints and every shift schedule you build are entered, solved and shown on your own device, and nothing about them is uploaded to us or to anyone else. This is why the tool works with no sign up for free use: there is no account to store anything in.",
+      "items": [
+        {
+          "title": "Schedules",
+          "body": "Shift schedules, availability constraints and staff details you enter never leave the browser tab. Closing the tab or clearing site data removes them, so keep the exports you need."
+        },
+        {
+          "title": "Exports",
+          "body": "When you export, the PDF export, Excel/CSV file or ICS calendar is produced on your device and saved straight to your downloads. We never see the file."
+        },
+        {
+          "title": "No tracking of your work",
+          "body": "The site runs no advertising scripts and no analytics on the tool pages. We do not track who schedules which shift schedule or how many staff you manage."
+        }
+      ]
+    },
+    {
+      "id": "what-we-receive",
+      "title": "What we do receive",
+      "body": "A free schedule needs nothing from you. Two things can reach us, and both are ordinary and unavoidable.",
+      "items": [
+        {
+          "title": "Payment details",
+          "body": "If you buy Pro, checkout and billing are handled by Stripe, our payment provider. Stripe receives your payment details under its own privacy policy and gives us your email address and subscription status so the paid limits (up to 50 staff, 52 schedule weeks) work after payment. We never see your card number."
+        },
+        {
+          "title": "Support messages",
+          "body": "If you write to us through the form on the contact page, we receive your message and the return address you give, and use them only to answer you."
+        }
+      ]
+    },
+    {
+      "id": "data-deletion",
+      "title": "Deleting your data",
+      "body": "Schedules and staff lists you keep in the browser are yours to delete at any time: clear this site's data in your browser settings, or simply export what you need and move on. To have your payment record or a support message removed, send a request through the form on the contact page and we will delete what we hold."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If how the site works changes in a way that affects this policy, we will update this page and change the date below. The scheduling itself stays local unless this page says otherwise."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Employee Schedule Maker",
+      "url": "https://employeeschedulemaker.app/"
+    }
+  }
+}
