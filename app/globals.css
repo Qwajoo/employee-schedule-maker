@@ -51,7 +51,7 @@ a:hover { color: var(--accent-strong); }
   border-bottom: 1.5px solid var(--line);
 }
 .esm-header-inner {
-  max-width: 1120px;
+  max-width: 1248px;
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -144,7 +144,7 @@ a:hover { color: var(--accent-strong); }
   margin-top: 64px;
 }
 .esm-footer-inner {
-  max-width: 1120px;
+  max-width: 1248px;
   margin: 0 auto;
   padding: 48px 24px 32px;
 }
@@ -179,7 +179,7 @@ a:hover { color: var(--accent-strong); }
 }
 .esm-tool {
   border: 1.5px solid var(--line-strong);
-  box-shadow: 0 4px 18px rgba(31, 43, 59, 0.10);
+  padding: 18px 22px 24px;
 }
 .esm-tool-label {
   display: block;
@@ -353,6 +353,23 @@ a:hover { color: var(--accent-strong); }
   padding: 8px 10px;
   text-align: left;
 }
+.esm-grid-shift { min-width: 120px; }
+.esm-grid-time { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+.esm-hours-caption {
+  text-align: left;
+  font-weight: 700;
+  font-family: "Anybody", "Onest", sans-serif;
+  padding: 0 0 8px;
+}
+.esm-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .esm-grid th {
   background: var(--surface);
   font-family: "Anybody", "Onest", sans-serif;
@@ -444,7 +461,48 @@ a:hover { color: var(--accent-strong); }
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-.esm-grid[data-state="success"] td.esm-shift-cell { animation: esm-fill .35s ease both; }
+.esm-result[data-state="success"] td.esm-shift-cell { animation: esm-fill .35s ease both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Free-tier watermarked print/PDF export */
+.esm-export-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.esm-export-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.esm-print-watermark {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .esm-result, .esm-result * {
+    visibility: visible;
+  }
+  .esm-result {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .esm-export-row, .esm-export-note {
+    display: none !important;
+  }
+  .esm-print-watermark {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-top: 16px;
+  }
 }

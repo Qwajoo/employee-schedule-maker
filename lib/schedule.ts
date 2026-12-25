@@ -122,8 +122,10 @@ export function generateSchedule(text: string, options: ScheduleOptions):
       let best = -1;
       for (let p = 0; p < staff.length; p++) {
         if (staff[p].daysOff.includes(day)) continue;
-        if (daysUsed[p].has(day)) continue;
-        if (best === -1 || hours[p] < hours[best]) best = p;
+        // A person who already works this day can still cover a second shift
+        // when no one else can — the cost of leaving it unfilled is higher.
+        const load = hours[p] + (daysUsed[p].has(day) ? 1000 : 0);
+        if (best === -1 || load < hours[best] + (daysUsed[best].has(day) ? 1000 : 0)) best = p;
       }
       if (best === -1) {
         assignments.push({ day, shiftIndex: s, staffIndex: null });

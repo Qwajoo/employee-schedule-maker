@@ -39,6 +39,8 @@ const primary = {
   colShifts: "Shifts",
   colHours: "Hours",
   colCost: "Est. cost",
+  printExport: "Print / Save as PDF",
+  printWatermark: "Free preview · Employee Schedule Maker",
   resetToSample: "Reset to the sample team",
   clearAll: "Clear the list",
   resultAnnounce: "Schedule generated. {conflicts} conflicts, {overtime} overtime hours, {unfilled} unfilled shifts.",

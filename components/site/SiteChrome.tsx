@@ -1,8 +1,11 @@
 // The site's own chrome: header and footer, styled in the highlighter-roster
 // system (app/globals.css). Reads the approved nav and footer groups from
 // lib/site-config.json; every page renders <SiteHeader /> and <SiteFooter />.
+"use client";
 import { Fragment } from "react";
-import siteConfig from "@/lib/site-config.json";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { SiteEvents } from "@/components/SiteEvents";
 import MobileMenu from "./MobileMenu";
 
@@ -21,18 +24,21 @@ export function BrandMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ path }: { path?: string }) {
-  const current = path ?? (typeof window === "undefined" ? "/" : window.location.pathname);
+export function SiteHeader({ config = siteConfig, currentPath }: { config?: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const current = currentPath ?? pathname ?? "/";
   return (
     <header className="esm-header" style={{ position: "relative" }}>
       <SiteEvents />
       <div className="esm-header-inner">
         <a className="esm-brand" href="/" aria-label={`${brand} home`}>
-          <BrandMark />
+          {config.brandLogo
+            ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+            : <BrandMark />}
           <span>{brand}</span>
         </a>
         <nav className="esm-nav" aria-label="Main">
-          {siteConfig.nav.map((item) => (
+          {(config.nav ?? []).map((item) => (
             <a key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>
               {item.label}
             </a>
@@ -40,24 +46,26 @@ export function SiteHeader({ path }: { path?: string }) {
         </nav>
         <span className="esm-header-spacer" />
         <a className="esm-header-cta" href="/#tool">Make a schedule</a>
-        <MobileMenu items={siteConfig.nav} />
+        <MobileMenu items={config.nav ?? []} />
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
   return (
     <footer className="esm-footer">
       <div className="esm-footer-inner">
         <div className="esm-footer-cols">
           <div>
             <a className="esm-brand" href="/" aria-label={`${brand} home`}>
-              <BrandMark />
+              {config.brandLogo
+                ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+                : <BrandMark />}
               <span>{brand}</span>
             </a>
           </div>
-          {siteConfig.footerGroups.map((group) => (
+          {(config.footerGroups ?? []).map((group) => (
             <Fragment key={group.title}>
               <div>
                 <h3>{group.title}</h3>
@@ -72,7 +80,7 @@ export function SiteFooter() {
             </Fragment>
           ))}
         </div>
-        {siteConfig.footerNote ? <p className="esm-footer-note">{siteConfig.footerNote}</p> : null}
+        {config.footerNote ? <p className="esm-footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>
   );
