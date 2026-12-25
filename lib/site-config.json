@@ -963,6 +963,7 @@
     }
   ],
   "footerNote": "Employee Schedule Maker is an independent tool, not affiliated with any scheduling platform. Schedules are built and stay in your browser; estimates such as labor cost are planning aids, not payroll or legal advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -971,7 +972,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-8Y85XGM94Z",
     "plausible": {

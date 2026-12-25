@@ -58,7 +58,10 @@ export async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let body;
   try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
-  if (!env.DB) return new Response(null, { status: 204 });
+  if (!env.DB) {
+    console.error("event-store-missing-binding: no D1 database bound (env.DB)");
+    return json({ error: "storage_unavailable", detail: "Event storage is not connected yet." }, 503);
+  }
   try {
     const props = body?.props && typeof body.props === "object"
       ? JSON.stringify({ site_version_id: body.props.site_version_id ?? env.SHIPSITE_EVENT_VERSION ?? undefined, ...body.props })

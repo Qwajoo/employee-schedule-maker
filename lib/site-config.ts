@@ -176,6 +176,15 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** Vendor measurement tags, kept current by Shipsite. Loaded in the
+   * production build only (components/AnalyticsTags.tsx). */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string } | null;
+  } | null;
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];
