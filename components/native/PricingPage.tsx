@@ -47,12 +47,7 @@ export default function PricingPage() {
               billing="month"
               features={[proItem?.body]}
               action={
-                <a
-                  className="esm-button-secondary"
-                  href="mailto:hello@employeeschedulemaker.app?subject=Pro%20plan"
-                >
-                  Ask us about Pro
-                </a>
+                <span className="esm-plan-soon">Coming soon — not on sale yet</span>
               }
             />
             <PlanCard
@@ -63,12 +58,7 @@ export default function PricingPage() {
               billing="year"
               features={[proYearItem?.body]}
               action={
-                <a
-                  className="esm-button-secondary"
-                  href="mailto:hello@employeeschedulemaker.app?subject=Pro%20plan%20(yearly)"
-                >
-                  Ask us about Pro yearly
-                </a>
+                <span className="esm-plan-soon">Coming soon — not on sale yet</span>
               }
             />
           </Plans>

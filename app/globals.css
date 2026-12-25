@@ -172,6 +172,16 @@ a:hover { color: var(--accent-strong); }
 }
 
 /* ---------- the tool card ---------- */
+.esm-plan-soon {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: var(--esm-paper-2, #F2F4F7);
+  color: var(--esm-ink-soft, #4B5A6E);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid #D8DEE6;
+}
 .esm-card {
   background: var(--surface);
   border-radius: var(--radius);
