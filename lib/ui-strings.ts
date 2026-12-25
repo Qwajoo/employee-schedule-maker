@@ -12,13 +12,42 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  toolTitle: "Your team",
+  toolHint: "One person per line: Name | role | days off. Use weekday names for days off, or — for none.",
+  staffPlaceholder: "Ada | server | —\nBen | cook | Sat, Sun",
+  staffLabel: "Your team, one person per line",
+  generateReady: "Generate Schedule",
+  generateNotReady: "Add your team first",
+  generating: "Building your schedule…",
+  optionsOpen: "More options",
+  shiftsPerDayLabel: "Shifts per day",
+  shiftsPerDayOne: "1 · Day (9:00–17:00)",
+  shiftsPerDayTwo: "2 · Opening + Closing",
+  maxHoursLabel: "Max hours per person, per week",
+  rateLabel: "Hourly rate ($)",
+  checksLine: "Conflicts: {conflicts} · Overtime: {overtime} · Unfilled shifts: {unfilled}",
+  errorNoStaff: "Add at least one team member, one per line.",
+  errorBadDay: "Use weekday names for days off — e.g. Mon, Sat or Sunday.",
+  resultHeading: "This week",
+  unfilledCell: "Unfilled",
+  hoursHeading: "Hours and estimated cost",
+  colName: "Person",
+  colRole: "Role",
+  colShifts: "Shifts",
+  colHours: "Hours",
+  colCost: "Est. cost",
+  resetToSample: "Reset to the sample team",
+  clearAll: "Clear the list",
+  resultAnnounce: "Schedule generated. {conflicts} conflicts, {overtime} overtime hours, {unfilled} unfilled shifts.",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message is saved and we will reply by email.",
+  contactStoreFailed: "Sorry, the message could not be saved. Please try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,0 +1,86 @@
+import { HeroTool, Section, Cards, Faq, Closing, inline } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import ScheduleTool from "@/components/native/ScheduleTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import homeContent from "@/content/home.json";
+
+type Item = { title: string; body: string };
+type Step = { title: string; body: string };
+type FaqEntryJson = { question: string; answer: string };
+
+export default function HomePage() {
+  const content = homeContent;
+  const section = (id: string) => content.sections.find((s) => s.id === id);
+  const toolSupport = section("tool-support");
+  const howItWorks = section("how-it-works");
+  const startNow = section("start-now");
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <HeroTool
+          id="tool"
+          title={content.h1}
+          intro={inline(content.heroText)}
+        >
+          <ScheduleTool strings={uiStringsFor("en")} />
+        </HeroTool>
+
+        {toolSupport ? (
+          <Section id={toolSupport.id} title={toolSupport.title} lead={inline(toolSupport.body)}>
+            <Cards>
+              {(toolSupport.items as Item[]).map((item) => (
+                <article key={item.title} className="esm-card">
+                  <h3>{item.title}</h3>
+                  <p>{inline(item.body)}</p>
+                </article>
+              ))}
+            </Cards>
+          </Section>
+        ) : null}
+
+        {howItWorks ? (
+          <Section
+            id={howItWorks.id}
+            title={howItWorks.title}
+            lead={inline(howItWorks.body)}
+            band
+          >
+            <ol className="esm-steps">
+              {(howItWorks.steps as Step[]).map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <p>{inline(step.body)}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        ) : null}
+
+        <Section id="questions" title="Questions people ask before they schedule">
+          <Faq
+            items={(content.faq as FaqEntryJson[]).map((entry) => ({
+              question: entry.question,
+              answer: inline(entry.answer),
+            }))}
+          />
+        </Section>
+
+        {startNow ? (
+          <Closing
+            id={startNow.id}
+            title={startNow.title}
+            line={inline(startNow.body)}
+            action={
+              <a className="esm-button-primary" href="#tool">
+                Make my schedule now
+              </a>
+            }
+          />
+        ) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
