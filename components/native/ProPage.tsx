@@ -15,13 +15,16 @@ export default function ProPage() {
   const cta = content.ctas[0];
   const faqId = "faq";
   const toolId = "tool";
+  const sections = content.sections as SectionJson[];
+  const toolSection = sections.find((section) => section.id === toolId);
+  const backToTool = sections.find((section) => section.id === "back-to-tool");
+  const middleSections = sections.filter((section) => section.id !== toolId && section.id !== "back-to-tool");
 
   return (
     <>
       <SiteHeader />
       <main id="main">
         <Section id="top" title={content.h1} level={1}>
-          <p>{inline(content.heroText)}</p>
           {cta ? (
             <p>
               <a className="esm-button-primary" href={cta.href}>
@@ -31,28 +34,17 @@ export default function ProPage() {
           ) : null}
         </Section>
 
-        {content.sections.map((section) => {
-          const body = inline((section as SectionJson).body);
-          if ((section as SectionJson).id === toolId) {
-            return (
-              <Section key={section.id} id={section.id} title={section.title} lead={body}>
-                <ScheduleTool strings={uiStringsFor("en")} />
-              </Section>
-            );
-          }
-          if ((section as SectionJson).id === "back-to-tool") {
-            return (
-              <Section key={section.id} id={section.id} title={section.title} lead={body} band>
-                <p>
-                  <a className="esm-button-primary" href={`#${toolId}`}>
-                    Back to the tool
-                  </a>
-                </p>
-              </Section>
-            );
-          }
-          return <Section key={section.id} id={section.id} title={section.title} lead={body} />;
-        })}
+        {toolSection ? (
+          <Section id={toolId} title={toolSection.title}>
+            <ScheduleTool strings={uiStringsFor("en")} />
+            <p>{inline(content.heroText)}</p>
+            <p>{inline(toolSection.body)}</p>
+          </Section>
+        ) : null}
+
+        {middleSections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)} />
+        ))}
 
         <Section id={faqId} title="Pro questions, answered">
           <Faq
@@ -62,6 +54,16 @@ export default function ProPage() {
             }))}
           />
         </Section>
+
+        {backToTool ? (
+          <Section id={backToTool.id} title={backToTool.title} lead={inline(backToTool.body)} band>
+            <p>
+              <a className="esm-button-primary" href={`#${toolId}`}>
+                Generate Schedule
+              </a>
+            </p>
+          </Section>
+        ) : null}
       </main>
       <SiteFooter />
     </>
