@@ -167,7 +167,6 @@ export function generateScheduleFromStaff(staff: StaffMember[], options: Schedul
       const candidates: number[] = [];
       for (let i = 0; i < staff.length; i++) {
         if (staff[i].daysOff.includes(day)) continue;
-        if (busy[day].has(i)) continue;
         candidates.push(i);
       }
       if (candidates.length === 0) {
@@ -175,11 +174,12 @@ export function generateScheduleFromStaff(staff: StaffMember[], options: Schedul
         unfilled++;
         continue;
       }
-      // Least loaded first; stay under the weekly cap when anyone can.
-      const within = candidates.filter((i) => assigned[i].hours + shifts[s].hours <= cap);
-      const pool = within.length > 0 ? within : candidates;
-      let best = pool[0];
-      for (const i of pool) if (assigned[i].hours < assigned[best].hours) best = i;
+      // Least loaded first, preferring people not yet working that day and
+      // staying under the weekly cap when anyone can (soft, deterministic).
+      const score = (i: number) =>
+        (busy[day].has(i) ? 1000 : 0) + (assigned[i].hours + shifts[s].hours > cap ? 100 : 0) + assigned[i].hours;
+      let best = candidates[0];
+      for (const i of candidates) if (score(i) < score(best)) best = i;
       assigned[best].hours += shifts[s].hours;
       assigned[best].shifts++;
       busy[day].add(best);
