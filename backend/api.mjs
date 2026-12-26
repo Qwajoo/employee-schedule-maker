@@ -79,11 +79,9 @@ export async function handleEvents(request, env) {
   let body;
   try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
   if (!env.DB) {
-    // Event logging is first-party, best-effort analytics: until the site's D1
-    // binding is in place, acknowledge and drop the event so the page never
-    // sees a failed network request in its console.
+    // Never silently drop events: a 204 would hide a missing D1 binding.
     console.error("event-store-missing-binding: no D1 database bound (env.DB)");
-    return new Response(null, { status: 204 });
+    return json({ error: "storage_unavailable", detail: "Event storage is not available." }, 503);
   }
   try {
     const props = body?.props && typeof body.props === "object"

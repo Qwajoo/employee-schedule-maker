@@ -42,7 +42,7 @@ export default function PricingPage() {
               name={proItem?.title}
               price="$9"
               period="per month"
-              terms="Billed $9 a month. Cancel anytime."
+              terms="Billed monthly. Cancel anytime."
               featured
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}

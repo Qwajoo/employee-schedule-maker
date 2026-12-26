@@ -49,7 +49,7 @@
   "faq": [
     {
       "question": "How does Pro differ from the free tier?",
-      "answer": "As stated on the [pricing page](/pricing/): the free tier covers up to 5 staff scheduling one week at a time, while Pro lifts that to up to 50 staff and schedules up to 52 weeks ahead, with watermark-free PDF, Excel, CSV and .ics export and labor-cost reports."
+      "answer": "As stated on the [pricing page](/pricing/): the free tier covers up to 5 staff scheduling one week at a time, while Pro lifts that to up to 50 staff and schedules up to 52 weeks ahead, with watermark-free exports and labor-cost reports."
     },
     {
       "question": "Do I need an account to try the free version?",
@@ -61,7 +61,7 @@
     },
     {
       "question": "Which export formats does Pro include?",
-      "answer": "PDF, Excel, CSV and .ics calendar files that import into Google, Apple and Outlook calendars. On an active Pro plan all of these are watermark-free, per the free/Pro boundary on the [pricing page](/pricing/)."
+      "answer": "The formats, their calendar import and the watermark rule are set out once in the Export section above; the [pricing page](/pricing/) states where the free tier ends and Pro begins."
     }
   ]
 }
