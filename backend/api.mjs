@@ -72,27 +72,61 @@ export async function handleContact(request, env) {
   }
 }
 
-// First-party funnel events from components/SiteEvents.tsx. Aggregate mode
-// (empty sid) carries no identifiers; never store sid or attempt ids.
+// First-party funnel events from the measurement kit (components/SiteEvents.tsx).
+// Aggregate mode (no sid) carries no identifiers; never store sid or attempt ids.
+// Server-only event names are refused with 400 so the page can never write them.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_expired", "payment_failed", "checkout_error",
+]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const PROP_KEY = /^[a-z][a-z0-9_]{0,39}$/;
+
 export async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let body;
-  try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_body" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return json({ error: "invalid_event_name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "reserved_event_name" }, 400);
   if (!env.DB) {
-    // Event logging is first-party, best-effort analytics: until the site's D1
-    // binding is in place, acknowledge and drop the event so the page never
-    // sees a failed network request in its console.
+    // Never acknowledge an event that was not written: without the site's own
+    // D1 binding the writer has no storage, so it answers with a failure.
     console.error("event-store-missing-binding: no D1 database bound (env.DB)");
-    return new Response(null, { status: 204 });
+    return json({ error: "storage_unavailable", detail: "Event storage is not connected yet." }, 503);
   }
+  const path = typeof body.path === "string" && body.path.length <= 512 ? body.path : "/";
+  // Session mode only: a 16-hex visit id. Aggregate mode never carries one.
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
+  let props = null;
+  if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) {
+    const clean = {};
+    for (const [key, value] of Object.entries(body.props)) {
+      if (!PROP_KEY.test(key)) continue;
+      // Aggregate mode never keeps attempt ids or a checkout reference.
+      if (!sid && (key === "attempt_id" || key === "ref" || key === "sfr" || key === "checkout_ref")) continue;
+      if (typeof value === "string") clean[key] = value.slice(0, 200);
+      else if (typeof value === "number" || typeof value === "boolean") clean[key] = value;
+    }
+    const version = body.props.site_version_id ?? env.SHIPSITE_EVENT_VERSION;
+    if (version !== undefined && version !== null) clean.site_version_id = String(version).slice(0, 100);
+    props = JSON.stringify(clean);
+  }
+  const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const now = Date.now();
   try {
-    const props = body?.props && typeof body.props === "object"
-      ? JSON.stringify({ site_version_id: body.props.site_version_id ?? env.SHIPSITE_EVENT_VERSION ?? undefined, ...body.props })
-      : null;
-    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
-      .bind(String(body?.name ?? "").slice(0, 64), String(body?.path ?? "").slice(0, 512), props, Date.now()).run();
+    const result = await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, sid, occurred_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, path, props, sid, new Date(now).toISOString(), now).run();
+    const stored = await env.DB.prepare("SELECT id FROM shipsite_events WHERE id = ?").bind(id).first();
+    if (!stored || result?.meta?.changes !== 1) {
+      console.error("event-store-unverified:", id, JSON.stringify(result?.meta ?? null));
+      return json({ error: "storage_failed" }, 500);
+    }
   } catch (error) {
     console.error("event-store-failed:", error?.message ?? error);
+    return json({ error: "storage_failed" }, 500);
   }
   return new Response(null, { status: 204 });
 }

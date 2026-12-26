@@ -33,10 +33,13 @@ CREATE TABLE IF NOT EXISTS shipsite_rate_limits (
   window_start INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS shipsite_events (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   path TEXT,
   props TEXT,
+  sid TEXT,
+  occurred_at TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_events_created ON shipsite_events(created_at);
+CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events(occurred_at);
