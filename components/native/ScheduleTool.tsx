@@ -134,11 +134,17 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
     [rows, pattern, maxHours, rate, runId],
   );
 
-  // Keep the advanced paste box in step with the rows unless the visitor is
-  // typing in it right now.
+  // Keep the paste boxes (the collapsed advanced box and the always-present
+  // #esmstaff contract input) in step with the rows unless the visitor is
+  // typing in one right now.
   useEffect(() => {
     const active = document.activeElement;
-    if (!(active instanceof HTMLTextAreaElement && active.id === "esm-staff-text")) {
+    if (
+      !(
+        active instanceof HTMLTextAreaElement &&
+        (active.id === "esm-staff-text" || active.id === "esmstaff")
+      )
+    ) {
       setPaste(staffToText(rows));
     }
   }, [rows]);
@@ -333,6 +339,25 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
       {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
       <p className="esm-note">{t.exampleCredit}</p>
 
+      {/* Staff-as-text contract input ("Name | role | days off"). Always in the
+          DOM and state-synced with the row editor and the collapsed paste box,
+          but visually hidden (screen-reader clip) so the first screen stays the
+          row editor. Paste problems are reported on the error line below. */}
+      <textarea
+        id="esmstaff"
+        name="esmstaff"
+        className="esm-sr"
+        rows={5}
+        aria-label={t.staffLabel}
+        value={paste}
+        onChange={(e) => onPasteChange(e.target.value)}
+      />
+      {pasteIssues.length > 0 ? (
+        <p className="esm-error">
+          {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
+        </p>
+      ) : null}
+
       {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
       <details className="esm-more">
         <summary>{t.optionsOpen}</summary>
@@ -378,11 +403,6 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
             />
           </label>
           <p className="esm-hint">{t.toolHint}</p>
-          {pasteIssues.length > 0 ? (
-            <p className="esm-error">
-              {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
-            </p>
-          ) : null}
         </details>
       </details>
 
