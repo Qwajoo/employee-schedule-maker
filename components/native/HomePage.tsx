@@ -1,6 +1,7 @@
 import { HeroTool, Section, Cards, Faq, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
+import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import { uiStringsFor } from "@/lib/ui-strings";
 import homeContent from "@/content/home.json";
 
@@ -37,6 +38,7 @@ export default function HomePage() {
                 </article>
               ))}
             </Cards>
+            <SectionTable table={sectionTable(toolSupport)} />
             <p>
               Scheduling a larger team? See the same solver presented for bigger rosters on the{" "}
               <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.

@@ -36,7 +36,36 @@
           "title": "Stays private and free",
           "body": "Free covers up to 5 staff on a one-week schedule. Your staff list never leaves the browser, so there is nothing to sign up for."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The free tier at a glance",
+        "columns": [
+          "What the tool does",
+          "What you get on the free tier"
+        ],
+        "rows": [
+          {
+            "label": "Auto-fills every shift",
+            "value": "Every slot Monday–Sunday covered for one or two shifts a day, respecting days off and the weekly hours cap you set."
+          },
+          {
+            "label": "Checks the result",
+            "value": "A checks line reporting Conflicts, Overtime and Unfilled shifts before you print."
+          },
+          {
+            "label": "Totals hours and labor cost",
+            "value": "Each person's weekly hours, dollar cost at your hourly rate, and team totals underneath."
+          },
+          {
+            "label": "Prints the week",
+            "value": "A print-friendly grid and totals; the free tier's print and PDF carry a small watermark, Pro removes it."
+          },
+          {
+            "label": "Stays private and free",
+            "value": "Runs on your device with no account, up to 5 staff on a one-week schedule. Pro lifts the limits to 50 staff and the whole year."
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",

@@ -423,7 +423,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
 
       {/* The solved week, ready before any click. */}
       <div className="esm-result" data-tool-output="schedule-grid">
-        <h3 className="esm-result-heading">{t.resultHeading}</h3>
+        <h2 className="esm-result-heading">{t.resultHeading}</h2>
         <div className="esm-scroll">
           <table className="esm-grid">
             <thead>
@@ -467,7 +467,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           </table>
         </div>
 
-        <h3 className="esm-result-heading">{t.hoursHeading}</h3>
+        <h2 className="esm-result-heading">{t.hoursHeading}</h2>
         <div className="esm-scroll">
           <table className="esm-hours">
             <thead>

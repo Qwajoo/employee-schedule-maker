@@ -33,7 +33,36 @@
           "title": "What refunds do not cover",
           "body": "Periods you already used without a fault. If the tool is not what you expected within your first paid days, say so in the same message: we would rather refund you than keep a payment that did not earn itself."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Refund situations and what happens",
+        "columns": [
+          "Situation",
+          "What happens"
+        ],
+        "rows": [
+          {
+            "label": "A double charge",
+            "value": "Write through the contact form with the email the subscription is under; we find the payment with Waffo and refund it to the same card."
+          },
+          {
+            "label": "A charge after you cancelled",
+            "value": "Refunded to the same card once we locate it with Waffo."
+          },
+          {
+            "label": "A first paid month where auto scheduling or the labor cost report clearly failed",
+            "value": "Say so in your message; we would rather refund you than keep a payment that did not earn itself."
+          },
+          {
+            "label": "A charge you never meant to make",
+            "value": "Contact us, and dispute it with your bank as well if you prefer."
+          },
+          {
+            "label": "Periods you already used without a fault",
+            "value": "Not covered by a refund."
+          }
+        ]
+      }
     },
     {
       "id": "free-preview",

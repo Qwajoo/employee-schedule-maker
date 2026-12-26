@@ -1,6 +1,7 @@
 import { Section, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
+import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import contactContent from "@/content/contact.json";
 
 type Item = { title: string; body: string };
@@ -28,6 +29,7 @@ export default function ContactPage() {
                 key: item.title,
               }))}
             />
+            <SectionTable table={sectionTable(whatToWrite)} />
           </Section>
         ) : null}
 

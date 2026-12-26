@@ -37,7 +37,28 @@
           "title": "Support messages",
           "body": "If you write to us through the form on the contact page, we receive your message and the return address you give, and use them only to answer you."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What reaches us and what we receive",
+        "columns": [
+          "What reaches us",
+          "What we receive"
+        ],
+        "rows": [
+          {
+            "label": "Payment details",
+            "value": "Waffo handles checkout and billing under its own privacy policy and gives us your email address and subscription status. We never see your card number."
+          },
+          {
+            "label": "Support messages",
+            "value": "Your message and the return address you give, used only to answer you."
+          },
+          {
+            "label": "Scheduling in the browser",
+            "value": "Nothing — staff lists, availability and schedules stay on your device."
+          }
+        ]
+      }
     },
     {
       "id": "data-deletion",

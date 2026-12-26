@@ -1,5 +1,6 @@
 import { Section, Points, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import termsContent from "@/content/terms.json";
 
 type Item = { title: string; body: string };
@@ -19,6 +20,7 @@ export default function TermsPage() {
             .map((section) => (
               <Section key={section.id} id={section.id} title={section.title}>
                 <p>{inline(section.body)}</p>
+                <SectionTable table={sectionTable(section)} />
               </Section>
             ))}
           {responsibilities ? (

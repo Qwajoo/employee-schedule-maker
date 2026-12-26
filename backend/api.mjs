@@ -45,9 +45,26 @@ export async function handleContact(request, env) {
     }
     const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
     const path = new URL(request.url).pathname;
-    const payload = JSON.stringify({ name: String(body?.name ?? "").trim().slice(0, 200), email, message, created_at: Date.now() });
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, email, message, payload, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(id, path, email, message, payload, Date.now()).run();
+    const extra = {};
+    if (body && typeof body === "object") {
+      for (const [key, value] of Object.entries(body)) {
+        if (!["name", "email", "message"].includes(key)) extra[key] = value;
+      }
+    }
+    const payload = JSON.stringify({
+      ...extra,
+      name: String(body?.name ?? "").trim().slice(0, 200),
+      email,
+      message,
+    });
+    const createdAt = new Date().toISOString();
+    const result = await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, payload, createdAt).run();
+    const stored = await env.DB.prepare("SELECT id FROM shipsite_contact_messages WHERE id = ?").bind(id).first();
+    if (!stored || result?.meta?.changes !== 1) {
+      console.error("contact-store-unverified:", id, JSON.stringify(result?.meta ?? null));
+      return json({ error: "storage_failed", detail: "Sorry, the message could not be saved. Please try again." }, 500);
+    }
     return json({ ok: true, stored: true });
   } catch (error) {
     console.error("contact-store-failed:", error?.message ?? error);

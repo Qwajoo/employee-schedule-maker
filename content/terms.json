@@ -33,7 +33,32 @@
     {
       "id": "no-warranty",
       "title": "No warranty, limits of liability",
-      "body": "The tool is provided as is. We aim for a correct, deterministic schedule every run, but we do not promise the service will be uninterrupted or error free, and we are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish. Nothing in these terms takes away rights you have under consumer law that cannot be waived."
+      "body": "The tool is provided as is. We aim for a correct, deterministic schedule every run, but we do not promise the service will be uninterrupted or error free, and we are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish. Nothing in these terms takes away rights you have under consumer law that cannot be waived.",
+      "table": {
+        "caption": "The warranty and liability terms in short",
+        "columns": [
+          "Point",
+          "What this means"
+        ],
+        "rows": [
+          {
+            "label": "Correctness",
+            "value": "We aim for a correct, deterministic schedule every run, but the tool is provided as is."
+          },
+          {
+            "label": "Service availability",
+            "value": "We do not promise the service will be uninterrupted or error free."
+          },
+          {
+            "label": "Liability",
+            "value": "We are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish."
+          },
+          {
+            "label": "Your rights",
+            "value": "Nothing in these terms takes away rights you have under consumer law that cannot be waived."
+          }
+        ]
+      }
     }
   ],
   "faq": [

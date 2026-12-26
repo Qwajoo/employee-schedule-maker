@@ -737,3 +737,32 @@ a:hover { color: var(--accent-strong); }
 .esm-scroll { overflow-x: auto; }
 .esm-result-heading { font-family: "Anybody", "Onest", sans-serif; font-size: 18px; margin: 20px 0 8px; }
 .esm-grid-shift-col { min-width: 120px; }
+
+.ss-tool h2.esm-result-heading {
+  font-size: var(--step-1);
+}
+
+/* section tables: a scannable visual inside longer reads */
+.esm-section-table { margin-top: 20px; }
+.esm-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 15px;
+  background: var(--surface);
+}
+.esm-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 14px;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+.esm-table th, .esm-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.esm-table thead th { font-size: 14px; color: var(--muted); font-family: "Anybody", "Onest", sans-serif; }
+.esm-table tbody th { font-weight: 600; }

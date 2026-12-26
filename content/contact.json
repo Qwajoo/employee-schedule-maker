@@ -32,7 +32,32 @@
           "title": "Privacy and deletion",
           "body": "Ask what is stored or request deletion of your account data. Schedules you never saved exist only in your browser."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What to put in your message",
+        "columns": [
+          "Topic",
+          "What to include"
+        ],
+        "rows": [
+          {
+            "label": "A result that looks wrong",
+            "value": "The staff list, availability and shifts you entered, and the result you expected."
+          },
+          {
+            "label": "A missing feature",
+            "value": "The shift pattern, export format or check your team needs."
+          },
+          {
+            "label": "Billing and the Pro plan",
+            "value": "The email you paid with, and whether the question is billing, subscription, renewal or a refund."
+          },
+          {
+            "label": "Privacy and deletion",
+            "value": "What you want to know about stored data, or the account data you want deleted."
+          }
+        ]
+      }
     },
     {
       "id": "what-we-cant-help-with",

@@ -1,5 +1,6 @@
 import { Section, Points, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import refundContent from "@/content/refund.json";
 
 type Item = { title: string; body: string };
@@ -23,10 +24,12 @@ export default function RefundPage() {
                     key: item.title,
                   }))}
                 />
+                <SectionTable table={sectionTable(section)} />
               </Section>
             ) : (
               <Section key={section.id} id={section.id} title={section.title}>
                 <p>{inline(section.body)}</p>
+                <SectionTable table={sectionTable(section)} />
               </Section>
             ),
           )}
