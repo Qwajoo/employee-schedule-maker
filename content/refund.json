@@ -1,6 +1,6 @@
 {
   "title": "Refunds and Cancellations - Employee Schedule Maker",
-  "description": "How to cancel Pro at $9 a month or $90 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
+  "description": "How to cancel Pro at $9 a month or $69 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
   "h1": "Refunds and cancellations",
   "heroText": "",
   "ctas": [],
@@ -8,14 +8,14 @@
     {
       "id": "cancelling",
       "title": "Cancelling your subscription",
-      "body": "You can cancel Pro at any time, through the billing link in your Stripe receipt email or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for. A subscription started on the 14 days free trial and cancelled before the trial ends is never charged.",
+      "body": "You can cancel Pro at any time, through the billing link in your Waffo receipt email or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for.",
       "items": [
         {
           "title": "Monthly, $9 a month",
           "body": "Cancelling stops the next monthly charge. Your access to up to 50 staff, 52 schedule weeks and the unwatermarked PDF export continues to the end of the current month."
         },
         {
-          "title": "Yearly, $90 a year",
+          "title": "Yearly, $69 a year",
           "body": "Cancelling stops the next yearly charge. Access continues to the end of the year you paid for; the remaining months are not refunded automatically."
         }
       ]
@@ -23,7 +23,7 @@
     {
       "id": "asking-for-a-refund",
       "title": "Asking for a refund",
-      "body": "If a charge went out in error, or the tool does not do what you need it to, write to us through the form on the contact page and we will make it right. Include the email address the subscription is under and what went wrong; that is all we need to find the payment with Stripe and process a refund to the same card. Requests are handled by the person who runs the site, usually within a few business days.",
+      "body": "If a charge went out in error, or the tool does not do what you need it to, write to us through the form on the contact page and we will make it right. Include the email address the subscription is under and what went wrong; that is all we need to find the payment with Waffo and process a refund to the same card. Requests are handled by the person who runs the site, usually within a few business days.",
       "items": [
         {
           "title": "Good cases for a refund",
@@ -44,7 +44,7 @@
   "faq": [
     {
       "question": "How do I stop future charges?",
-      "answer": "Cancel through the billing link in your Stripe receipt email, or send a cancellation through the form on the contact page. The next charge stops immediately and access runs to the end of what you already paid."
+      "answer": "Cancel through the billing link in your Waffo receipt email, or send a cancellation through the form on the contact page. The next charge stops immediately and access runs to the end of what you already paid."
     },
     {
       "question": "Will I lose my schedules when I cancel?",
@@ -52,7 +52,7 @@
     },
     {
       "question": "Who processes payments and refunds?",
-      "answer": "Payments run through Stripe. Refunds are issued by us to the card you paid with after we identify the charge, usually within a few business days of your message."
+      "answer": "Payments run through Waffo. Refunds are issued by us to the card you paid with after we identify the charge, usually within a few business days of your message."
     }
   ],
   "schema": {

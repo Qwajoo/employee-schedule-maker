@@ -1,6 +1,6 @@
 {
   "title": "Cookie Notice - Employee Schedule Maker",
-  "description": "Which cookies and third-party scripts employeeschedulemaker.app uses: none for scheduling, only Stripe's checkout cookies when you buy Pro.",
+  "description": "Which cookies and third-party scripts employeeschedulemaker.app uses: none for scheduling, only Waffo's checkout cookies when you buy Pro.",
   "h1": "Cookie notice",
   "heroText": "",
   "ctas": [],
@@ -13,11 +13,11 @@
     {
       "id": "cookies-we-do-set",
       "title": "Cookies that can appear",
-      "body": "One situation adds cookies, and they come from Stripe, not from us.",
+      "body": "One situation adds cookies, and they come from Waffo, not from us.",
       "items": [
         {
-          "title": "Stripe checkout",
-          "body": "If you buy Pro, Stripe sets cookies during checkout to run the payment securely and to detect fraud. These follow Stripe's own cookie and privacy notices, and they are only present around the payment pages."
+          "title": "Waffo checkout",
+          "body": "If you buy Pro, Waffo sets cookies during checkout to run the payment securely and to detect fraud. These follow Waffo's own cookie and privacy notices, and they are only present around the payment pages."
         }
       ]
     },

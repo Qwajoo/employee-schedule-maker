@@ -2,7 +2,7 @@
   "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
   "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Export to PDF, Excel or calendar.",
   "h1": "Employee Schedule Maker",
-  "heroText": "Paste in your staff, their availability and the shifts you need filled, and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. It is free for teams of up to 5 staff on a one-week schedule, with no sign-up. [See what Pro unlocks](/pricing/).",
+  "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. It is free for teams of up to 5 staff on a one-week schedule, with no sign-up. [See what Pro unlocks](/pricing/)",
   "ctas": [
     {
       "label": "Make my schedule now",
@@ -68,7 +68,7 @@
     },
     {
       "question": "What happens when my team grows past the free limits?",
-      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free PDF, Excel, CSV and .ics exports and labor-cost reports. It starts with a 14-day free trial, then $9 a month, cancel anytime — refund details are on the [refund page](/refund/)."
+      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free PDF, Excel, CSV and .ics exports and labor-cost reports. It costs $9 a month or $69 a year ($5.75 a month, saving 36%), cancel anytime — refund details are on the [refund page](/refund/)."
     }
   ],
   "schema": {
@@ -82,7 +82,7 @@
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
       "lowPrice": "0",
-      "highPrice": "90",
+      "highPrice": "69",
       "offerCount": "3"
     }
   }

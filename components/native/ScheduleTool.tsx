@@ -1,309 +1,464 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { DAY_NAMES, generateSchedule, sampleStaffText, type ScheduleOptions, type ScheduleResult } from "@/lib/schedule";
+// The first-screen scheduling workbench. The schedule is solved the moment
+// the page opens (a 5-person sample team, restaurant pattern) and rebuilds
+// deterministically on every edit — all client-side, no network call.
+//
+// Inputs, top to bottom:
+//   1. quick shift-pattern tabs (restaurant, 2-2-3, Pitman, DuPont, 4x10, 8h 3-shift)
+//   2. a visual employee row editor (name, role, unavailable-day toggles, remove)
+//   3. "More options": max hours, hourly rate, and the advanced paste-as-text box
+//   4. Generate Schedule — re-runs the solver from the current rows
+//   5. the solved week grid, hours/overtime/cost table, checks line, exports
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  PATTERNS,
+  DEFAULT_OPTIONS,
+  generateScheduleFromStaff,
+  sampleStaff,
+  staffToText,
+  parseStaff,
+  type PatternId,
+  type StaffMember,
+  type ScheduleResult,
+} from "@/lib/schedule";
 import { schedulePdf } from "@/lib/pdf";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
-type Props = { strings: UiStrings };
-
+const FREE_ROW_LIMIT = 5;
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ICS_BASE_MONDAY = () => {
+  const now = new Date();
+  const day = (now.getDay() + 6) % 7; // 0 = Monday
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
+  return monday;
+};
 
-type Issue = { line: number; message: string };
-
-/** Names the offending lines instead of one generic message, so pasted prose or a typo is diagnosable. */
-function describeIssues(issues: Issue[], t: UiStrings): string {
-  const problem = (message: string) =>
-    message.startsWith("use weekday") ? t.errorBadDay : t.errorMissingName;
-  const shown = issues.slice(0, 3).map((i) =>
-    i.line > 0 ? formatMessage(t.errorLine, { line: String(i.line), problem: problem(i.message) }) : t.errorNoStaff
-  );
-  const rest = issues.length - shown.length;
-  return shown.join(" ") + (rest > 0 ? formatMessage(t.errorMore, { count: String(rest) }) : "");
+function pad(n: number) {
+  return String(n).padStart(2, "0");
 }
 
-export default function ScheduleTool({ strings: t }: Props) {
-  const [text, setText] = useState(sampleStaffText());
-  const [options, setOptions] = useState<ScheduleOptions>({ shiftsPerDay: 2, maxHoursPerWeek: 40, hourlyRate: 15 });
-  const [result, setResult] = useState<ScheduleResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [phase, setPhase] = useState<"idle" | "working" | "success" | "error">("idle");
-  const [touched, setTouched] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+function download(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 
-  const ready = text.split(/\r?\n/).some((l) => l.trim());
+function csvEscape(value: string) {
+  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
 
-  function run() {
-    setTouched(true);
-    if (!ready || phase === "working") return;
-    setPhase("working");
-    setError(null);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      const outcome = generateSchedule(text, options);
-      if (!outcome.ok) {
-        setResult(null);
-        setError(describeIssues(outcome.issues, t));
-        setPhase("error");
-        return;
-      }
-      setError(null);
-      setResult(outcome.result);
-      setPhase("success");
-    }, 0);
-  }
+function csvOf(result: ScheduleResult) {
+  const lines: string[] = [];
+  lines.push(["Shift", ...DAY_SHORT].map(csvEscape).join(","));
+  result.shifts.forEach((shift, s) => {
+    const cells = DAY_SHORT.map((_, day) => {
+      const a = result.assignments.find((as) => as.day === day && as.shiftIndex === s);
+      return a && a.staffIndex !== null ? result.staff[a.staffIndex].name : "";
+    });
+    lines.push([`${shift.label} (${shift.start}-${shift.end})`, ...cells].map(csvEscape).join(","));
+  });
+  lines.push("");
+  lines.push(["Person", "Role", "Shifts", "Hours", "Overtime", "Est. cost"].map(csvEscape).join(","));
+  result.hours.forEach((p) => {
+    lines.push([p.name, p.role, String(p.shifts), `${p.hours}h`, `${p.overtime}h`, `$${p.cost.toFixed(2)}`].map(csvEscape).join(","));
+  });
+  return lines.join("\n");
+}
 
-  function reset() {
-    if (timer.current) clearTimeout(timer.current);
-    setText(sampleStaffText());
-    setResult(null);
-    setError(null);
-    setTouched(false);
-    setPhase("idle");
-  }
+function icsOf(result: ScheduleResult) {
+  const monday = ICS_BASE_MONDAY();
+  const stamp = (dayOffset: number, time: string, addDays = 0) => {
+    const d = new Date(monday);
+    d.setDate(d.getDate() + dayOffset + addDays);
+    const [h, m] = time.split(":").map(Number);
+    d.setHours(h, m, 0, 0);
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  };
+  const out = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Employee Schedule Maker//Schedule//EN",
+    "CALSCALE:GREGORIAN",
+  ];
+  let n = 0;
+  result.shifts.forEach((shift, s) => {
+    result.assignments
+      .filter((a) => a.shiftIndex === s && a.staffIndex !== null)
+      .forEach((a) => {
+        const startDay = a.day;
+        const crossesMidnight = Number(shift.end.split(":")[0]) <= Number(shift.start.split(":")[0]);
+        n += 1;
+        out.push(
+          "BEGIN:VEVENT",
+          `UID:esm-${n}-${startDay}-${s}@employeeschedulemaker.app`,
+          `SUMMARY:${shift.label} - ${result.staff[a.staffIndex as number].name}`,
+          `DTSTART:${stamp(startDay, shift.start)}`,
+          `DTEND:${stamp(startDay, shift.end, crossesMidnight ? 1 : 0)}`,
+          "END:VEVENT",
+        );
+      });
+  });
+  out.push("END:VCALENDAR");
+  return out.join("\r\n");
+}
 
-  function downloadPdf() {
-    if (!result) return;
+export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
+  const [rows, setRows] = useState<StaffMember[]>(() => sampleStaff());
+  const [pattern, setPattern] = useState<PatternId>(DEFAULT_OPTIONS.pattern);
+  const [maxHours, setMaxHours] = useState(DEFAULT_OPTIONS.maxHoursPerWeek);
+  const [rate, setRate] = useState(DEFAULT_OPTIONS.hourlyRate);
+  const [runId, setRunId] = useState(0);
+  const [paste, setPaste] = useState(() => staffToText(sampleStaff()));
+  const [pasteIssues, setPasteIssues] = useState<string[]>([]);
+  const [error, setError] = useState("");
+  const [announce, setAnnounce] = useState("");
+
+  const atLimit = rows.length >= FREE_ROW_LIMIT;
+
+  const result = useMemo(
+    () =>
+      generateScheduleFromStaff(rows, {
+        pattern,
+        maxHoursPerWeek: maxHours,
+        hourlyRate: rate,
+      }),
+    // runId forces a fresh solve on "Generate Schedule" even when nothing changed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rows, pattern, maxHours, rate, runId],
+  );
+
+  // Keep the advanced paste box in step with the rows unless the visitor is
+  // typing in it right now.
+  useEffect(() => {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLTextAreaElement && active.id === "esm-staff-text")) {
+      setPaste(staffToText(rows));
+    }
+  }, [rows]);
+
+  const setRow = (i: number, patch: Partial<StaffMember>) => {
+    setError("");
+    setRows((prev) => prev.map((row, j) => (j === i ? { ...row, ...patch } : row)));
+  };
+
+  const toggleOff = (i: number, day: number) => {
+    setError("");
+    setRows((prev) =>
+      prev.map((row, j) => {
+        if (j !== i) return row;
+        const daysOff = row.daysOff.includes(day)
+          ? row.daysOff.filter((d) => d !== day)
+          : [...row.daysOff, day].sort((a, b) => a - b);
+        return { ...row, daysOff };
+      }),
+    );
+  };
+
+  const addRow = () => {
+    if (atLimit) return;
+    setError("");
+    setRows((prev) => [...prev, { name: "", role: "", daysOff: [] }]);
+  };
+
+  const removeRow = (i: number) => {
+    setError("");
+    setRows((prev) => prev.filter((_, j) => j !== i));
+  };
+
+  const resetSample = () => {
+    setError("");
+    setRows(sampleStaff());
+  };
+
+  const clearAll = () => {
+    setRows([]);
+  };
+
+  const onPasteChange = (text: string) => {
+    setPaste(text);
+    const { staff, issues } = parseStaff(text);
+    setPasteIssues(issues);
+    if (staff.length > 0) {
+      setError("");
+      setRows(staff.slice(0, FREE_ROW_LIMIT));
+    }
+  };
+
+  const generate = () => {
+    if (rows.length === 0) {
+      setError(t.errorNoStaff);
+      setAnnounce(t.errorNoStaff);
+      return;
+    }
+    setError("");
+    setRunId((n) => n + 1);
+    setAnnounce(
+      formatMessage(t.resultAnnounce, {
+        conflicts: result.checks.conflicts,
+        overtime: result.checks.overtimeHours,
+        unfilled: result.checks.unfilled,
+      }),
+    );
+  };
+
+  const exportPdf = () => {
     try {
-      const blob = schedulePdf(result, t.printWatermark);
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "team-schedule.pdf";
-      a.click();
-      URL.revokeObjectURL(a.href);
+      download(schedulePdf(result, t.printWatermark), "employee-schedule.pdf");
     } catch {
       setError(t.pdfError);
-      setPhase("error");
     }
-  }
-
-  /** The Monday of the current week, so exports carry real dates. */
-  function weekDates(): Date[] {
-    const now = new Date();
-    const monday = new Date(now);
-    monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-    return Array.from({ length: 7 }, (_, d) => {
-      const day = new Date(monday);
-      day.setDate(monday.getDate() + d);
-      return day;
-    });
-  }
-
-  function downloadCsv() {
-    if (!result) return;
+  };
+  const exportCsv = () => {
     try {
-      const dates = weekDates();
-      const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
-      const row = (cells: string[]) => cells.join(",");
-      const rows: string[] = [
-        row(["Day", "Date", "Shift", "Time", "Name", "Role"]),
-        ...result.assignments.map((a) =>
-          row([
-            q(DAY_NAMES[a.day]),
-            q(dates[a.day].toISOString().slice(0, 10)),
-            q(result.shifts[a.shiftIndex].label),
-            q(result.shifts[a.shiftIndex].time),
-            q(a.staffIndex !== null ? result.staff[a.staffIndex].name : "Unfilled"),
-            q(a.staffIndex !== null ? result.staff[a.staffIndex].role : ""),
-          ])
-        ),
-        row(["", "", "", "", "", ""]),
-        row(["Name", "Role", "Shifts", "Hours", "Cost", ""]),
-        ...result.hours.map((p) =>
-          row([q(p.name), q(p.role), String(p.shifts), String(p.hours), p.cost.toFixed(2), ""])
-        ),
-      ];
-      const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "team-schedule.csv";
-      a.click();
-      URL.revokeObjectURL(a.href);
+      download(new Blob([csvOf(result)], { type: "text/csv;charset=utf-8" }), "employee-schedule.csv");
     } catch {
       setError(t.exportError);
-      setPhase("error");
     }
-  }
-
-  function downloadIcs() {
-    if (!result) return;
+  };
+  const exportIcs = () => {
     try {
-      const dates = weekDates();
-      const pad = (n: number) => String(n).padStart(2, "0");
-      const stamp = () => new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      const lines: string[] = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Employee Schedule Maker//EN"];
-      for (const a of result.assignments) {
-        const shift = result.shifts[a.shiftIndex];
-        const [start, end] = shift.time.split("–").map((s) => s.trim());
-        if (!start || !end) continue;
-        const d = dates[a.day];
-        const dateKey = (hm: string) =>
-          `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(Number(hm.split(":")[0]))}${pad(Number(hm.split(":")[1]))}00`;
-        const person = a.staffIndex !== null ? result.staff[a.staffIndex] : null;
-        lines.push(
-          "BEGIN:VEVENT",
-          `UID:esm-${stamp()}-${a.day}-${a.shiftIndex}@employeeschedulemaker.app`,
-          `DTSTAMP:${stamp()}`,
-          `DTSTART:${dateKey(start)}`,
-          `DTEND:${dateKey(end)}`,
-          `SUMMARY:${person ? `${person.name} — ${shift.label}` : `Unfilled — ${shift.label}`}`,
-          `DESCRIPTION:${person ? person.role : "No one assigned"} (${shift.time})`,
-          "END:VEVENT"
-        );
-      }
-      lines.push("END:VCALENDAR");
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "team-schedule.ics";
-      a.click();
-      URL.revokeObjectURL(a.href);
+      download(new Blob([icsOf(result)], { type: "text/calendar;charset=utf-8" }), "employee-schedule.ics");
     } catch {
       setError(t.exportError);
-      setPhase("error");
     }
-  }
+  };
 
-  const grid = result
-    ? result.days.map((_, day) => result.assignments.filter((a) => a.day === day).sort((a, b) => a.shiftIndex - b.shiftIndex))
-    : null;
+  const totalHours = result.hours.reduce((sum, p) => sum + p.hours, 0);
+  const totalCost = result.hours.reduce((sum, p) => sum + p.cost, 0);
+  const totalOvertime = result.hours.reduce((sum, p) => sum + p.overtime, 0);
 
   return (
-    <div
-      className="esm-tool"
-      data-capability="schedule-generator"
-      data-operation="generate-schedule"
-      data-state={phase}
-      data-task-reason={phase === "error" ? (error ? "invalid_input" : "solve_failed") : undefined}
-    >
-      <label className="esm-tool-label" htmlFor="esmstaff">
-        {t.toolTitle}
-      </label>
-      <p id="esm-hint" className="esm-tool-hint">{t.toolHint}</p>
-      <p className="esm-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
-      <textarea
-        id="esmstaff"
-        className="esm-textarea"
-        data-tool-input="esmstaff"
-        rows={6}
-        spellCheck={false}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        aria-describedby={error ? "esm-error esm-hint" : "esm-hint"}
-      />
-      <details className="esm-options">
+    <div className="esm-tool" data-capability="schedule-generator" data-operation="generate-schedule">
+      {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
+      <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
+        {PATTERNS.map((p) => (
+          <button
+            key={p.id}
+            id={`esm-pattern-${p.id}`}
+            name={`esm-pattern-${p.id}`}
+            type="button"
+            className={`esm-tab${pattern === p.id ? " esm-tab-active" : ""}`}
+            aria-pressed={pattern === p.id}
+            onClick={() => setPattern(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+      <p className="esm-hint">{t.patternHint}</p>
+
+      {/* Visual employee row editor — the primary staff input. */}
+      <p className="esm-field-label" id="esm-rows-label">{t.toolTitle}</p>
+      <div className="esm-rows" aria-labelledby="esm-rows-label">
+        {rows.map((row, i) => (
+          <div className="esm-row" key={i}>
+            <div className="esm-row-main">
+              <input
+                id={`esm-name-${i}`}
+                name={`esm-name-${i}`}
+                className="esm-input esm-input-name"
+                type="text"
+                value={row.name}
+                aria-label={t.nameAria}
+                placeholder="Name"
+                onChange={(e) => setRow(i, { name: e.target.value })}
+              />
+              <input
+                id={`esm-role-${i}`}
+                name={`esm-role-${i}`}
+                className="esm-input esm-input-role"
+                type="text"
+                value={row.role}
+                aria-label={t.roleAria}
+                placeholder="Role"
+                onChange={(e) => setRow(i, { role: e.target.value })}
+              />
+            </div>
+            <div className="esm-row-days" role="group" aria-label={`${row.name || t.nameAria}: ${t.offAria}`}>
+              {DAY_SHORT.map((short, d) => (
+                <label
+                  key={d}
+                  className={`esm-day${row.daysOff.includes(d) ? " esm-day-off" : ""}`}
+                  htmlFor={`esm-off-${i}-${d}`}
+                >
+                  <input
+                    id={`esm-off-${i}-${d}`}
+                    name={`esm-off-${i}-${d}`}
+                    type="checkbox"
+                    checked={row.daysOff.includes(d)}
+                    onChange={() => toggleOff(i, d)}
+                  />
+                  <span aria-hidden="true">{short}</span>
+                  <span className="esm-sr">{`${row.name || t.nameAria} ${t.offAria} ${DAY_SHORT[d]}`}</span>
+                </label>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="esm-row-remove"
+              aria-label={`${row.name || t.nameAria}: ${t.removeEmployee}`}
+              onClick={() => removeRow(i)}
+            >
+              ×
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="esm-row-actions">
+        <button
+          type="button"
+          id="esm-add-employee"
+          name="esm-add-employee"
+          className="esm-button-secondary"
+          onClick={addRow}
+          disabled={atLimit}
+        >
+          + {t.addEmployee}
+        </button>
+        <button type="button" className="esm-button-quiet esm-pointer" onClick={resetSample}>
+          {t.resetToSample}
+        </button>
+        <button type="button" className="esm-button-quiet esm-pointer" onClick={clearAll}>
+          {t.clearAll}
+        </button>
+      </div>
+      {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
+      <p className="esm-note">{t.exampleCredit}</p>
+
+      {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
+      <details className="esm-more">
         <summary>{t.optionsOpen}</summary>
-        <div className="esm-options-grid">
+        <div className="esm-more-grid">
           <label className="esm-field">
-            <span>{t.shiftsPerDayLabel}</span>
-            <span className="esm-select-wrap">
-              <select
-                value={options.shiftsPerDay}
-                onChange={(e) => setOptions({ ...options, shiftsPerDay: Number(e.target.value) as 1 | 2 })}
-              >
-                <option value={1}>{t.shiftsPerDayOne}</option>
-                <option value={2}>{t.shiftsPerDayTwo}</option>
-              </select>
-            </span>
-          </label>
-          <label className="esm-field">
-            <span>{t.maxHoursLabel}</span>
+            <span className="esm-field-label">{t.maxHoursLabel}</span>
             <input
+              id="esm-max-hours"
+              name="esm-max-hours"
               className="esm-input"
               type="number"
               min={1}
               max={80}
-              value={options.maxHoursPerWeek}
-              onChange={(e) => setOptions({ ...options, maxHoursPerWeek: Math.max(1, Number(e.target.value) || 40) })}
+              value={maxHours}
+              onChange={(e) => setMaxHours(Math.max(1, Math.min(80, Number(e.target.value) || 1)))}
             />
           </label>
           <label className="esm-field">
-            <span>{t.rateLabel}</span>
+            <span className="esm-field-label">{t.rateLabel}</span>
             <input
+              id="esm-rate"
+              name="esm-rate"
               className="esm-input"
               type="number"
               min={0}
-              step={0.5}
-              value={options.hourlyRate}
-              onChange={(e) => setOptions({ ...options, hourlyRate: Math.max(0, Number(e.target.value) || 0) })}
+              step="0.5"
+              value={rate}
+              onChange={(e) => setRate(Math.max(0, Number(e.target.value) || 0))}
             />
           </label>
         </div>
+        <details className="esm-paste">
+          <summary>{t.pasteTitle}</summary>
+          <label className="esm-field">
+            <span className="esm-field-label">{t.staffLabel}</span>
+            <textarea
+              id="esm-staff-text"
+              name="esm-staff-text"
+              className="esm-textarea"
+              rows={5}
+              value={paste}
+              onChange={(e) => onPasteChange(e.target.value)}
+            />
+          </label>
+          <p className="esm-hint">{t.toolHint}</p>
+          {pasteIssues.length > 0 ? (
+            <p className="esm-error">
+              {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
+            </p>
+          ) : null}
+        </details>
       </details>
-      <div className="esm-tool-actions">
-        <span className="esm-primary-wrap">
-          <button
-            type="button"
-            className="esm-btn esm-btn-primary"
-            data-jtbd-action="generate-schedule"
-            data-tool-action="generate"
-            onClick={run}
-            aria-disabled={!ready || phase === "working"}
-            aria-busy={phase === "working"}
-          >
-            {phase === "working" ? t.generating : ready ? t.generateReady : t.generateNotReady}
-          </button>
-        </span>
-        <button type="button" className="esm-btn-quiet" data-shipsite-example onClick={reset}>
-          {t.exampleButton}
-        </button>
-      </div>
 
-      {error && (
-        <p id="esm-error" className="esm-error" role="alert">
-          {error}
-        </p>
-      )}
+      {/* Primary action: re-runs the solver from the current rows. */}
+      <button
+        type="button"
+        id="esm-generate"
+        name="esm-generate"
+        className="esm-button-primary esm-generate"
+        data-operation="generate-schedule"
+        data-jtbd-action="generate-schedule"
+        onClick={generate}
+      >
+        {rows.length === 0 ? t.generateNotReady : t.generateReady}
+      </button>
+      {error ? <p className="esm-error">{error}</p> : null}
+      <p className="esm-sr" role="status" aria-live="polite">
+        {announce}
+      </p>
 
-      {result && grid && (
-        <div className="esm-result" data-tool-output aria-live="polite" data-state="success">
-          <p className="esm-checks" role="status">
-            {formatMessage(t.checksLine, {
-              conflicts: result.checks.conflicts,
-              overtime: `${result.checks.overtimeHours}h`,
-              unfilled: result.checks.unfilled,
-            })}
-          </p>
-          <div className="esm-grid-wrap">
-            <table className="esm-grid">
-              <thead>
-                <tr>
-                  <th scope="col" className="esm-grid-shift" aria-label="Shift" />
-                  {DAY_SHORT.map((d) => (
-                    <th scope="col" key={d}>{d}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {result.shifts.map((shift, s) => (
-                  <tr key={shift.label}>
-                    <th scope="row" className="esm-grid-shift">
-                      {shift.label}
-                      <span className="esm-grid-time">{shift.time}</span>
-                    </th>
-                    {DAY_SHORT.map((d, day) => {
-                      const a = grid[day][s];
-                      const person = a && a.staffIndex !== null ? result.staff[a.staffIndex] : null;
-                      return (
-                        <td key={d} className={person ? "esm-shift-cell" : a ? "esm-unfilled" : "esm-off-cell"}>
-                          {person ? person.name : a ? t.unfilledCell : "—"}
-                        </td>
-                      );
-                    })}
-                  </tr>
+      {/* The solved week, ready before any click. */}
+      <div className="esm-result" data-tool-output="schedule-grid">
+        <h3 className="esm-result-heading">{t.resultHeading}</h3>
+        <div className="esm-scroll">
+          <table className="esm-grid">
+            <thead>
+              <tr>
+                <th scope="col" className="esm-grid-shift-col">
+                  {t.patternLabel}
+                </th>
+                {DAY_SHORT.map((day) => (
+                  <th scope="col" key={day}>
+                    {day}
+                  </th>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="ss-scroll">
-            <table className="esm-hours">
-            <caption className="esm-hours-caption">{t.hoursHeading}</caption>
+              </tr>
+            </thead>
+            <tbody>
+              {result.shifts.map((shift, s) => (
+                <tr key={shift.label}>
+                  <th scope="row" className="esm-grid-shift">
+                    {shift.label}
+                    <span className="esm-grid-time">
+                      {shift.start}–{shift.end}
+                    </span>
+                  </th>
+                  {DAY_SHORT.map((_, day) => {
+                    const a = result.assignments.find(
+                      (as) => as.day === day && as.shiftIndex === s,
+                    );
+                    const filled = a && a.staffIndex !== null;
+                    return (
+                      <td
+                        key={day}
+                        className={`esm-cell esm-shift-${s % 3}${filled ? "" : " esm-cell-open"}`}
+                      >
+                        {filled ? result.staff[a!.staffIndex as number].name : t.unfilledCell}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 className="esm-result-heading">{t.hoursHeading}</h3>
+        <div className="esm-scroll">
+          <table className="esm-hours">
             <thead>
               <tr>
                 <th scope="col">{t.colName}</th>
                 <th scope="col">{t.colRole}</th>
                 <th scope="col">{t.colShifts}</th>
                 <th scope="col">{t.colHours}</th>
+                <th scope="col">{t.colOvertime}</th>
                 <th scope="col">{t.colCost}</th>
               </tr>
             </thead>
@@ -312,30 +467,47 @@ export default function ScheduleTool({ strings: t }: Props) {
                 <tr key={p.name}>
                   <th scope="row">{p.name}</th>
                   <td>{p.role}</td>
-                  <td className="num">{p.shifts}</td>
-                  <td className="num">{p.hours}h{p.overtime > 0 ? ` (+${p.overtime}h OT)` : ""}</td>
-                  <td className="num">${p.cost.toFixed(2)}</td>
+                  <td>{p.shifts}</td>
+                  <td>{p.hours}h</td>
+                  <td className={p.overtime > 0 ? "esm-overtime" : undefined}>{p.overtime}h</td>
+                  <td>${p.cost.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
-            </table>
-          </div>
-          <div className="esm-export-row">
-            <button type="button" className="esm-btn-secondary" onClick={downloadPdf}>
-              {t.printExport}
-            </button>
-            <button type="button" className="esm-btn-secondary" onClick={downloadCsv}>
-              {t.csvExport}
-            </button>
-            <button type="button" className="esm-btn-secondary" onClick={downloadIcs}>
-              {t.icsExport}
-            </button>
-            <span className="esm-export-note">{t.printNote}</span>
-          </div>
-          <p className="esm-print-watermark" aria-hidden="true">{t.printWatermark}</p>
+            <tfoot>
+              <tr>
+                <th scope="row" colSpan={3}>
+                  {t.totalLabel}
+                </th>
+                <td>{totalHours}h</td>
+                <td>{totalOvertime}h</td>
+                <td>${totalCost.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
-      )}
-      <span id="esm-hint-fallback" hidden aria-hidden="true" />
+
+        <p className="esm-checks">
+          {formatMessage(t.checksLine, {
+            conflicts: result.checks.conflicts,
+            overtime: result.checks.overtimeHours,
+            unfilled: result.checks.unfilled,
+          })}
+        </p>
+
+        <div className="esm-exports">
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
+            {t.printExport}
+          </button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
+            {t.csvExport}
+          </button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
+            {t.icsExport}
+          </button>
+        </div>
+        <p className="esm-note">{t.printNote}</p>
+      </div>
     </div>
   );
 }

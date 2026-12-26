@@ -8,7 +8,7 @@
     {
       "id": "the-service",
       "title": "The service",
-      "body": "Employee Schedule Maker is a browser-based tool that builds a shift schedule for teams of up to 50 staff. You enter your staff, their roles and their availability constraints, and the auto scheduling fills your required shifts without double-booking, availability conflicts or overtime check breaches beyond the hour caps you set. Free use covers schedules of up to 5 staff for a single week, in the browser, with no sign up. Pro, at $9 a month or $90 a year, unlocks up to 50 staff and 52 schedule weeks plus unwatermarked PDF export, Excel/CSV and ICS calendar downloads and a labor cost report."
+      "body": "Employee Schedule Maker is a browser-based tool that builds a shift schedule for teams of up to 50 staff. You enter your staff, their roles and their availability constraints, and the auto scheduling fills your required shifts without double-booking, availability conflicts or overtime check breaches beyond the hour caps you set. Free use covers schedules of up to 5 staff for a single week, in the browser, with no sign up. Pro, at $9 a month or $69 a year, unlocks up to 50 staff and 52 schedule weeks plus unwatermarked PDF export, Excel/CSV and ICS calendar downloads and a labor cost report."
     },
     {
       "id": "your-responsibilities",
@@ -28,7 +28,7 @@
     {
       "id": "pro-plan",
       "title": "Pro subscriptions",
-      "body": "Pro is billed at $9 a month or $90 a year through Stripe. A new subscription starts with 14 days free, then $9 a month, and can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
+      "body": "Pro is billed at $9 a month or $69 a year through Waffo once checkout opens; checkout is in preparation, so no charge happens before it opens. A subscription can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
     },
     {
       "id": "no-warranty",

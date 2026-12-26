@@ -31,7 +31,7 @@
       "items": [
         {
           "title": "Payment details",
-          "body": "If you buy Pro, checkout and billing are handled by Stripe, our payment provider. Stripe receives your payment details under its own privacy policy and gives us your email address and subscription status so the paid limits (up to 50 staff, 52 schedule weeks) work after payment. We never see your card number."
+          "body": "If you buy Pro, checkout and billing are handled by Waffo, our payment provider. Waffo receives your payment details under its own privacy policy and gives us your email address and subscription status so the paid limits (up to 50 staff, 52 schedule weeks) work after payment. We never see your card number."
         },
         {
           "title": "Support messages",
