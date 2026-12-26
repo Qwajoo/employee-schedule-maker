@@ -28,6 +28,8 @@ const primary = {
   nameAria: "Employee name",
   roleAria: "Employee role",
   offAria: "unavailable",
+  daysOffLabel: "Days off",
+  daysOffNone: "None",
   addEmployee: "Add employee",
   removeEmployee: "Remove this employee",
   freeRowsNote: "The free plan covers up to 5 employees per week — Pro lifts it to 50.",

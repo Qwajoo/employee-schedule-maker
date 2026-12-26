@@ -39,22 +39,22 @@
           ]
         },
         {
-          "title": "Pro — $9/month",
+          "title": "Pro",
           "body": "For teams of up to 50 staff, billed monthly.",
           "bullets": [
             "Up to 50 staff, schedules up to 52 weeks ahead",
             "Watermark-free PDF, Excel and CSV exports",
             ".ics calendar files for Google, Outlook or Apple Calendar",
             "Labor-cost reports for payroll",
-            "Cancel anytime — billed $9 a month"
+            "Cancel anytime — no long-term commitment"
           ]
         },
         {
-          "title": "Pro yearly — $5.75/mo equivalent",
+          "title": "Pro yearly",
           "body": "Best value for a full year of Pro.",
           "bullets": [
             "Everything in Pro — 50 staff, 52 weeks, clean exports, labor-cost reports",
-            "Billed once: $69 a year ($5.75/mo equivalent)",
+            "One payment covers the whole year",
             "Save 36% versus paying monthly",
             "Cancel anytime before renewal"
           ]
@@ -147,7 +147,7 @@
   "faq": [
     {
       "question": "When does Pro checkout open?",
-      "answer": "Pro checkout is opening soon. The plans and prices shown here are what it will charge — $9 a month or $69 a year — and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
+      "answer": "Pro checkout is opening soon. The plans and prices shown here are what it will charge when checkout opens, and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
     },
     {
       "question": "How do I cancel Pro?",
@@ -194,7 +194,7 @@
             "name": "When does Pro checkout open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro checkout is opening soon. The plans and prices shown here are what it will charge — $9 a month or $69 a year — and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
+              "text": "Pro checkout is opening soon. The plans and prices shown here are what it will charge when checkout opens, and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
             }
           },
           {

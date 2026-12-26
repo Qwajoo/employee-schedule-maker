@@ -288,25 +288,33 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
                 onChange={(e) => setRow(i, { role: e.target.value })}
               />
             </div>
-            <div className="esm-row-days" role="group" aria-label={`${row.name || t.nameAria}: ${t.offAria}`}>
-              {DAY_SHORT.map((short, d) => (
-                <label
-                  key={d}
-                  className={`esm-day${row.daysOff.includes(d) ? " esm-day-off" : ""}`}
-                  htmlFor={`esm-off-${i}-${d}`}
-                >
-                  <input
-                    id={`esm-off-${i}-${d}`}
-                    name={`esm-off-${i}-${d}`}
-                    type="checkbox"
-                    checked={row.daysOff.includes(d)}
-                    onChange={() => toggleOff(i, d)}
-                  />
-                  <span aria-hidden="true">{short}</span>
-                  <span className="esm-sr">{`${row.name || t.nameAria} ${t.offAria} ${DAY_SHORT[d]}`}</span>
-                </label>
-              ))}
-            </div>
+            <details className="esm-row-off">
+              <summary>
+                {t.daysOffLabel}:{" "}
+                {row.daysOff.length > 0
+                  ? row.daysOff.map((d) => DAY_SHORT[d]).join(", ")
+                  : t.daysOffNone}
+              </summary>
+              <div className="esm-row-days" role="group" aria-label={`${row.name || t.nameAria}: ${t.offAria}`}>
+                {DAY_SHORT.map((short, d) => (
+                  <label
+                    key={d}
+                    className={`esm-day${row.daysOff.includes(d) ? " esm-day-off" : ""}`}
+                    htmlFor={`esm-off-${i}-${d}`}
+                  >
+                    <input
+                      id={`esm-off-${i}-${d}`}
+                      name={`esm-off-${i}-${d}`}
+                      type="checkbox"
+                      checked={row.daysOff.includes(d)}
+                      onChange={() => toggleOff(i, d)}
+                    />
+                    <span aria-hidden="true">{short}</span>
+                    <span className="esm-sr">{`${row.name || t.nameAria} ${t.offAria} ${DAY_SHORT[d]}`}</span>
+                  </label>
+                ))}
+              </div>
+            </details>
             <button
               type="button"
               className="esm-row-remove"
