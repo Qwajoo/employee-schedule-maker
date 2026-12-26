@@ -332,7 +332,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           type="button"
           id="esm-add-employee"
           name="esm-add-employee"
-          className="esm-button-secondary"
+          className="esm-button-quiet esm-pointer"
           onClick={addRow}
           disabled={atLimit}
         >
@@ -475,9 +475,13 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           </table>
         </div>
 
-        <h2 className="esm-result-heading">{t.hoursHeading}</h2>
-        <div className="esm-scroll">
-          <table className="esm-hours">
+        <details className="esm-hours-fold">
+          <summary>
+            {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
+            {t.colOvertime}: {totalOvertime}h
+          </summary>
+          <div className="esm-scroll">
+            <table className="esm-hours">
             <thead>
               <tr>
                 <th scope="col">{t.colName}</th>
@@ -511,7 +515,8 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
               </tr>
             </tfoot>
           </table>
-        </div>
+          </div>
+        </details>
 
         <p className="esm-checks">
           {formatMessage(t.checksLine, {
@@ -531,11 +536,11 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
             {t.icsExport}
           </button>
+          <p className="esm-note esm-feedback">
+            Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
+          </p>
         </div>
         <p className="esm-note">{t.printNote}</p>
-        <p className="esm-note">
-          Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
-        </p>
       </div>
     </div>
   );
