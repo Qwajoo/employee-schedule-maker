@@ -183,7 +183,9 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
 
   const onPasteChange = (text: string) => {
     setPaste(text);
-    const { staff, issues } = parseStaff(text);
+    // Any dash in the days-off column (—, –, −) means "no days off", exactly as
+    // the hint shows it; parseStaff only knows the ASCII "-".
+    const { staff, issues } = parseStaff(text.replace(/[\u2010-\u2015\u2212]/g, "-"));
     setPasteIssues(issues);
     if (staff.length > 0) {
       setError("");
@@ -235,7 +237,12 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   const totalOvertime = result.hours.reduce((sum, p) => sum + p.overtime, 0);
 
   return (
-    <div className="esm-tool" data-capability="schedule-generator" data-operation="generate-schedule">
+    <div
+      className="esm-tool"
+      data-capability="schedule-generator"
+      data-operation="generate-schedule"
+      data-state={error || pasteIssues.length > 0 ? "error" : "success"}
+    >
       {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
       <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
         {PATTERNS.map((p) => (
@@ -386,6 +393,11 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           ) : null}
         </details>
       </details>
+      {pasteIssues.length > 0 ? (
+        <p className="esm-error" role="alert" data-tool-error>
+          {t.errorBadDay}
+        </p>
+      ) : null}
 
       {/* Primary action: re-runs the solver from the current rows. */}
       <button
@@ -400,7 +412,11 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
       >
         {rows.length === 0 ? t.generateNotReady : t.generateReady}
       </button>
-      {error ? <p className="esm-error">{error}</p> : null}
+      {error ? (
+        <p className="esm-error" role="alert" data-tool-error>
+          {error}
+        </p>
+      ) : null}
       <p className="esm-sr" role="status" aria-live="polite">
         {announce}
       </p>
