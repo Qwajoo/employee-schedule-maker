@@ -23,7 +23,32 @@
     {
       "id": "checks",
       "title": "Conflicts and overtime flagged live",
-      "body": "The checks line under the schedule and the highlighted cells on the grid show conflicts, overtime and unfilled shifts as they happen. Try it now on the pre-filled sample team: the sample is deliberately set up so you can see flagged items before entering anything of your own. To fix a flag, drag the shift to another person — the check re-runs instantly."
+      "body": "The checks line under the schedule and the highlighted cells on the grid show conflicts, overtime and unfilled shifts as they happen. Try it now on the pre-filled sample team: the sample is deliberately set up so you can see flagged items before entering anything of your own. To fix a flag, drag the shift to another person — the check re-runs instantly.",
+      "table": {
+        "caption": "What the live checks flag",
+        "columns": [
+          "Check",
+          "What it flags",
+          "How to fix it"
+        ],
+        "rows": [
+          [
+            "Conflicts",
+            "A person assigned to two shifts that overlap or clash with their days off.",
+            "Drag the shift to another person; the check re-runs instantly."
+          ],
+          [
+            "Overtime",
+            "A person scheduled past the weekly hours cap you set.",
+            "Move a shift to someone under the cap or add a day off."
+          ],
+          [
+            "Unfilled shifts",
+            "A slot the solver could not cover within the availability and hours you entered.",
+            "Relax an availability or hours cap and generate again."
+          ]
+        ]
+      }
     },
     {
       "id": "totals",
@@ -33,7 +58,32 @@
     {
       "id": "exports",
       "title": "Export: PDF, Excel, CSV and .ics",
-      "body": "Export the finished schedule as a PDF, an Excel file, a CSV, or an .ics calendar file you can import into Google, Apple and Outlook calendars. Exports are watermark-free on an active Pro plan, per the free/Pro boundary as stated on the [pricing page](/pricing/). One honest note: the check outputs are a reference for the scheduler, not compliance advice — labor-law rules vary, so always confirm against your local requirements."
+      "body": "Export the finished schedule as a PDF, an Excel file, a CSV, or an .ics calendar file you can import into Google, Apple and Outlook calendars. Exports are watermark-free on an active Pro plan, per the free/Pro boundary as stated on the [pricing page](/pricing/). One honest note: the check outputs are a reference for the scheduler, not compliance advice — labor-law rules vary, so always confirm against your local requirements.",
+      "table": {
+        "caption": "The four export formats",
+        "columns": [
+          "Format",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "label": "PDF",
+            "value": "A print-ready weekly schedule; watermark-free on an active Pro plan."
+          },
+          {
+            "label": "Excel",
+            "value": "The schedule as a spreadsheet for further editing and records."
+          },
+          {
+            "label": "CSV",
+            "value": "The schedule as plain comma-separated data for other tools."
+          },
+          {
+            "label": ".ics",
+            "value": "A calendar file you can import into Google, Apple and Outlook calendars."
+          }
+        ]
+      }
     },
     {
       "id": "browser-local",
