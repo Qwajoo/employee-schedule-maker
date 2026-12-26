@@ -235,7 +235,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   const totalOvertime = result.hours.reduce((sum, p) => sum + p.overtime, 0);
 
   return (
-    <div className="esm-tool">
+    <div className="esm-tool" data-capability="schedule-generator" data-operation="generate-schedule">
       {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
       <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
         {PATTERNS.map((p) => (

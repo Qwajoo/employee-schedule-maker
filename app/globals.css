@@ -430,6 +430,71 @@ a:hover { color: var(--accent-strong); }
 .esm-hours td.num, .esm-hours th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .esm-hours tfoot td { font-weight: 700; border-bottom: none; }
 
+/* quick shift-pattern tabs: a wrapping row with gaps and a visible selected state */
+.esm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.esm-tab {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.esm-tab:hover { border-color: var(--accent); }
+.esm-tab-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* weekday availability toggles: spacing plus a visible pressed state */
+.esm-row-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.esm-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.esm-day input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.esm-day:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.esm-day-off,
+.esm-day:has(input:checked) {
+  background: #475569;
+  border-color: #475569;
+  color: #fff;
+}
+
 /* ---------- page sections ---------- */
 .esm-steps {
   list-style: none;
