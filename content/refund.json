@@ -1,6 +1,6 @@
 {
   "title": "Refunds and Cancellations - Employee Schedule Maker",
-  "description": "How to cancel Pro at $9 a month or $90 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
+  "description": "How to cancel Pro at $9 a month or $69 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
   "h1": "Refunds and cancellations",
   "heroText": "",
   "ctas": [],
@@ -8,14 +8,14 @@
     {
       "id": "cancelling",
       "title": "Cancelling your subscription",
-      "body": "You can cancel Pro at any time, through the billing link in your Stripe receipt email or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for. A subscription started on the 14 days free trial and cancelled before the trial ends is never charged.",
+      "body": "You can cancel Pro at any time, through the billing link in your Stripe receipt email or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for.",
       "items": [
         {
           "title": "Monthly, $9 a month",
           "body": "Cancelling stops the next monthly charge. Your access to up to 50 staff, 52 schedule weeks and the unwatermarked PDF export continues to the end of the current month."
         },
         {
-          "title": "Yearly, $90 a year",
+          "title": "Yearly, $69 a year",
           "body": "Cancelling stops the next yearly charge. Access continues to the end of the year you paid for; the remaining months are not refunded automatically."
         }
       ]

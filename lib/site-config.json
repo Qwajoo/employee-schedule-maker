@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing – Employee Schedule Maker Pro",
-      "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports. 14-day free trial.",
+      "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports. $9 a month or $69 a year.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -185,7 +185,7 @@
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Refunds and Cancellations - Employee Schedule Maker",
-      "description": "How to cancel Pro at $9 a month or $90 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
+      "description": "How to cancel Pro at $9 a month or $69 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds and Cancellations - Employee Schedule Maker",
@@ -228,19 +228,15 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "Pro",
-      "href": "/employee-schedule-maker-pro/"
     }
   ],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#ffd95a",
+    "background": "#f8fafc",
     "surface": "#ffffff",
     "text": "#1f2b3b",
-    "accent": "#2b4c7e",
+    "accent": "#1e3a8a",
     "font": "system-ui, sans-serif"
   },
   "visual": {
@@ -249,8 +245,8 @@
     "heroComposition": "",
     "radiusFamily": "one family: 14px on the tool card and section panels, 8px on",
     "buttonGeometry": "flat solid rectangles, slightly rounded; one slate-blue prim",
-    "surfaceTreatment": "white cards sit flat on the highlighter-yellow ground with n",
-    "backgroundTexture": "none — the ground is flat committed highlighter yellow, like",
+    "surfaceTreatment": "white cards sit flat on the pale slate-blue ground with n",
+    "backgroundTexture": "none — the ground is flat committed pale slate, like",
     "dataDisplay": "the week grid is the site's data voice: bordered day columns",
     "iconLanguage": "sparse single-weight line marks in slate ink; the only fille",
     "sectionSequence": [
@@ -264,7 +260,7 @@
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "solved shift cells fill in like highlighter strokes, one day",
+      "solved shift cells fill in with a soft blue tint, one day",
       "button press moves 2px and deepens",
       "grid rows appear as the solver finishes each day, resting in"
     ],
@@ -274,15 +270,15 @@
     "contentMeasure": 72,
     "maxWidth": 1120,
     "colors": {
-      "background": "#ffd95a",
+      "background": "#f8fafc",
       "surface": "#ffffff",
       "text": "#1f2b3b",
-      "accent": "#2b4c7e",
+      "accent": "#1e3a8a",
       "secondary": "#0f766e",
       "gradient": {
         "angle": 165,
-        "from": "#e6c85e",
-        "to": "#bfaf65"
+        "from": "#eff6ff",
+        "to": "#dbe4f0"
       },
       "font": "'Onest', system-ui, sans-serif",
       "headingFont": "'Anybody', 'Onest', system-ui, sans-serif"
@@ -291,17 +287,17 @@
       "hero": "Tool stage: one compact headline line, then the white tool c",
       "tool": "One white card: staff textarea with a visible 1.5px slate ed",
       "input": "White field, 1.5px visible slate-blue edge (3:1 against the",
-      "primaryButton": "Solid slate-blue #2B4C7E, white 700 text, 8px corners, 48px",
+      "primaryButton": "Solid deep blue #1E3A8A, white 700 text, 8px corners, 48px",
       "secondaryButton": "White fill, 1.5px slate ink border, ink 600 text, 8px corner",
       "quietLink": "Underlined slate-blue text link, 24px or taller touch area",
-      "cards": "Quiet white surfaces on the yellow ground, no icon tops, hai",
+      "cards": "Quiet white surfaces on the pale slate ground, no icon tops, hai",
       "faq": "Quiet collapsed rows, one style site-wide",
       "dataGrid": "Real bordered tables only where data compares; the Pro colum",
       "textarea": "Same family as input, 5 rows minimum, resize vertical only,",
       "select": "Same edge, fill, hover and focus as input, appearance:none w",
       "slider": "Slate ink track, slate-blue thumb, the live value printed as"
     },
-    "aestheticDirection": "the highlighter roster",
+    "aestheticDirection": "the calm roster",
     "customDialect": {
       "space": {
         "related": 1,
@@ -372,7 +368,7 @@
               "children": [
                 {
                   "type": "cards",
-                  "variant": "quiet white cards on the yellow ground, no icon tops",
+                  "variant": "quiet white cards on the pale slate ground, no icon tops",
                   "source": "tool-support"
                 }
               ]
@@ -915,7 +911,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#FFD95A;--surface:#FFFFFF;--text:#1F2B3B;--accent:#2B4C7E;--on-accent:#FFFFFF;--secondary:#0F766E;--line:#2B4C7E33;--radius:14px;--radius-inner:8px;--grid-cell:#FFF3C4;} body{background:var(--background);color:var(--text);font-family:'Onest',system-ui,sans-serif;} h1,h2,h3{font-family:'Anybody','Onest',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;} .esm-card{background:var(--surface);border-radius:var(--radius);} .esm-shift-cell{background:var(--grid-cell);} .esm-solved{background:var(--background);box-shadow:inset 0 -0.18em 0 0 #FFD95A;} a,button{transition:background-color .15s ease,color .15s ease,transform .15s ease;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
+  "recipeCss": ":root{--background:#F8FAFC;--surface:#FFFFFF;--text:#1F2B3B;--muted:#4C5B6F;--accent:#1E3A8A;--accent-strong:#27467B;--on-accent:#FFFFFF;--secondary:#0F766E;--line:#E2E8F0;--line-strong:#CBD5E1;--tint-blue:#EFF6FF;--tint-blue-ink:#1E3A8A;--tint-green:#F0FDF4;--tint-green-ink:#166534;--tint-slate:#F1F5F9;--tint-slate-ink:#64748B;--tint-unfilled:#FEF2F2;--radius:14px;--radius-inner:8px;} body{background:var(--background);color:var(--text);font-family:'Onest',system-ui,sans-serif;} h1,h2,h3{font-family:'Anybody','Onest',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;} .esm-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);} .esm-shift-cell{background:var(--tint-blue);color:var(--tint-blue-ink);} .esm-solved{background:var(--tint-blue);color:var(--tint-blue-ink);} a,button{transition:background-color .15s ease,color .15s ease,transform .15s ease;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -943,6 +939,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Employee Schedule Maker Pro",
+          "href": "/employee-schedule-maker-pro/"
         }
       ]
     },

@@ -1,4 +1,4 @@
-// The site's own chrome: header and footer, styled in the highlighter-roster
+// The site's own chrome: header and footer, styled in the calm-roster
 // system (app/globals.css). Reads the approved nav and footer groups from
 // lib/site-config.json; every page renders <SiteHeader /> and <SiteFooter />.
 "use client";
@@ -15,10 +15,10 @@ const brand = siteConfig.brandName ?? "Employee Schedule Maker";
 export function BrandMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" role="img" aria-label={brand} focusable="false">
-      <rect x="1" y="1" width="26" height="26" rx="6" fill="#FFD95A" />
+      <rect x="1" y="1" width="26" height="26" rx="6" fill="#1E3A8A" />
       {[4, 8, 12, 16, 20].map((x, i) => (
         <rect key={x} x={x} y={5} width={3} height={18} rx={1.5}
-          fill={i === 1 || i === 3 ? "#2B4C7E" : "rgba(31,43,59,0.35)"} />
+          fill={i === 1 || i === 3 ? "#FFFFFF" : "rgba(255,255,255,0.45)"} />
       ))}
     </svg>
   );

@@ -72,7 +72,7 @@ export function schedulePdf(result: ScheduleResult, watermark: string): Blob {
       const a = result.assignments.find((as) => as.day === day && as.shiftIndex === s);
       const cellX = gridX + shiftColW + day * dayW;
       if (a && a.staffIndex !== null) {
-        drawRect(d, cellX, rowY - 4, dayW - 2, rowH - 2, [1, 0.81, 0.31]);
+        drawRect(d, cellX, rowY - 4, dayW - 2, rowH - 2, [0.88, 0.92, 0.98]);
         const name = result.staff[a.staffIndex].name.slice(0, 9);
         drawText(d, cellX + 4, rowY + 6, 8, name);
       } else if (a) {

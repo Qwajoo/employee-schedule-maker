@@ -1,11 +1,11 @@
 {
   "title": "Pricing – Employee Schedule Maker Pro",
-  "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports. 14-day free trial.",
+  "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports — $9 a month or $69 a year once checkout opens.",
   "h1": "Employee Schedule Maker Pro pricing",
   "heroText": "Two ways to use Employee Schedule Maker: a free tier for a small team's weekly schedule, and Pro for bigger teams, full-year scheduling and clean exports. Both run in your browser — no software to install. [Try the free tool first](/).",
   "ctas": [
     {
-      "label": "Start the 14-day free trial",
+      "label": "Start free — no card",
       "href": "/pricing/",
       "primary": true,
       "note": "coming-soon"
@@ -26,19 +26,38 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by team size and how far ahead you schedule. Every paid plan starts with 14 days free.",
+      "body": "Pick by team size and how far ahead you schedule. Pro checkout is in preparation — the plans below are shown, not on sale yet.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "For teams of up to 5 staff scheduling one week at a time. One-click auto scheduling, conflict, overtime and labor-cost checks, watermarked PDF and print export. No sign-up, no card."
+          "body": "For teams of up to 5 staff scheduling one week at a time.",
+          "bullets": [
+            "One-click auto scheduling with conflict, overtime and labor-cost checks",
+            "Per-person hours, overtime and labor-cost totals",
+            "Watermarked PDF and print export",
+            "No sign-up, no card — everything runs in your browser"
+          ]
         },
         {
-          "title": "Pro — 14 days free, then $9/mo",
-          "body": "Was $9/mo, free for your first 14 days. Cancel anytime. Up to 50 staff, schedules up to 52 weeks ahead, watermark-free PDF, Excel export, CSV and .ics calendar files, and labor-cost reports."
+          "title": "Pro — $9/month",
+          "body": "For teams of up to 50 staff, billed monthly.",
+          "bullets": [
+            "Up to 50 staff, schedules up to 52 weeks ahead",
+            "Watermark-free PDF, Excel and CSV exports",
+            ".ics calendar files for Google, Outlook or Apple Calendar",
+            "Labor-cost reports for payroll",
+            "Cancel anytime — billed $9 a month"
+          ]
         },
         {
-          "title": "Pro yearly — $7.50/mo equivalent",
-          "body": "Save 17% · billed $90 yearly. Everything in Pro, one payment a year, cancel anytime."
+          "title": "Pro yearly — $5.75/mo equivalent",
+          "body": "Best value for a full year of Pro.",
+          "bullets": [
+            "Everything in Pro — 50 staff, 52 weeks, clean exports, labor-cost reports",
+            "Billed once: $69 a year ($5.75/mo equivalent)",
+            "Save 36% versus paying monthly",
+            "Cancel anytime before renewal"
+          ]
         }
       ]
     },
@@ -116,20 +135,19 @@
             "observedAt": "2026-12-25",
             "sourceUrl": "https://employeeschedulemaker.app/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-25"
+        ]
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the trial, cancellation and refunds work."
+      "body": "How billing, cancellation and refunds work."
     }
   ],
   "faq": [
     {
-      "question": "How does the 14-day free trial work?",
-      "answer": "You get every Pro feature free for 14 days, once per team. No charge happens during the trial. If you do nothing, it continues as a $9 monthly subscription; cancel before day 14 and you pay nothing."
+      "question": "When does Pro checkout open?",
+      "answer": "Pro checkout is opening soon. The plans and prices shown here are what it will charge — $9 a month or $69 a year — and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
     },
     {
       "question": "How do I cancel Pro?",
@@ -173,10 +191,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the 14-day free trial work?",
+            "name": "When does Pro checkout open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You get every Pro feature free for 14 days, once per team. No charge happens during the trial. If you do nothing, it continues as a $9 monthly subscription; cancel before day 14 and you pay nothing."
+              "text": "Pro checkout is opening soon. The plans and prices shown here are what it will charge — $9 a month or $69 a year — and nothing is charged before it opens. Free scheduling for up to 5 staff is available now."
             }
           },
           {

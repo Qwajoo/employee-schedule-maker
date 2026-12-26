@@ -80,10 +80,10 @@ export async function handleEvents(request, env) {
 // Free tier limits (site fact table): 5 staff, 1 week, watermarked preview.
 // Pro: up to 50+ staff, multi-week/rolling year, clean HD print PDF,
 // Excel/CSV/.ics exports, full hours + overtime labour cost report.
-// $9/mo or $49/yr, 14-day trial. Selling paused while the store review is open.
+// $9/mo or $69/yr, no trial. Selling paused until checkout goes live.
 export const PLAN_CATALOG = {
   free: { tier: "free", maxStaff: 5, maxWeeks: 1, watermark: true, exports: ["pdf"], price: null },
-  pro: { tier: "pro", maxStaff: 50, maxWeeks: 52, watermark: false, exports: ["pdf", "xlsx", "csv", "ics"], price: { monthly: 9, yearly: 49, currency: "USD" }, trial: { days: 14 } },
+  pro: { tier: "pro", maxStaff: 50, maxWeeks: 52, watermark: false, exports: ["pdf", "xlsx", "csv", "ics"], price: { monthly: 9, yearly: 69, currency: "USD" } },
 };
 
 export function sellingEnabled(env) {
@@ -97,16 +97,16 @@ export async function handlePay(request, env) {
     return json({
       selling: sellingEnabled(env),
       tiers: { free: PLAN_CATALOG.free, pro: { ...PLAN_CATALOG.pro, available: false } },
-      notice: sellingEnabled(env) ? null : "Pro checkout is in preparation for the app-store review; no charge occurs before it opens.",
+      notice: sellingEnabled(env) ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
     });
   }
   const keysBound = Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
   if (!keysBound) return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
   if (!sellingEnabled(env)) {
-    return json({ error: "selling_paused", detail: "Pro checkout is in preparation for the app-store review; no charge occurs before it opens." }, 503);
+    return json({ error: "selling_paused", detail: "Pro checkout is in preparation; no charge occurs before it opens." }, 503);
   }
   // Selling paused: the live Waffo checkout/return/webhook/portal handlers
   // are implemented when the owner enables sales (SHIPSITE_PUBLIC_SALES_ALLOWED=true)
   // and the store and webhook are registered at go-live.
-  return json({ error: "selling_paused", detail: "Checkout opens when the store review closes." }, 503);
+  return json({ error: "selling_paused", detail: "Checkout is not open yet." }, 503);
 }

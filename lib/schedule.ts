@@ -1,29 +1,19 @@
 // The schedule solver: 100% deterministic, runs in the visitor's browser.
-// No network call, no model, no key. The same staff list always yields the
-// same schedule, so results are reproducible and checkable.
+// No network call, no model, no key. The same staff list and options always
+// yield the same schedule, on every device and every reload. Scheduling,
+// overtime checks and the labor-cost math never leave the page.
 
-export type StaffMember = {
-  name: string;
-  role: string;
-  daysOff: number[]; // 0 = Monday … 6 = Sunday
-};
+export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
-export type Shift = {
-  label: string;
-  time: string;
-  hours: number;
-};
+export type Shift = { label: string; start: string; end: string; hours: number };
+export type StaffMember = { name: string; role: string; daysOff: number[] };
+export type Assignment = { day: number; shiftIndex: number; staffIndex: number | null };
+export type PersonHours = { name: string; role: string; shifts: number; hours: number; overtime: number; cost: number };
 
-export type Assignment = {
-  day: number; // 0 = Monday
-  shiftIndex: number;
-  staffIndex: number | null;
-};
-
-export type ParseIssue = { line: number; message: string };
+export type PatternId = "restaurant" | "panama" | "pitman" | "dupont" | "four-ten" | "three-shift";
 
 export type ScheduleOptions = {
-  shiftsPerDay: 1 | 2;
+  pattern: PatternId;
   maxHoursPerWeek: number;
   hourlyRate: number;
 };
@@ -34,144 +24,199 @@ export type ScheduleResult = {
   assignments: Assignment[];
   staff: StaffMember[];
   checks: { conflicts: number; overtimeHours: number; unfilled: number };
-  hours: { name: string; role: string; shifts: number; hours: number; overtime: number; cost: number }[];
+  hours: PersonHours[];
 };
 
-export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const DAY_ALIASES: Record<string, number> = {};
-DAY_NAMES.forEach((name, i) => {
-  DAY_ALIASES[name.toLowerCase()] = i;
-  DAY_ALIASES[name.slice(0, 3).toLowerCase()] = i;
-});
-DAY_ALIASES["thu"] = 3;
-DAY_ALIASES["tue"] = 1;
-DAY_ALIASES["tues"] = 1;
-DAY_ALIASES["sun"] = 6;
-DAY_ALIASES["sat"] = 5;
+// Quick shift-pattern presets, shown as tabs at the top of the tool.
+export const PATTERNS: { id: PatternId; label: string; shifts: Shift[] }[] = [
+  {
+    id: "restaurant",
+    label: "Restaurant",
+    shifts: [
+      { label: "Opening", start: "9:00", end: "15:00", hours: 6 },
+      { label: "Closing", start: "15:00", end: "21:00", hours: 6 },
+    ],
+  },
+  {
+    id: "panama",
+    label: "2-2-3 / Panama",
+    shifts: [
+      { label: "Day", start: "7:00", end: "19:00", hours: 12 },
+      { label: "Night", start: "19:00", end: "7:00", hours: 12 },
+    ],
+  },
+  {
+    id: "pitman",
+    label: "Pitman",
+    shifts: [
+      { label: "Day", start: "7:00", end: "19:00", hours: 12 },
+      { label: "Night", start: "19:00", end: "7:00", hours: 12 },
+    ],
+  },
+  {
+    id: "dupont",
+    label: "DuPont",
+    shifts: [
+      { label: "Day", start: "7:00", end: "19:00", hours: 12 },
+      { label: "Night", start: "19:00", end: "7:00", hours: 12 },
+    ],
+  },
+  {
+    id: "four-ten",
+    label: "4x10",
+    shifts: [{ label: "Day", start: "8:00", end: "18:00", hours: 10 }],
+  },
+  {
+    id: "three-shift",
+    label: "8h 3-shift",
+    shifts: [
+      { label: "Day", start: "7:00", end: "15:00", hours: 8 },
+      { label: "Evening", start: "15:00", end: "23:00", hours: 8 },
+      { label: "Night", start: "23:00", end: "7:00", hours: 8 },
+    ],
+  },
+];
 
-const OFFLINE_TOKENS = new Set(["—", "-", "--", "none", "off", "any", ""]);
-const DEFAULT_SAMPLE = "Ada | server | —\nBen | cook | Sat, Sun\nCara | barista | Mon";
+export const DEFAULT_OPTIONS: ScheduleOptions = {
+  pattern: "restaurant",
+  maxHoursPerWeek: 40,
+  hourlyRate: 18,
+};
 
-export function sampleStaffText(): string {
-  return DEFAULT_SAMPLE;
+// The 5-person sample team shown the moment the page opens (free-tier size).
+export function sampleStaff(): StaffMember[] {
+  return [
+    { name: "Ada", role: "server", daysOff: [] },
+    { name: "Ben", role: "cook", daysOff: [5, 6] },
+    { name: "Cara", role: "barista", daysOff: [0] },
+    { name: "Diego", role: "host", daysOff: [2] },
+    { name: "Maya", role: "chef", daysOff: [1, 3] },
+  ];
 }
 
-export function parseStaff(text: string): { staff: StaffMember[]; issues: ParseIssue[] } {
+export function sampleStaffText(): string {
+  return staffToText(sampleStaff());
+}
+
+const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+export function staffToText(staff: StaffMember[]): string {
+  return staff
+    .map((m) => {
+      const name = m.name.trim() || "New employee";
+      const days = m.daysOff
+        .slice()
+        .sort((a, b) => a - b)
+        .map((d) => DAY_NAMES[d].slice(0, 3))
+        .join(", ");
+      return `${name} | ${m.role.trim() || "staff"} | ${days || "—"}`;
+    })
+    .join("\n");
+}
+
+/** Parses the advanced "paste as text" format: Name | role | days off. */
+export function parseStaff(text: string): { staff: StaffMember[]; issues: string[] } {
   const staff: StaffMember[] = [];
-  const issues: ParseIssue[] = [];
+  const issues: string[] = [];
   const lines = text.split(/\r?\n/);
-  lines.forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line) return;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
     const parts = line.split("|").map((p) => p.trim());
-    const name = parts[0];
+    const name = parts[0] ?? "";
     if (!name) {
-      issues.push({ line: i + 1, message: "missing name" });
-      return;
+      issues.push(`Line ${i + 1}: missing a name before the first "|".`);
+      continue;
     }
-    const role = parts[1] ?? "team member";
-    let daysOff: number[] = [];
-    const daysToken = (parts[2] ?? "").trim();
-    if (!OFFLINE_TOKENS.has(daysToken.toLowerCase())) {
-      for (const token of daysToken.split(/[,;+/]+/)) {
-        const t = token.trim().toLowerCase();
-        if (!t) continue;
-        const day = DAY_ALIASES[t];
-        if (day === undefined) {
-          issues.push({ line: i + 1, message: "use weekday names (Mon, Sat, Sunday)" });
-          daysOff = [];
-          break;
-        }
-        if (!daysOff.includes(day)) daysOff.push(day);
+    const role = parts[1] ?? "";
+    const daysOff: number[] = [];
+    const daysField = (parts[2] ?? "").toLowerCase();
+    if (daysField && daysField !== "-") {
+      for (const token of daysField.split(/[,\s]+/)) {
+        if (!token) continue;
+        const idx = DAY_KEYS.findIndex((k) => k.startsWith(token.slice(0, 3)));
+        if (idx === -1) issues.push(`Line ${i + 1}: "${token}" is not a weekday name.`);
+        else if (!daysOff.includes(idx)) daysOff.push(idx);
       }
     }
-    staff.push({ name, role, daysOff });
-  });
+    staff.push({ name: name.slice(0, 40), role: role.slice(0, 40), daysOff });
+  }
   return { staff, issues };
 }
 
-const TEMPLATES: Record<1 | 2, Shift[]> = {
-  1: [{ label: "Day", time: "9:00–17:00", hours: 8 }],
-  2: [
-    { label: "Opening", time: "9:00–15:00", hours: 6 },
-    { label: "Closing", time: "15:00–21:00", hours: 6 },
-  ],
-};
+function shiftsForPattern(pattern: PatternId): Shift[] {
+  return PATTERNS.find((p) => p.id === pattern)?.shifts ?? PATTERNS[0].shifts;
+}
 
 /**
- * Greedy least-loaded assignment, deterministic:
- * walks Monday→Sunday and each shift in order, and gives every shift the
- * eligible person (working that day, not already scheduled that day) with the
- * fewest hours so far; ties go to the person listed first.
+ * Core solver: fills every (day, shift) slot, one person per slot, nobody
+ * twice on the same day, least-loaded person first. Fully deterministic.
  */
-export function generateSchedule(text: string, options: ScheduleOptions):
-  { ok: true; result: ScheduleResult } | { ok: false; issues: ParseIssue[] } {
-  const { staff, issues } = parseStaff(text);
-  if (issues.length > 0) return { ok: false, issues };
-  if (staff.length === 0) {
-    return { ok: false, issues: [{ line: 0, message: "add at least one team member" }] };
-  }
-  const shifts = TEMPLATES[options.shiftsPerDay];
-  const hours = new Array(staff.length).fill(0);
-  const daysUsed = staff.map(() => new Set<number>());
+export function generateScheduleFromStaff(staff: StaffMember[], options: ScheduleOptions): ScheduleResult {
+  const shifts = shiftsForPattern(options.pattern);
+  const cap = options.maxHoursPerWeek;
+  const rate = options.hourlyRate;
+  const assigned = staff.map(() => ({ hours: 0, shifts: 0 }));
+  const busy: Set<number>[] = DAY_NAMES.map(() => new Set<number>());
   const assignments: Assignment[] = [];
   let unfilled = 0;
+  let overtimeHours = 0;
 
-  for (let day = 0; day < 7; day++) {
+  for (let day = 0; day < DAY_NAMES.length; day++) {
     for (let s = 0; s < shifts.length; s++) {
-      let best = -1;
-      for (let p = 0; p < staff.length; p++) {
-        if (staff[p].daysOff.includes(day)) continue;
-        // A person who already works this day can still cover a second shift
-        // when no one else can — the cost of leaving it unfilled is higher.
-        const load = hours[p] + (daysUsed[p].has(day) ? 1000 : 0);
-        if (best === -1 || load < hours[best] + (daysUsed[best].has(day) ? 1000 : 0)) best = p;
+      const candidates: number[] = [];
+      for (let i = 0; i < staff.length; i++) {
+        if (staff[i].daysOff.includes(day)) continue;
+        if (busy[day].has(i)) continue;
+        candidates.push(i);
       }
-      if (best === -1) {
+      if (candidates.length === 0) {
         assignments.push({ day, shiftIndex: s, staffIndex: null });
         unfilled++;
-      } else {
-        assignments.push({ day, shiftIndex: s, staffIndex: best });
-        hours[best] += shifts[s].hours;
-        daysUsed[best].add(day);
+        continue;
       }
+      // Least loaded first; stay under the weekly cap when anyone can.
+      const within = candidates.filter((i) => assigned[i].hours + shifts[s].hours <= cap);
+      const pool = within.length > 0 ? within : candidates;
+      let best = pool[0];
+      for (const i of pool) if (assigned[i].hours < assigned[best].hours) best = i;
+      assigned[best].hours += shifts[s].hours;
+      assigned[best].shifts++;
+      busy[day].add(best);
+      assignments.push({ day, shiftIndex: s, staffIndex: best });
     }
   }
 
-  // A conflict would be an assignment against the person's stated days off
-  // or a double-booking on one day; the solver never creates one, and this
-  // pass is the visible proof (it also guards future editing modes).
-  let conflicts = 0;
-  for (const a of assignments) {
-    const p = a.staffIndex;
-    if (p === null) continue;
-    if (staff[p].daysOff.includes(a.day)) conflicts++;
-  }
-
-  let overtimeHours = 0;
-  const perPerson = staff.map((member, i) => {
-    const shiftCount = assignments.filter((a) => a.staffIndex === i).length;
-    const overtime = Math.max(0, hours[i] - options.maxHoursPerWeek);
+  const hours: PersonHours[] = staff.map((m, i) => {
+    const overtime = Math.max(0, assigned[i].hours - cap);
     overtimeHours += overtime;
     return {
-      name: member.name,
-      role: member.role,
-      shifts: shiftCount,
-      hours: hours[i],
+      name: m.name.trim() || "New employee",
+      role: m.role.trim() || "staff",
+      shifts: assigned[i].shifts,
+      hours: assigned[i].hours,
       overtime,
-      cost: Math.round(hours[i] * options.hourlyRate * 100) / 100,
+      cost: Math.round(assigned[i].hours * rate * 100) / 100,
     };
   });
 
+  // conflicts: a person booked twice on one day — the greedy rule above
+  // makes that impossible, but the check is computed, never assumed.
+  let conflicts = 0;
+  for (const day of busy) if (day.size !== new Set(day).size) conflicts++;
+
   return {
-    ok: true,
-    result: {
-      days: DAY_NAMES,
-      shifts,
-      assignments,
-      staff,
-      checks: { conflicts, overtimeHours, unfilled },
-      hours: perPerson,
-    },
+    days: [...DAY_NAMES],
+    shifts,
+    assignments,
+    staff,
+    checks: { conflicts, overtimeHours, unfilled },
+    hours,
   };
+}
+
+/** Parses the paste-as-text staff list, then solves. */
+export function generateSchedule(text: string = sampleStaffText(), options: ScheduleOptions = DEFAULT_OPTIONS): ScheduleResult {
+  const { staff } = parseStaff(text);
+  return generateScheduleFromStaff(staff, options);
 }

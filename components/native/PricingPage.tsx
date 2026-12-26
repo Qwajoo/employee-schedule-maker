@@ -5,7 +5,7 @@ import pricingContent from "@/content/pricing.json";
 type FaqEntryJson = { question: string; answer: string };
 
 type TableRow = { cells: string[] };
-type SectionJson = { id: string; title: string; body: string; items?: { title: string; body: string }[]; table?: { caption: string; columns: string[]; rows: TableRow[]; lastCheckedAt?: string } };
+type SectionJson = { id: string; title: string; body: string; items?: { title: string; body: string; bullets?: string[] }[]; table?: { caption: string; columns: string[]; rows: TableRow[]; lastCheckedAt?: string } };
 
 const proColumn = ["Up to 50", "Up to 52 weeks", "Watermark-free", "Included", "Included", "Included", "Not needed"];
 
@@ -31,7 +31,7 @@ export default function PricingPage() {
               name={freeItem?.title}
               price="$0"
               period="no card, no sign up"
-              features={[freeItem?.body]}
+              features={freeItem?.bullets ?? [freeItem?.body]}
               action={
                 <a className="esm-button-secondary" href="/#tool">
                   Start free
@@ -42,23 +42,23 @@ export default function PricingPage() {
               name={proItem?.title}
               price="$9"
               period="per month"
-              terms="First 14 days free, then $9 a month. Cancel anytime."
+              terms="Billed $9 a month. Cancel anytime."
               featured
               billing="month"
-              features={[proItem?.body]}
+              features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon — not on sale yet</span>
+                <span className="esm-plan-soon">Pro checkout opening soon</span>
               }
             />
             <PlanCard
               name={proYearItem?.title}
-              price="$90"
+              price="$69"
               period="per year"
-              terms="$7.50/mo equivalent · save 17%. Same 14 days free, then $90 a year. Cancel anytime."
+              terms="$5.75/mo equivalent · save 36%. Billed once a year. Cancel anytime."
               billing="year"
-              features={[proYearItem?.body]}
+              features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Checkout opens after the app-store review — the monthly plan goes on sale first</span>
+                <span className="esm-plan-soon">Pro checkout opening soon</span>
               }
             />
           </Plans>
