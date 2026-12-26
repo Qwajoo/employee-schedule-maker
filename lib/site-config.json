@@ -979,6 +979,7 @@
   ],
   "footerNote": "Employee Schedule Maker is an independent tool, not affiliated with any scheduling platform. Schedules are built and stay in your browser; estimates such as labor cost are planning aids, not payroll or legal advice.",
   "attribution": false,
+  "contactEmail": "hello@employeeschedulemaker.app",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -989,6 +990,7 @@
   },
   "analyticsTags": {
     "ga4": "G-8Y85XGM94Z",
+    "clarity": "zyv1b1qnzd",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "employeeschedulemaker.app"
