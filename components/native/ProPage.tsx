@@ -1,6 +1,7 @@
 import { Section, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
+import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import { uiStringsFor } from "@/lib/ui-strings";
 import proContent from "@/content/employee-schedule-maker-pro.json";
 
@@ -43,7 +44,9 @@ export default function ProPage() {
         ) : null}
 
         {middleSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)} />
+          <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+            <SectionTable table={sectionTable(section)} />
+          </Section>
         ))}
 
         <Section id={faqId} title="Pro questions, answered">
