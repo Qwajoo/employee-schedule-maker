@@ -151,11 +151,11 @@
     },
     {
       "question": "How do I cancel Pro?",
-      "answer": "Cancel from your account at any time. You keep Pro features until the end of the period you have paid for, and nothing renews after that."
+      "answer": "Cancel at any time through the billing link in your Waffo receipt email, or by asking us through the form on the [contact page](/contact/). Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for, and nothing renews after that."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the [refund page](/refund/): if a charge went out and Pro is not working for your team, write to us through the [contact page](/contact/) and we will make it right under that policy."
+      "answer": "Refunds follow the [refund page](/refund/): if a charge went out in error, or the tool does not do what you need it to, write to us through the [contact page](/contact/) with the email address the subscription is under and what went wrong. We find the payment with Waffo and refund it to the same card, usually within a few business days."
     },
     {
       "question": "Do the prices include tax?",
@@ -202,7 +202,7 @@
             "name": "How do I cancel Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account at any time. You keep Pro features until the end of the period you have paid for, and nothing renews after that."
+              "text": "Cancel at any time through the billing link in your Waffo receipt email, or by asking us through the form on the contact page. Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for, and nothing renews after that."
             }
           },
           {
@@ -210,7 +210,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds follow the refund policy: if a charge went out and Pro is not working for your team, contact us and we will make it right under that policy."
+              "text": "Refunds follow the refund policy: if a charge went out in error, or the tool does not do what you need it to, write to us through the contact page with the email address the subscription is under and what went wrong. We find the payment with Waffo and refund it to the same card, usually within a few business days."
             }
           },
           {

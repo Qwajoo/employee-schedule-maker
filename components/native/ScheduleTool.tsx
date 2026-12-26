@@ -138,7 +138,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   // typing in it right now.
   useEffect(() => {
     const active = document.activeElement;
-    if (!(active instanceof HTMLTextAreaElement && active.id === "esm-staff-text")) {
+    if (!(active instanceof HTMLTextAreaElement && active.id === "esmstaff")) {
       setPaste(staffToText(rows));
     }
   }, [rows]);
@@ -366,12 +366,13 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
         </div>
         <details className="esm-paste">
           <summary>{t.pasteTitle}</summary>
-          <label className="esm-field">
+          <label className="esm-field" htmlFor="esmstaff">
             <span className="esm-field-label">{t.staffLabel}</span>
             <textarea
-              id="esm-staff-text"
-              name="esm-staff-text"
+              id="esmstaff"
+              name="esmstaff"
               className="esm-textarea"
+              data-tool-input="esmstaff"
               rows={5}
               value={paste}
               onChange={(e) => onPasteChange(e.target.value)}
@@ -394,6 +395,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
         className="esm-button-primary esm-generate"
         data-operation="generate-schedule"
         data-jtbd-action="generate-schedule"
+        data-tool-action="generate"
         onClick={generate}
       >
         {rows.length === 0 ? t.generateNotReady : t.generateReady}
@@ -507,6 +509,9 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           </button>
         </div>
         <p className="esm-note">{t.printNote}</p>
+        <p className="esm-note">
+          Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
+        </p>
       </div>
     </div>
   );
