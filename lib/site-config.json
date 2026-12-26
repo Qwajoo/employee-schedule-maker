@@ -991,6 +991,7 @@
   "analyticsTags": {
     "ga4": "G-8Y85XGM94Z",
     "clarity": "zyv1b1qnzd",
+    "gtm": "GTM-KC9FHX82",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "employeeschedulemaker.app"
