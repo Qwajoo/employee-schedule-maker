@@ -94,7 +94,7 @@ export async function handleEvents(request, env) {
     // Never acknowledge an event that was not written: without the site's own
     // D1 binding the writer has no storage, so it answers with a failure.
     console.error("event-store-missing-binding: no D1 database bound (env.DB)");
-    return json({ error: "storage_unavailable", detail: "Event storage is not connected yet." }, 503);
+    return json({ error: "storage_not_configured", detail: "Event storage is not configured yet." }, 503);
   }
   const path = typeof body.path === "string" && body.path.length <= 512 ? body.path : "/";
   // Session mode only: a 16-hex visit id. Aggregate mode never carries one.
@@ -125,7 +125,14 @@ export async function handleEvents(request, env) {
       return json({ error: "storage_failed" }, 500);
     }
   } catch (error) {
-    console.error("event-store-failed:", error?.message ?? error);
+    const message = String(error?.message ?? error);
+    if (/no such table|does not exist|not migrated|no such column/i.test(message)) {
+      // A bound database without the events schema is still missing storage:
+      // never acknowledge the event; report that storage is not configured.
+      console.error("event-store-not-configured:", message);
+      return json({ error: "storage_not_configured", detail: "Event storage is not configured yet." }, 503);
+    }
+    console.error("event-store-failed:", message);
     return json({ error: "storage_failed" }, 500);
   }
   return new Response(null, { status: 204 });
