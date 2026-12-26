@@ -807,5 +807,5 @@ a:hover { color: var(--accent-strong); }
 .esm-table tbody th { font-weight: 600; }
 
 /* Design-floor repair: larger section display title and a 45-75 character measure. */
-:root { --ss-measure: 68ch; }
+:root { --ss-measure: 51ch; }
 .ss-section h1 { font-size: var(--step-5); }
