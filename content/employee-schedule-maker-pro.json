@@ -2,6 +2,7 @@
   "title": "Employee Schedule Maker Pro – Auto-Scheduling for Larger Teams",
   "description": "Employee Schedule Maker Pro for teams of 6 to 50: 52-week schedules plus watermark-free PDF, CSV and .ics exports. Pro ($9/month or $90/year) is not on sale yet; try the free watermarked PDF tool now.",
   "h1": "Employee Schedule Maker Pro",
+  "heroHint": "Try the editable 5-person sample below: change names, days off or patterns and watch hours, overtime and cost update right in your browser.",
   "heroText": "The free scheduler on this site handles up to 5 staff for one week with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro lifts that to up to 50 staff and 52-week schedules and adds watermark-free PDF, CSV and .ics exports. Pro costs $9/month or $90/year ($7.50/month equivalent, save 17%), with no free trial and no charge today because Pro is not on sale yet (checkout opening soon). [See Pro plans and free limits](/pricing/)",
   "ctas": [
     {
@@ -9,90 +10,134 @@
       "href": "/pricing/"
     }
   ],
+  "toolTitle": "The tool, ready for your team",
+  "toolSection": {
+    "id": "tool",
+    "title": "The tool, ready for your team",
+    "body": "This is the working scheduler, right here on the page. It loads with a pre-filled sample team so you can see a real schedule immediately — no sign-up. Enter your own staff with roles, availability and days-off constraints, or press Generate on the sample to watch the solver work. When a Pro plan is active, the free tier's 5-person, one-week cap is lifted and you can schedule up to 50 staff across up to 52 weeks ahead, as the [pricing page](/pricing/) states it."
+  },
   "sections": [
     {
-      "id": "tool",
-      "title": "The tool, ready for your team",
-      "body": "This is the working scheduler, right here on the page. It loads with a pre-filled sample team so you can see a real schedule immediately — no sign-up. Enter your own staff with roles, availability and days-off constraints, or press Generate on the sample to watch the solver work. When a Pro plan is active, the free tier's 5-person, one-week cap is lifted and you can schedule up to 50 staff across up to 52 weeks ahead, as the [pricing page](/pricing/) states it."
-    },
-    {
-      "id": "auto-scheduling",
-      "title": "One-click auto-scheduling for larger teams",
-      "body": "The deterministic solver fills the whole weekly schedule automatically for up to 50 staff, respecting every constraint you entered. Manual grid-filling is only for fine-tuning the result — drag a shift to another person and the schedule updates. The solver is deterministic: the same inputs produce the same schedule, so you can trust and reproduce the result."
-    },
-    {
-      "id": "checks",
-      "title": "Conflicts and overtime flagged live",
-      "body": "The checks line under the schedule and the highlighted cells on the grid show conflicts, overtime and unfilled shifts as they happen. Try it now on the pre-filled sample team: the sample is deliberately set up so you can see flagged items before entering anything of your own. To fix a flag, drag the shift to another person — the check re-runs instantly.",
+      "id": "teams-6-50",
+      "title": "Scheduling 6–50 person teams",
+      "body": "Once a roster grows past five people, a handwritten weekly grid turns into repeated conflicts, uncovered shifts and surprise overtime. This schedule maker for large teams runs the deterministic browser-based solver from the staff, roles, days off and weekly hours cap you enter, so the same inputs give you the same schedule again. Use Employee Schedule Maker Pro to preview the 5-person sample now, then plan the move to a roster of 6–50 staff when Pro opens.",
       "table": {
-        "caption": "What the live checks flag",
-        "columns": [
-          "Check",
-          "What it flags",
-          "How to fix it"
-        ],
+        "caption": "Planning a 6–50 person roster",
+        "columns": ["Team size", "What to prepare", "How this page helps"],
         "rows": [
-          [
-            "Conflicts",
-            "A person assigned to two shifts that overlap or clash with their days off.",
-            "Drag the shift to another person; the check re-runs instantly."
-          ],
-          [
-            "Overtime",
-            "A person scheduled past the weekly hours cap you set.",
-            "Move a shift to someone under the cap or add a day off."
-          ],
-          [
-            "Unfilled shifts",
-            "A slot the solver could not cover within the availability and hours you entered.",
-            "Relax an availability or hours cap and generate again."
-          ]
+          ["5 people (free)", "Names, roles, days off and one hourly rate", "The embedded sample is editable and generates one week free"],
+          ["6–50 people (Pro scope)", "Full staff list, role mix, fixed days off and realistic weekly hour caps", "Pro is designed for up to 50 staff and 52-week schedules; it is not on sale yet"],
+          ["Multiple roles", "Enough people on each role and shift slot for coverage", "Unfilled slots and conflicts are counted after each run"]
         ]
       }
     },
     {
-      "id": "totals",
-      "title": "Real-time totals per person",
-      "body": "Weekly hours are totaled for each person as the schedule stands. Enter an hourly rate and the tool adds a dollar labor cost per person, with team totals underneath. On the sample schedule these totals are already updating — change a shift and watch them move."
+      "id": "rotating-patterns",
+      "title": "Ready-to-use rotating shift patterns: 2-2-3, Pitman, DuPont and 4x10",
+      "body": "A rotating shift schedule maker starts from a pattern your team already understands, then checks coverage and hours against it. On this page, the 2-2-3 / Panama, Pitman and DuPont tabs load a 12-hour day and night preset, 4x10 loads a 10-hour day preset with short days as an alternative, and 8h 3-shift loads three 8-hour shifts. The free tool schedules one selected week with that shift structure; multi-week cycle rotation across 52 weeks belongs to the Pro scope.",
+      "table": {
+        "caption": "Pattern presets available in the embedded tool",
+        "columns": ["Preset tab", "Shift structure loaded", "Typical use"],
+        "rows": [
+          ["2-2-3 / Panama", "12h Day and 12h Night shifts", "Continuous coverage using a 2-days-on, 2-off, 3-on style cycle across weeks"],
+          ["Pitman", "12h Day and 12h Night shifts", "Fixed day or night crews alternating on a two-week rhythm"],
+          ["DuPont", "12h Day and 12h Night shifts", "Four-crew rotations with longer rest blocks across the cycle"],
+          ["4x10", "10h Day shift (plus 12h day/night options)", "Four 10-hour workdays per week for each person"],
+          ["8h 3-shift", "08:00, 16:00 and 00:00 starts at 8 hours", "Three eight-hour shifts covering morning, evening and night"]
+        ]
+      }
+    },
+    {
+      "id": "bulk-paste",
+      "title": "Bulk-pasting staff and days off",
+      "body": "Open “Paste staff as text (advanced)” below the team rows and paste one person per line in the format Name | role | days off. Write weekday names such as Mon, Wed or Sat, Sun for days off, or — for none; separate multiple days off with commas. The free form takes the first five rows into the editable table, where you can still adjust each person's name, role and days off, or remove and add people within the free limit. Larger pasted rosters are part of the Pro 6–50 staff workflow.",
+      "table": {
+        "caption": "Lines you can paste as written",
+        "columns": ["What to paste", "What the form does"],
+        "rows": [
+          ["Ada | server | —", "Adds Ada as a server with no fixed days off"],
+          ["Ben | cook | Sat, Sun", "Adds Ben as a cook unavailable on Saturday and Sunday"],
+          ["Cara | lead | Mon, Tue", "Marks Monday and Tuesday as days off; unrecognized day names show a clear error"]
+        ]
+      }
+    },
+    {
+      "id": "max-hours",
+      "title": "Using the max-hours cap to control overtime scheduling",
+      "body": "Set “Max hours per person, per week” to the weekly target you want the solver to respect, such as 40 hours. The cap guides the deterministic solver to spread assignments toward people with fewer hours instead of loading the same crew repeatedly, and the checks line counts the hours above your cap as overtime. Because coverage and days off can force trade-offs, treat a non-zero overtime result as a signal to adjust headcount, days off or shift length rather than as a guarantee that no cap can ever be exceeded.",
+      "table": {
+        "caption": "Tuning the weekly max-hours cap",
+        "columns": ["Situation", "What to change"],
+        "rows": [
+          ["Overtime count stays high", "Raise total staff availability, reduce fixed days-off overlap or lower required shift slots"],
+          ["One person exceeds the cap", "Move an assignment to a teammate with fewer hours, or re-run with a clearer role mix"],
+          ["Unfilled shifts appear", "Check whether too many people share the same days off or whether the cap is tighter than demand"]
+        ]
+      }
+    },
+    {
+      "id": "hours-cost-totals",
+      "title": "Checking hours, overtime and labor cost totals",
+      "body": "Every run updates each person's shift count, weekly hours, overtime hours and estimated cost, plus a team total row. Estimated cost uses the single hourly rate you enter multiplied by scheduled hours, so use a representative rate when reviewing budget impact and verify any statutory overtime premium separately. The summary also reports conflicts and unfilled shifts; all of these figures belong to the schedule you just generated or edited, not a separate spreadsheet.",
+      "table": {
+        "caption": "How to read the totals table",
+        "columns": ["Column", "What it measures"],
+        "rows": [
+          ["Hours", "Sum of each assigned shift's duration for that person, with team totals below"],
+          ["Overtime", "Scheduled hours above the max-hours cap you entered"],
+          ["Est. cost", "Scheduled hours multiplied by your hourly rate, for each person and the team"],
+          ["Checks line", "Conflicts, overtime and unfilled shifts after the latest run or edit"]
+        ]
+      }
     },
     {
       "id": "exports",
-      "title": "Export: PDF, Excel, CSV and .ics",
-      "body": "Export the finished schedule as a PDF, an Excel file, a CSV, or an .ics calendar file you can import into Google, Apple and Outlook calendars. Exports are watermark-free on an active Pro plan, per the free/Pro boundary as stated on the [pricing page](/pricing/). One honest note: the check outputs are a reference for the scheduler, not compliance advice — labor-law rules vary, so always confirm against your local requirements.",
+      "title": "Export, print and calendar files",
+      "body": "Free includes watermarked PDF or print export directly from the embedded scheduler, with no CSV or .ics download on Free. CSV and .ics are Pro exports and are gated behind Pro entitlement: clicking them while you do not have Pro shows a short Pro notice with a link to pricing and does not download a file. Pro adds watermark-free PDF, CSV and .ics when it opens; the .ics calendar file is designed for Google, Apple and Outlook calendars. Treat these checks as a scheduling reference, not labor-law advice, and confirm local rules for your team.",
       "table": {
-        "caption": "The four export formats",
-        "columns": [
-          "Format",
-          "What you get"
-        ],
+        "caption": "Export availability on Free and Pro",
+        "columns": ["Format", "What you get"],
         "rows": [
-          {
-            "label": "PDF / print",
-            "value": "Free includes watermarked PDF/print export. Pro adds watermark-free PDF once checkout opens (Pro is not on sale yet)."
-          },
-          {
-            "label": "CSV (Pro)",
-            "value": "Editable spreadsheet export. Included in Pro, which is not on sale yet; not included on Free."
-          },
-          {
-            "label": ".ics (Pro)",
-            "value": "Calendar file for Google, Apple and Outlook. Included in Pro, which is not on sale yet; not included on Free."
-          }
+          ["PDF / print", "Free includes watermarked PDF/print export. Pro adds watermark-free PDF once checkout opens (Pro is not on sale yet)."],
+          ["CSV (Pro)", "Editable spreadsheet export. Included in Pro, which is not on sale yet; not included on Free."],
+          [".ics (Pro)", "Calendar file for Google, Apple and Outlook. Included in Pro, which is not on sale yet; not included on Free."]
         ]
       }
     },
     {
-      "id": "browser-local",
-      "title": "Runs entirely in your browser",
-      "body": "Staff names, availability and schedules never leave your device — everything is computed and stored locally in the browser. No account is needed to try the free version first; you only create one if you choose to activate Pro."
-    },
-    {
-      "id": "back-to-tool",
-      "title": "Generate your schedule now",
-      "body": "One click fills next week's schedule right here in your browser — no account and no upload."
+      "id": "free-comparison",
+      "title": "How this differs from the free homepage scheduler",
+      "body": "Both pages run the same browser-local scheduling engine and need no account for free use. The [free homepage schedule maker](/) is the right starting point for a team of up to 5 people who need one week and watermarked PDF/print export. This page focuses on teams of 6–50 people, explains the rotation, bulk-entry, max-hours and labor-cost workflow, and shows the Pro boundary clearly: up to 50 staff, up to 52 weeks and watermark-free PDF, CSV and .ics exports, with Pro not on sale yet.",
+      "table": {
+        "caption": "Free homepage tool versus Employee Schedule Maker Pro",
+        "columns": ["Need", "Free homepage scheduler", "Pro scope (not on sale yet)"],
+        "rows": [
+          ["Team size", "Up to 5 staff", "Up to 50 staff"],
+          ["Planning horizon", "1 week preview", "Up to 52 weeks"],
+          ["Exports", "Watermarked PDF or print only", "Watermark-free PDF, CSV and .ics"],
+          ["Cost today", "Free, no sign-up or card", "No charge today; Pro checkout is opening soon"]
+        ]
+      }
     }
   ],
+  "faqTitle": "Large-team scheduling FAQ",
   "faq": [
+    {
+      "question": "How many people can I schedule on Pro?",
+      "answer": "Free is capped at 5 staff for 1 week, while Pro is planned for up to 50 staff and schedules up to 52 weeks ahead. You can test the workflow now with the editable 5-person sample on this page; Pro is not on sale yet."
+    },
+    {
+      "question": "Which rotating shift patterns can I start from?",
+      "answer": "The pattern tabs include 2-2-3 / Panama, Pitman, DuPont, 4x10 and 8h 3-shift. The 2-2-3, Pitman and DuPont presets load 12-hour day and night shifts, 4x10 loads a 10-hour day shift, and 8h 3-shift loads three 8-hour shifts; each generates a one-week preview with that shift structure."
+    },
+    {
+      "question": "Can I paste my team and their days off in one step?",
+      "answer": "Yes. Open “Paste staff as text (advanced)” and use one line per person as Name | role | days off — for example, Ben | cook | Sat, Sun, or Ada | server | — for no fixed days off. The free form loads up to 5 pasted rows into the editable staff table."
+    },
+    {
+      "question": "Does the max-hours cap stop all overtime automatically?",
+      "answer": "The cap steers the solver toward lower-hour assignments and reports hours above the cap as overtime, but days off and shift demand can still leave overtime or unfilled shifts. Check the totals after each run and adjust availability, staff mix or shift lengths before publishing."
+    },
     {
       "question": "How does Pro differ from the free tier?",
       "answer": "Free covers up to 5 staff for 1 week with watermarked PDF or print export only (no CSV or .ics). Pro ($9/month or $90/year) covers up to 50 staff and 52 weeks and adds watermark-free PDF, CSV and .ics exports. Pro is not on sale yet, so nothing is charged today."
