@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-25 · Employee Schedule Maker 的既定设计体系：荧光黄 #FFD95A 整屏底色（"荧光笔"签名）、白色工具卡 #FFFFFF、墨蓝文字 #1F2B3B、主按钮蓝 #2B4C7E、检查绿 #0F766E、结果网格中已排班次用高亮黄 #FFCE4F 块标记；字体 Anybody（标题）+ Onest（正文）；签名图形是七列周条带（logo）与条形 E（monogram）。 — why: 设计契约已通过 check_design 校验（2026-12-29），建站阶段须沿用同一 token 体系保证跨页一致；首页草稿已存于设计阶段（self_check 通过，仅一条 390 宽下班表网格横向滚动的 advisory，属有界滚动容器内的允许做法）。 (from run_e3c26637-15b-design)
 
 ## Open issues
+- 2026-12-27 · Keep Pro annual at $69/year (monthly $9, no trial); do not change page copy to $90 to satisfy QA B1 price-shown-not-charged. The stale contract tier `pro-annual.price_usd: 90` in .shipsite/plan/pricing.md contradicts its — why: Owner decisions O1/O5/O6/O13 and offer-decisions.md explicitly set $69/year and reject $90/year. Checkout is paused and PLAN_CATALOG already charges 69; QA B1 compared the page to the unfrozen 90 in pricing.md's tiers JSON. Handed off to platform rather than r (from run_c05b9314-0b5)
 - 2026-12-26 · Contact storage (B1) is blocked by Cloudflare D1 capacity: the account holds 10 D1 databases (none belongs to employeeschedulemaker) and `wrangler d1 create` answers "You have reached the maximum number of D1 databases f — why: Verified 2026-12-26: `npx wrangler d1 list` = 10 DBs (reference-checker, finance-resume-checker, song-key-bpm-finder, bank-statement-converter each x2, faceratiotest, cleantimer-db), all inspected for tables and none is this site's; `npx wrangler d1 create emp (from run_1c3a6723-9ca)
 
 ## Lessons

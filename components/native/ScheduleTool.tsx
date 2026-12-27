@@ -561,10 +561,10 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           </p>
         </div>
         {exportNotice && !isPro ? (
-          <p className="esm-note" role="status">
+          <p className="esm-note" role="status" data-export-pro-notice="">
             {t.proExportNotice}{" "}
-            <a href="#esm-free-pdf">Use free watermarked PDF</a>{" · "}
-            <Link href="/pricing/">{t.proExportLink}</Link>
+            <a href="#esm-free-pdf">{t.proExportFreeAction}</a>{" · "}
+            <Link href="/pricing/" data-shipsite-cta="see-pro-plans">{t.proExportLink}</Link>
           </p>
         ) : null}
         {exportError ? <p className="esm-note esm-error" role="alert">{exportError}</p> : null}
