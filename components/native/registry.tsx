@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import ProPage from "./ProPage";
+import EmployeeScheduleTemplatePage from "./EmployeeScheduleTemplatePage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/employee-schedule-maker-pro/": ProPage,
+  "/employee-schedule-template/": EmployeeScheduleTemplatePage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

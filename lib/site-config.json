@@ -218,6 +218,17 @@
       "navLabel": "Pro",
       "lastModified": "2026-12-25",
       "canonical": "/employee-schedule-maker-pro/"
+    },
+    {
+      "path": "/employee-schedule-template/",
+      "contentKey": "employee-schedule-template",
+      "role": "guide",
+      "title": "Free Weekly Employee Schedule Template (Editable)",
+      "description": "Use an editable weekly employee schedule template online: enter your team, auto-generate the week, check coverage and export or print the finished schedule.",
+      "index": true,
+      "navLabel": "Schedule template",
+      "lastModified": "2026-12-27",
+      "canonical": "/employee-schedule-template/"
     }
   ],
   "nav": [
@@ -228,6 +239,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Schedule template",
+      "href": "/employee-schedule-template/"
     }
   ],
   "navGroups": [],
@@ -941,11 +956,15 @@
           "href": "/pricing/"
         },
         {
-          "label": "Employee Schedule Maker Pro",
-          "href": "/employee-schedule-maker-pro/"
-        }
-      ]
-    },
+            "label": "Employee Schedule Maker Pro",
+            "href": "/employee-schedule-maker-pro/"
+          },
+          {
+            "label": "Schedule template",
+            "href": "/employee-schedule-template/"
+          }
+        ]
+      },
     {
       "title": "Support",
       "links": [

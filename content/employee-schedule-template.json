@@ -1,0 +1,54 @@
+{
+  "title": "Free Weekly Employee Schedule Template (Editable)",
+  "description": "Use an editable weekly employee schedule template online: enter your team, auto-generate the week, check coverage and export or print the finished schedule.",
+  "h1": "Free Weekly Employee Schedule Template",
+  "heroText": "Start with the live, pre-filled template below. Replace the sample staff and days off, press **Generate**, then adjust the finished week — no download or blank grid required. [Open the full tool](/#tool).",
+  "ctas": [
+    {
+      "label": "Use the template with my team",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/employee-schedule-maker-pro/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-weekly-template",
+      "title": "Free weekly employee schedule template",
+      "body": "The template above is a working schedule, not an empty worksheet. It opens with a sample team and a visible Monday–Sunday plan so you can inspect a completed example before typing anything. Use it in place of an employee schedule template you would otherwise download and fill cell by cell.\n\nRead the grid from left to right: each row belongs to one employee, and each day cell shows that person's shift or time off. A role such as cook identifies the job the person is assigned to, rather than creating a separate shift pattern. The weekly hours figure summarises that person's assigned time, and the totals bring the staffing picture together so you can compare people instead of adding shifts by hand.\n\nReplace the sample names with your own staff, then enter the days each person cannot work. Keep the roles realistic for your business: names and roles help you understand the result, while days off constrain when each person can be placed. Your entries and the generated schedule are processed locally in your browser. They are not uploaded to a scheduling server, and you do not need to create an account to use the free template.\n\nThe free tier is designed for a complete weekly task with up to 5 staff. That makes it a practical way to finish a small team's week, rather than a preview that stops before producing a usable schedule. If your roster is larger, the free result can still show you how the inputs and checks behave before you decide whether you need the paid version."
+    },
+    {
+      "id": "schedule-layouts",
+      "title": "Weekly by employee, by shift, or two-week rotation",
+      "body": "A template's layout changes what you can check at a glance. Choose according to the question you need to answer, not according to which table looks most familiar.\n\n**Weekly by employee** gives each person one row and Monday–Sunday across the top. It is the best fit for checking days off, balancing workloads and seeing each individual's weekly hours. It is also the layout produced by the embedded tool: its generated view runs from Monday to Sunday, with employees down the side.\n\n**Weekly by shift** groups the day around shifts or coverage periods instead. It suits a supervisor who thinks first about whether morning, evening or another operating period is staffed. You can scan a shift's staffing more directly, but a person's week may be spread across several groups, making individual workload harder to follow.\n\n**Two-week rotation** is useful when patterns alternate — for example, a team works one pattern in week one and a different pattern in week two. A single weekly sheet cannot show that alternation without an extra week or an explicit rotation note. In this tool, build a two-week rotation by running it one week at a time within the free scope: generate and check week one, save its output, then generate and check week two separately. Do not treat two separate weekly runs as a solver-enforced multi-week rotation; carry forward the intended pattern yourself.\n\nIf you regularly need longer horizons or a larger roster, [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) is the relevant upgrade path. For a simple weekly rota, stay with the employee-by-week view and use its totals to keep the comparison easy."
+    },
+    {
+      "id": "fill-team-and-generate",
+      "title": "Fill your team and generate the week in one click",
+      "body": "Enter staff in the employee field using one person per line. The live input format is **Name | role | days off**, with fields separated by vertical bars. The days-off portion uses day names such as Sat and Sun, separated by a comma. For example:\n\n`Ben | cook | Sat, Sun`\n\nThat line says Ben's role is cook and Ben is not available on Saturday or Sunday. For a person with no listed days off, leave the availability entry appropriately empty in the input format rather than inventing a day name. Keep spelling consistent with the sample format so the parser can interpret your list.\n\nBefore generating, confirm that the schedule's shift settings match your operation. You can use one or two shifts per day; choose two when your day is covered by separate shifts and one when a single daily shift covers the operating period. Do not add a second shift merely to fill space — extra shift demand changes what the generator must staff.\n\nNow press **Generate**. The tool places shifts automatically around the staff list, roles and days off. This is the step that turns an employee schedule template from a blank form into a plan: you supply constraints, and the solver assembles the week.\n\nUse manual editing only to fine-tune the generated result. A sensible edit is a small adjustment you can explain, such as swapping coverage after a late availability change. Avoid rebuilding every cell by hand; doing so throws away the automatic placement and makes it harder to understand why a later check flagged a problem.\n\nFor a reproducible worked pass, load the default example and press Generate. Then replace the sample names, change one person's days off and press Generate again. Compare the two grids: affected assignments and weekly hours should update, and the check results should be read again from the new run rather than assumed unchanged from the first."
+    },
+    {
+      "id": "check-coverage-and-hours",
+      "title": "Check coverage, days off, overtime and unfilled shifts",
+      "body": "A generated grid is a proposal until you read its checks. Review the three live result groups together instead of looking only for an attractive pattern of names.\n\n**Conflicts** point to assignments that clash with the constraints the solver is checking. When a conflict appears, return to the relevant person's availability or shift settings and generate again, or make a deliberate manual adjustment and recheck. **Unfilled shifts** show demand the schedule has not staffed. They are a coverage warning: a tidy-looking grid can still leave a shift short. **Overtime** flags weekly hours that cross the applicable overtime setting, helping you spot a costly or undesirable workload before publishing.\n\nNext, read per-person weekly hours alongside those results. A person can have no obvious day-level clash and still carry a week that is unbalanced compared with the rest of the team. When you enter pay rates, labor-cost figures also update from the assigned hours. Use those figures to compare staffing choices — for example, whether covering a gap with one person creates a heavier cost or workload than adjusting coverage elsewhere.\n\nTreat a clean result as a strong planning signal, not a guarantee that every real-world constraint is satisfied. Check results are planning aids, not legal-compliance advice. Local break rules, rest requirements, union agreements and contractual terms still need to be assessed for your workplace. Likewise, re-run Generate and review the checks after changing days off, rates, staff or shift settings; the old result no longer describes the new inputs."
+    },
+    {
+      "id": "export-and-print",
+      "title": "Export or print a clean schedule",
+      "body": "Finish by checking the schedule in the format your team will actually receive. On the free tier, export or print produces a PDF or print view with a small watermark. Use print preview to confirm that the week, names and daily assignments are legible before printing for a wall, noticeboard or handout.\n\nCSV and .ics are not included with free export. CSV is for moving schedule rows into a spreadsheet, while an .ics file is for importing calendar events into calendar applications; neither should be assumed to be available from the free template's download buttons. Watermark-free PDF export and watermark-free CSV and .ics exports belong to Pro.\n\nPro also raises the staffing and planning horizon for teams that outgrow a small single-week template. At present Pro is not on sale yet: checkout is opening soon, and no charge is made today. See the [Pro page](/employee-schedule-maker-pro/) for that scope and current availability rather than relying on old screenshots or third-party descriptions.\n\nWhatever format you choose, do one final pass against your source notes: spellings, days off, shift times and the week being published. The schedule is ready to share when its assignments, checks and exported view all describe the same week."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I manually change a shift after generating the week?",
+      "answer": "Yes. Edit the generated grid for fine-tuning, then check the affected person's weekly hours and the Conflicts, Overtime and Unfilled shifts results again. If you change many assignments, regenerate from corrected inputs instead."
+    },
+    {
+      "question": "Does the template record clock-ins or calculate payroll?",
+      "answer": "No. It builds and checks a work schedule. The weekly hours and labor-cost figures help you plan staffing; they are not time-clock records or payroll calculations."
+    }
+  ]
+}
