@@ -1,8 +1,8 @@
 {
   "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
-  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Watermarked PDF preview; clean PDF, CSV and .ics exports on Pro.",
+  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Free export is a watermarked PDF or print view only; Pro adds watermark-free PDF, CSV and .ics exports and is not on sale yet.",
   "h1": "Employee Schedule Maker",
-  "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. It is free for teams of up to 5 staff on a one-week schedule, with no sign-up. [See what Pro unlocks](/pricing/)",
+  "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. Free covers up to 5 staff on a one-week schedule with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro ($9/month or $90/year) adds up to 50 staff, 52 weeks and watermark-free PDF, CSV and .ics exports, and Pro is not on sale yet: checkout is opening soon and no charge is made today. [See Pro plans](/pricing/)",
   "ctas": [
     {
       "label": "Make my schedule now",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Prints the week",
-          "body": "A print-friendly view puts the grid and the totals on paper. The free tier's print and PDF carry a small watermark; Pro removes it."
+          "body": "A print-friendly view puts the grid and the totals on paper. Free print and PDF export always carry a small watermark; watermark-free PDF is part of Pro, which is not on sale yet."
         },
         {
           "title": "Stays private and free",
@@ -58,11 +58,11 @@
           },
           {
             "label": "Prints the week",
-            "value": "A print-friendly grid and totals; the free tier's print and PDF carry a small watermark, Pro removes it."
+            "value": "A print-friendly grid and totals; free PDF and print export are watermarked only (CSV and .ics are Pro features)."
           },
           {
             "label": "Stays private and free",
-            "value": "Runs on your device with no account, up to 5 staff on a one-week schedule. Pro lifts the limits to 50 staff and the whole year."
+            "value": "Runs on your device with no account, up to 5 staff on a one-week schedule. Pro lifts limits to 50 staff and 52 weeks (not on sale yet)."
           }
         ]
       }
@@ -97,7 +97,7 @@
     },
     {
       "question": "What happens when my team grows past the free limits?",
-      "answer": "Pro lifts the limits: up to 50 staff, schedules for the whole year, watermark-free PDF, Excel, CSV and .ics exports and labor-cost reports. It costs $9 a month or $69 a year ($5.75 a month, saving 36%), cancel anytime — refund details are on the [refund page](/refund/)."
+      "answer": "Free covers up to 5 staff for one week with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro ($9/month or $90/year) lifts the limits to up to 50 staff and 52 weeks and adds watermark-free PDF, CSV and .ics exports. Pro is not on sale yet: checkout is opening soon and nothing is charged today. [See Pro plans](/pricing/)"
     }
   ],
   "schema": {
@@ -111,7 +111,7 @@
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
       "lowPrice": "0",
-      "highPrice": "69",
+      "highPrice": "90",
       "offerCount": "3"
     }
   }

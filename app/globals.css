@@ -205,6 +205,18 @@ a:hover { color: var(--accent-strong); }
   font-size: 0.95rem;
   border: 1px solid #D8DEE6;
 }
+.esm-plans-free-cta {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.esm-plans-free-cta p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+}
 .esm-card {
   background: var(--surface);
   border-radius: var(--radius);

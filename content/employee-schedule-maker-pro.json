@@ -1,8 +1,8 @@
 {
   "title": "Employee Schedule Maker Pro – Auto-Scheduling for Larger Teams",
-  "description": "Employee Schedule Maker Pro: auto-scheduling for teams up to 50 staff, real-time hours, overtime and labor-cost totals, and PDF, Excel, CSV and .ics export.",
+  "description": "Employee Schedule Maker Pro for teams of 6 to 50: 52-week schedules plus watermark-free PDF, CSV and .ics exports. Pro ($9/month or $90/year) is not on sale yet; try the free watermarked PDF tool now.",
   "h1": "Employee Schedule Maker Pro",
-  "heroText": "The same browser-local scheduling tool from the [home page](/), presented for larger teams. One-click auto-scheduling, live conflict and overtime checks, labor-cost totals and clean exports. The free tier works out of the box for up to 5 staff and one week; the 5-person, one-week cap lifts once a Pro plan is active — exactly as stated on the [pricing page](/pricing/). The tool is on this page: try it above with the sample team.",
+  "heroText": "The free scheduler on this site handles up to 5 staff for one week with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro lifts that to up to 50 staff and 52-week schedules and adds watermark-free PDF, CSV and .ics exports. Pro costs $9/month or $90/year ($7.50/month equivalent, save 17%), with no free trial and no charge today because Pro is not on sale yet (checkout opening soon). [See Pro plans and free limits](/pricing/)",
   "ctas": [
     {
       "label": "See Pro plans",
@@ -67,20 +67,16 @@
         ],
         "rows": [
           {
-            "label": "PDF",
-            "value": "A print-ready weekly schedule; watermark-free on an active Pro plan."
+            "label": "PDF / print",
+            "value": "Free includes watermarked PDF/print export. Pro adds watermark-free PDF once checkout opens (Pro is not on sale yet)."
           },
           {
-            "label": "Excel",
-            "value": "The schedule as a spreadsheet for further editing and records."
+            "label": "CSV (Pro)",
+            "value": "Editable spreadsheet export. Included in Pro, which is not on sale yet; not included on Free."
           },
           {
-            "label": "CSV",
-            "value": "The schedule as plain comma-separated data for other tools."
-          },
-          {
-            "label": ".ics",
-            "value": "A calendar file you can import into Google, Apple and Outlook calendars."
+            "label": ".ics (Pro)",
+            "value": "Calendar file for Google, Apple and Outlook. Included in Pro, which is not on sale yet; not included on Free."
           }
         ]
       }
@@ -99,7 +95,7 @@
   "faq": [
     {
       "question": "How does Pro differ from the free tier?",
-      "answer": "As stated on the [pricing page](/pricing/): the free tier covers up to 5 staff scheduling one week at a time, while Pro lifts that to up to 50 staff and schedules up to 52 weeks ahead, with watermark-free exports and labor-cost reports."
+      "answer": "Free covers up to 5 staff for 1 week with watermarked PDF or print export only (no CSV or .ics). Pro ($9/month or $90/year) covers up to 50 staff and 52 weeks and adds watermark-free PDF, CSV and .ics exports. Pro is not on sale yet, so nothing is charged today."
     },
     {
       "question": "Do I need an account to try the free version?",
@@ -111,7 +107,7 @@
     },
     {
       "question": "Which export formats does Pro include?",
-      "answer": "The formats, their calendar import and the watermark rule are set out once in the Export section above; the [pricing page](/pricing/) states where the free tier ends and Pro begins."
+      "answer": "Pro includes watermark-free PDF, CSV and .ics calendar exports. Free includes watermarked PDF or print export only, never CSV or .ics. Pro is not on sale yet (checkout opening soon, no charge today); you can keep using the free watermarked PDF export now."
     }
   ]
 }

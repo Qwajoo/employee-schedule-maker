@@ -47,21 +47,30 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon</span>
+                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
               }
             />
             <PlanCard
               name={proYearItem?.title}
-              price="$69"
+              price="$90"
               period="per year"
-              terms="$5.75/mo equivalent · save 36%. Billed once a year. Cancel anytime."
+              terms="$7.50/mo equivalent · save 17%. Billed once a year. Cancel anytime."
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon</span>
+                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
               }
             />
           </Plans>
+          <div className="esm-plans-free-cta">
+            <a className="esm-button-primary" href="/#tool">
+              Continue with the free tool
+            </a>
+            <p>
+              Pro ($9/month or $90/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
+              previews and watermarked PDF/print export (no CSV or .ics) stay open now with no sign-up.
+            </p>
+          </div>
           <p>
             Scheduling more than 5 staff? The same tool, ready for up to 50, is on the{" "}
             <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
@@ -93,7 +102,7 @@ export default function PricingPage() {
                     <tr key={row.cells[0]}>
                       <th scope="row">{row.cells[0]}</th>
                       <td>{row.cells[1]}</td>
-                      <td>{proColumn[index]}</td>
+                      <td>{row.cells[2] ?? proColumn[index]}</td>
                     </tr>
                   ))}
                 </tbody>
