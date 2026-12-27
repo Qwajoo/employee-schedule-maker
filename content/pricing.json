@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Employee Schedule Maker Pro",
-  "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports — $9 a month or $69 a year once checkout opens.",
+  "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, clean CSV and .ics export, and labor-cost reports — $9 a month or $69 a year once checkout opens.",
   "h1": "Employee Schedule Maker Pro pricing",
   "heroText": "Two ways to use Employee Schedule Maker: a free tier for a small team's weekly schedule, and Pro for bigger teams, full-year scheduling and clean exports. Both run in your browser — no software to install. [Try the free tool first](/).",
   "ctas": [
@@ -43,7 +43,7 @@
           "body": "For teams of up to 50 staff, billed monthly.",
           "bullets": [
             "Up to 50 staff, schedules up to 52 weeks ahead",
-            "Watermark-free PDF, Excel and CSV exports",
+            "Watermark-free PDF and clean CSV exports",
             ".ics calendar files for Google, Outlook or Apple Calendar",
             "Labor-cost reports for payroll",
             "Cancel anytime — no long-term commitment"
@@ -101,7 +101,7 @@
           },
           {
             "cells": [
-              "Excel and CSV export",
+              "CSV export",
               "Not included"
             ],
             "status": "working",
