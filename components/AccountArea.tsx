@@ -23,6 +23,8 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import siteConfig from "../lib/site-config.json";
+const FREE_FIRST = Boolean((siteConfig as { freeFirstLaunch?: unknown }).freeFirstLaunch);
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -113,6 +115,7 @@ export function useAccount(): Account {
     () => ({ status: "loading" }) as Account,
   );
   useEffect(() => {
+    if (FREE_FIRST) { setAccount(unavailable); return; }
     if (current.status === "loading") void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
