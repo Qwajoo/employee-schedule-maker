@@ -40,6 +40,10 @@ export default function ProPage() {
             <ScheduleTool strings={uiStringsFor("en")} />
             <p>{inline(content.heroText)}</p>
             <p>{inline(toolSection.body)}</p>
+            <p>
+              Want a reusable starting layout to copy first? Use the{" "}
+              <a href="/employee-schedule-template/">Free Weekly Employee Schedule Template</a>.
+            </p>
           </Section>
         ) : null}
 
