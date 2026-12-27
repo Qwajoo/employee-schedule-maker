@@ -547,7 +547,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
         </p>
 
         <div className="esm-exports">
-          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
+          <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
             {t.printExport}
           </button>
           <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
@@ -563,6 +563,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
         {exportNotice && !isPro ? (
           <p className="esm-note" role="status">
             {t.proExportNotice}{" "}
+            <a href="#esm-free-pdf">Use free watermarked PDF</a>{" · "}
             <Link href="/pricing/">{t.proExportLink}</Link>
           </p>
         ) : null}

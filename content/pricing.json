@@ -1,24 +1,17 @@
 {
   "title": "Pricing – Employee Schedule Maker Pro",
-  "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, clean CSV and .ics export, and labor-cost reports — $9 a month or $69 a year once checkout opens.",
+  "description": "Free scheduling for up to 5 staff with watermarked PDF export. Pro ($9/month or $69/year) adds up to 50 staff, 52-week schedules, clean CSV and .ics exports and labor-cost reports — Pro is not on sale yet (coming soon).",
   "h1": "Employee Schedule Maker Pro pricing",
   "heroText": "Two ways to use Employee Schedule Maker: a free tier for a small team's weekly schedule, and Pro for bigger teams, full-year scheduling and clean exports. Both run in your browser — no software to install. [Try the free tool first](/).",
   "ctas": [
     {
-      "label": "Start free — no card",
-      "href": "/pricing/",
-      "primary": true,
-      "note": "coming-soon"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "note": "coming-soon"
+      "label": "Continue with the free tool",
+      "href": "/#tool",
+      "primary": true
     },
     {
       "label": "Start free — no account",
-      "href": "/",
+      "href": "/#tool",
       "primary": false
     }
   ],
@@ -26,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by team size and how far ahead you schedule. Pro checkout is in preparation — the plans below are shown, not on sale yet.",
+      "body": "Pick by team size and how far ahead you schedule. Pro is not on sale yet — Pro checkout is in preparation (coming soon) and no charge occurs before it opens. Free stays open with no sign-up.",
       "items": [
         {
           "title": "Free — $0",
@@ -34,7 +27,7 @@
           "bullets": [
             "One-click auto scheduling with conflict, overtime and labor-cost checks",
             "Per-person hours, overtime and labor-cost totals",
-            "Watermarked PDF and print export",
+            "Watermarked PDF and print export (CSV and .ics are Pro features)",
             "No sign-up, no card — everything runs in your browser"
           ]
         },
@@ -64,7 +57,7 @@
     {
       "id": "comparison",
       "title": "What differs between Free and Pro",
-      "body": "The same solver and the same checks on both tiers; Pro changes the limits and the exports.",
+      "body": "The same solver and the same checks on both tiers; Pro changes the limits and the exports. Pro is coming soon and not yet on sale.",
       "table": {
         "caption": "Free vs Pro",
         "columns": [
@@ -75,7 +68,8 @@
           {
             "cells": [
               "Staff per schedule",
-              "Up to 5"
+              "Up to 5",
+              "Up to 50"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -84,7 +78,8 @@
           {
             "cells": [
               "Schedule weeks ahead",
-              "1 week"
+              "1 week",
+              "Up to 52 weeks"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -93,7 +88,8 @@
           {
             "cells": [
               "PDF export",
-              "Watermarked"
+              "Watermarked",
+              "Watermark-free"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -102,7 +98,8 @@
           {
             "cells": [
               "CSV export",
-              "Not included"
+              "Not included",
+              "Included once Pro opens"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -111,7 +108,8 @@
           {
             "cells": [
               ".ics calendar file",
-              "Not included"
+              "Not included",
+              "Included once Pro opens"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -120,7 +118,8 @@
           {
             "cells": [
               "Labor-cost reports",
-              "Not included"
+              "In-grid totals",
+              "Included once Pro opens"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
@@ -129,7 +128,8 @@
           {
             "cells": [
               "Sign-up",
-              "Not needed"
+              "Not needed",
+              "Needed when Pro opens"
             ],
             "status": "working",
             "observedAt": "2026-12-25",
