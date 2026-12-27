@@ -12,6 +12,8 @@
 //   5. the solved week grid, hours/overtime/cost table, checks line, exports
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useAccount } from "../AccountArea";
 import {
   PATTERNS,
   DEFAULT_OPTIONS,
@@ -217,18 +219,36 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
       setError(t.pdfError);
     }
   };
+
+  const account = useAccount();
+  const isPro = account.status === "signed-in" && account.plan === "pro" && Boolean(account.subscription);
+  const [exportNotice, setExportNotice] = useState(false);
+  const [exportError, setExportError] = useState("");
+
   const exportCsv = () => {
+    if (!isPro) {
+      setExportNotice(true);
+      return;
+    }
     try {
       download(new Blob([csvOf(result)], { type: "text/csv;charset=utf-8" }), "employee-schedule.csv");
+      setExportError("");
+      setExportNotice(false);
     } catch {
-      setError(t.exportError);
+      setExportError(t.exportError);
     }
   };
   const exportIcs = () => {
+    if (!isPro) {
+      setExportNotice(true);
+      return;
+    }
     try {
       download(new Blob([icsOf(result)], { type: "text/calendar;charset=utf-8" }), "employee-schedule.ics");
+      setExportError("");
+      setExportNotice(false);
     } catch {
-      setError(t.exportError);
+      setExportError(t.exportError);
     }
   };
 
@@ -531,15 +551,22 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
             {t.printExport}
           </button>
           <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
-            {t.csvExport}
+            {isPro ? t.csvExport : t.csvExportPro}
           </button>
           <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
-            {t.icsExport}
+            {isPro ? t.icsExport : t.icsExportPro}
           </button>
           <p className="esm-note esm-feedback">
             Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
           </p>
         </div>
+        {exportNotice && !isPro ? (
+          <p className="esm-note" role="status">
+            {t.proExportNotice}{" "}
+            <Link href="/pricing/">{t.proExportLink}</Link>
+          </p>
+        ) : null}
+        {exportError ? <p className="esm-note esm-error" role="alert">{exportError}</p> : null}
         <p className="esm-note">{t.printNote}</p>
       </div>
     </div>
