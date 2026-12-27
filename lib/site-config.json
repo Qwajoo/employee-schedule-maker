@@ -1,6 +1,6 @@
 {
   "title": "Employee Schedule Maker",
-  "description": "Free employee schedule maker that runs in your browser. Auto-schedule shifts for your team, check conflicts and labor cost, export PDF or Excel. No sign up.",
+  "description": "Free employee schedule maker that runs in your browser. Auto-schedule shifts for your team, check conflicts and labor cost, and preview a watermarked PDF. Clean PDF, CSV and .ics exports on Pro.",
   "brandName": "Employee Schedule Maker",
   "domain": "employeeschedulemaker.app",
   "language": "en",
