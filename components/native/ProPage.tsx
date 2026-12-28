@@ -44,6 +44,9 @@ export default function ProPage() {
               Want a reusable starting layout to copy first? Use the{" "}
               <a href="/employee-schedule-template/">Free Weekly Employee Schedule Template</a>.
             </p>
+            <p>
+              Prefer preset shift patterns and one-click generation? Open the <a href="/shift-schedule-maker/">Shift Schedule Maker</a>.
+            </p>
           </Section>
         ) : null}
 
