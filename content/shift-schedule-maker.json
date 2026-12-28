@@ -1,0 +1,58 @@
+{
+  "title": "Shift Schedule Maker – Free, No Sign Up",
+  "description": "Build a weekly shift schedule in your browser with one-click auto scheduling, shift pattern presets, and hour, overtime, conflict and labor-cost checks.",
+  "h1": "Shift Schedule Maker",
+  "heroText": "Build a weekly shift schedule with the live tool on this page. A preset team and a completed Monday–Sunday schedule are already visible, so you can inspect the result before changing anything. Press **Generate Schedule** to solve again with your inputs, then use manual edits only for fine-tuning. No sign-up is required.",
+  "ctas": [
+    {
+      "label": "Open the main employee schedule maker",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "weekly-shift-tool",
+      "title": "A weekly shift schedule you can inspect immediately",
+      "body": "The shift schedule maker above is the working tool, preset for this weekly task rather than a link to a separate scheduling app. On initial load, the preset team and its rendered weekly schedule are already in place. The grid runs from Monday to Sunday, with staff assignments arranged so you can review individual workloads and daily coverage without assembling the first version cell by cell.\n\nStart by reading the example as a finished proposal. Check who is working each day, then look at the hours and check results beside the grid. If you want another automatic solution, press **Generate Schedule**. The solver uses the current staff, availability and shift settings to produce a populated weekly result. Manual editing is there for a small, deliberate adjustment after generation, such as responding to a late change—not for rebuilding the whole week by hand.\n\nTo make the tool your own, replace the preset names with your team and enter the days each person cannot work. Keep roles meaningful to your operation so the finished grid is easy for staff to read. Then generate again and review the new output rather than relying on the checks from the previous run. The main [employee schedule maker](/) provides the same core weekly workflow if you prefer to start from its default setup."
+    },
+    {
+      "id": "shift-pattern-presets",
+      "title": "Start with a weekly shift pattern preset",
+      "body": "Use the pattern tabs to preload a starting shift setup, then press **Generate Schedule** to fill the week. Each tab is a **weekly shift preset**, not an automated multi-week rotation cycle. In particular, the 2-2-3, Panama, Pitman and DuPont names here select starting shift lengths; they do not turn the tool into a multi-week rotation engine.\n\nThe tabs load the live presets as follows:\n\n- **2-2-3 / Panama:** loads 12-hour day and night shifts.\n- **Pitman:** loads 12-hour day and night shifts.\n- **DuPont:** loads 12-hour day and night shifts.\n- **4x10:** loads a 10-hour shift.\n- **Restaurant:** loads the Restaurant weekly preset from the live tool.\n- **8h 3-shift:** loads the 8h 3-shift weekly preset from the live tool.\n\nAfter switching tabs, read the loaded shift settings before generating so you know which durations and demand the solver is working with. A preset gives the week a starting structure; it does not promise that every named rotation pattern will be reproduced across future weeks. If you need a longer horizon, plan additional weeks separately and carry the intended pattern forward yourself rather than treating separate weekly results as one solver-enforced rotation."
+    },
+    {
+      "id": "hours-costs-and-conflict-checks",
+      "title": "Read hours, labor cost and conflicts beside the grid",
+      "body": "The schedule and its checks belong together. Per-person total hours show how much work the generated week assigns to each person. Overtime hours identify weekly work above the applicable overtime setting, and labor-cost estimates calculate from the hourly rates you enter alongside the assigned hours. If you change a rate or staffing assignment, generate or recheck as appropriate and read the updated figures.\n\nTreat the overtime and labor-cost results as **informational** planning checks. They help you compare workloads and staffing choices; they do not replace payroll calculations, a review of local requirements or your own judgment about a workable week.\n\nAlso read the live tool's three result outputs:\n\n- **Conflicts** flag assignments that clash with the constraints being checked. Review the relevant availability and shift inputs, adjust them and generate again, or make a deliberate manual fine-tuning edit.\n- **Overtime** highlights people whose weekly hours cross the overtime setting. Compare the flagged workload with the rest of the team before publishing.\n- **Unfilled shifts** show shift demand that the result has not staffed. A grid can look tidy while still having a coverage gap, so do not skip this output.\n\nFor a practical test, change one person's days off, run Generate Schedule and confirm that the Monday–Sunday result repopulates. Then review Conflicts, Overtime and Unfilled shifts from that new run. If you also try another team in place of the preset, keep the same discipline: generate first, inspect totals and checks second, and reserve manual edits for the last small corrections."
+    },
+    {
+      "id": "free-tier-and-export",
+      "title": "Free weekly export, with clear limits",
+      "body": "The free tier provides **up to 5 staff, one week, watermarked PDF and print export, with no sign-up and browser-local processing**. Your scheduling inputs and the resulting schedule are handled in your browser rather than uploaded for cloud processing. This free allowance is the same wherever it is stated on the site.\n\nBefore handing the schedule to your team, use PDF export or print and confirm that the output opens or prints successfully. Check that it contains the schedule grid and the visible totals you reviewed, and that the watermark is present. Print preview is a useful final check for legibility before putting the week on a wall or noticeboard. This page does not promise watermark-free output or additional export formats.\n\nEmployee Schedule Maker Pro is not on sale yet. There is no active checkout, billing link, price claim or free trial of Pro. Its intended scope for larger teams, longer horizons and expanded export is explained on the [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) page, where its current availability is kept clear."
+    },
+    {
+      "id": "tool-support-and-troubleshooting",
+      "title": "Tool support: inputs, regeneration and clean exports",
+      "body": "When a generated week does not look right, change one input group at a time and regenerate. That makes it easier to connect a change in the result to a change you actually made. Enter employees one per line in the live input format **Name | role | days off**, using vertical bars between fields. For days off, use short day names such as Sat and Sun, separated by a comma when there is more than one. A line such as `Ben | cook | Sat, Sun` tells the tool that Ben's role is cook and that Saturday and Sunday are unavailable. Keep the format consistent with the preset lines already shown in the field.\n\nIf Generate Schedule produces a populated grid but you still see Unfilled shifts, review shift demand and availability before editing cells. More restrictive availability or demand that is hard to cover can leave gaps. Adjust the underlying inputs where they are wrong, then generate again. If Conflicts appear after a manual fine-tuning edit, return to the last automatic result where possible or correct the edited assignment and run the checks again.\n\nFor shift-length questions, return to the pattern tab and verify what it loads: the 12-hour day and night setup for 2-2-3 / Panama, Pitman and DuPont, the 10-hour shift for 4x10, and the live Restaurant or 8h 3-shift setup for those tabs. Do not infer a multi-week rotation from a tab name. Generate one Monday–Sunday week, inspect it, and keep any separate week as its own result.\n\nWhen troubleshooting labor-cost estimates, confirm that hourly rates are entered for the people you want included in the estimate. A rate change affects the estimate, while a shift assignment change can affect both assigned hours and cost. Always use the totals visible in the current result. Before printing, re-check names, day headings and per-person figures at a readable size, then confirm the exported or printed page retains the grid, those totals and the watermark.\n\nPrefer a table you can fill yourself? Use the editable [weekly employee schedule template](/employee-schedule-template/). It is better suited to manual layout work, while this page is built around one-click generation followed by fine-tuning."
+    },
+    {
+      "id": "generate-your-week",
+      "title": "Generate your shift schedule",
+      "body": "Return to the preset team or enter your own staff and availability, choose a weekly shift preset and review the checks after each run. [Generate Schedule](#tool) will take you straight back to the live tool on this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My team needs more than a small single-week plan. Where should I look?",
+      "answer": "Review the intended larger-team and longer-horizon scope on [Employee Schedule Maker Pro](/employee-schedule-maker-pro/). That page also states the current availability, so you can distinguish planned paid scope from what the free weekly tool does today."
+    },
+    {
+      "question": "I want a blank grid to fill in by hand. Is that a different tool?",
+      "answer": "Yes. The [editable weekly employee schedule template](/employee-schedule-template/) is the better starting point when you want to work directly in a weekly layout rather than generate assignments automatically."
+    },
+    {
+      "question": "What should I do when someone calls out after the week is generated?",
+      "answer": "Update that person's availability, generate again and read Conflicts, Overtime and Unfilled shifts from the new result. Use a manual edit only if a small final swap resolves a specific coverage problem, then check the affected person's hours and totals before exporting."
+    }
+  ]
+}
