@@ -74,25 +74,83 @@ export async function handleContact(request, env) {
 
 // First-party funnel events from components/SiteEvents.tsx. Aggregate mode
 // (empty sid) carries no identifiers; never store sid or attempt ids.
+// Server-only names are written straight into D1 by the Worker (with evs_ + 16 hex ids),
+// never accepted from a page POST to /api/_site/events.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started",
+  "checkout_completed", "checkout_expired", "payment_failed",
+]);
+
+function eventServerVersion(env) {
+  return String(env.SHIPSITE_EVENT_VERSION || env.SHIPSITE_VERSION_ID || "");
+}
+
+// Measurement mode defaults to privacy-preserving aggregate (lib/site-config.json
+// runtimePrivacy.analytics = "aggregate"): no sid is persisted and attempt ids are
+// dropped. Only an explicit "visitor" mode stores a pseudonymous sid.
+function isAggregateMode(env) {
+  const configured = String(
+    env.SHIPSITE_MEASUREMENT_MODE || env.SHIPSITE_ANALYTICS_MODE || "aggregate"
+  ).toLowerCase();
+  return configured !== "visitor";
+}
+
+// Direct D1 write for the Worker's own verified server events (checkout/purchase/refund).
+export async function recordServerEvent(env, name, props = {}) {
+  if (!env.DB) throw new Error("storage_unavailable");
+  if (!SERVER_ONLY_EVENTS.has(name)) throw new Error("not_a_server_event");
+  const hex = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const id = "evs_" + hex;
+  const merged = { ...props };
+  const ver = eventServerVersion(env);
+  if (ver) merged.site_version_id = ver;
+  const now = new Date();
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, probe, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, "", JSON.stringify(merged), now.toISOString(), null, 0, now.getTime()).run();
+  return id;
+}
+
 export async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   let body;
-  try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
-  if (!env.DB) {
-    // Never silently drop events: a 204 would hide a missing D1 binding.
-    console.error("event-store-missing-binding: no D1 database bound (env.DB)");
-    return json({ error: "storage_unavailable", detail: "Event storage is not available." }, 503);
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const items = Array.isArray(body) ? body : Array.isArray(body?.events) ? body.events : [body];
+  if (items.length === 0 || items.length > 50) return json({ error: "invalid_events" }, 400);
+  for (const item of items) {
+    const name = String(item?.name ?? "");
+    if (!/^[a-z][a-z0-9_]{0,63}$/.test(name)) return json({ error: "invalid_event_name" }, 400);
+    if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "server_event_only", name }, 400);
   }
+  const aggregate = isAggregateMode(env);
   try {
-    const props = body?.props && typeof body.props === "object"
-      ? JSON.stringify({ site_version_id: body.props.site_version_id ?? env.SHIPSITE_EVENT_VERSION ?? undefined, ...body.props })
-      : null;
-    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
-      .bind(String(body?.name ?? "").slice(0, 64), String(body?.path ?? "").slice(0, 512), props, Date.now()).run();
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const stmts = items.map((item) => {
+      const props = item.props && typeof item.props === "object" && !Array.isArray(item.props) ? { ...item.props } : {};
+      if (aggregate) {
+        delete props.sid;
+        delete props.attempt_id;
+      }
+      if (props.probe === undefined && item.probe !== undefined) props.probe = item.probe;
+      const probe = props.probe ? 1 : 0;
+      const sid = aggregate ? null : (typeof item.sid === "string" && item.sid ? item.sid.slice(0, 128) : null);
+      let occurredAt = nowIso;
+      if (typeof item.occurred_at === "string" && !Number.isNaN(Date.parse(item.occurred_at))) occurredAt = new Date(item.occurred_at).toISOString();
+      else if (typeof item.ts === "number" && Number.isFinite(item.ts)) occurredAt = new Date(item.ts).toISOString();
+      const id = "evt_" + crypto.randomUUID();
+      const path = typeof item.path === "string" ? item.path.slice(0, 512) : "";
+      return env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, probe, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(id, String(item.name).slice(0, 64), path, JSON.stringify(props), occurredAt, sid, probe, nowMs);
+    });
+    if (stmts.length === 1) await stmts[0].run();
+    else await env.DB.batch(stmts);
   } catch (error) {
-    console.error("event-store-failed:", error?.message ?? error);
+    return json({ error: "storage_failed", detail: String(error?.message ?? error) }, 500);
   }
-  return new Response(null, { status: 204 });
+  return json({ ok: true, stored: items.length }, 200);
 }
 
 // Free tier limits (site fact table): 5 staff, 1 week, watermarked preview.
