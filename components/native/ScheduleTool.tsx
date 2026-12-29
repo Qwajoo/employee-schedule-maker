@@ -121,6 +121,10 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   const [pasteIssues, setPasteIssues] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [announce, setAnnounce] = useState("");
+  // The tool's own run state, committed to data-state so the measurement kit
+  // (components/SiteEvents.tsx) sees idle → working → success/error and
+  // reports task_start and task_complete once per visitor-triggered run.
+  const [runState, setRunState] = useState<"idle" | "working" | "success" | "error">("idle");
 
   const atLimit = rows.length >= FREE_ROW_LIMIT;
 
@@ -199,9 +203,11 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
     if (rows.length === 0) {
       setError(t.errorNoStaff);
       setAnnounce(t.errorNoStaff);
+      setRunState("error");
       return;
     }
     setError("");
+    setRunState("working");
     setRunId((n) => n + 1);
     setAnnounce(
       formatMessage(t.resultAnnounce, {
@@ -210,6 +216,10 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
         unfilled: result.checks.unfilled,
       }),
     );
+    // Commit success on its own tick so the measurement kit sees
+    // idle → working → success as two separate data-state transitions
+    // (task_start, then task_complete — never a same-tick collapse).
+    setTimeout(() => setRunState("success"), 0);
   };
 
   const exportPdf = () => {
@@ -261,7 +271,7 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
       className="esm-tool"
       data-capability="schedule-generator"
       data-operation="generate-schedule"
-      data-state={error || pasteIssues.length > 0 ? "error" : "success"}
+      data-state={runState === "working" ? "working" : error || pasteIssues.length > 0 ? "error" : runState}
     >
       {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
       <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
