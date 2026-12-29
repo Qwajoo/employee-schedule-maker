@@ -7,7 +7,12 @@ type Item = { title: string; body: string };
 type FaqEntryJson = { question: string; answer: string };
 
 export default function RefundPage() {
-  const content = refundContent;
+  const content = refundContent as unknown as {
+    h1: string;
+    sections: { id: string; title: string; body: string; items?: Item[] }[];
+    faq?: FaqEntryJson[];
+  };
+  const faq = content.faq ?? [];
 
   return (
     <>
@@ -33,14 +38,16 @@ export default function RefundPage() {
               </Section>
             ),
           )}
-          <Section id="refund-questions" title="Refund questions">
-            <Faq
-              items={(content.faq as FaqEntryJson[]).map((entry) => ({
-                question: entry.question,
-                answer: inline(entry.answer),
-              }))}
-            />
-          </Section>
+          {faq.length ? (
+            <Section id="refund-questions" title="Refund questions">
+              <Faq
+                items={faq.map((entry) => ({
+                  question: entry.question,
+                  answer: inline(entry.answer),
+                }))}
+              />
+            </Section>
+          ) : null}
           <Section id="back" title="Ready to schedule?">
             <p>
               <a className="esm-button-primary" href="/#tool">

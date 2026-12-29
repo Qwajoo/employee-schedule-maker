@@ -6,7 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 type Item = { label: ReactNode; href: string };
 
-export default function MobileMenu({ items }: { items: Item[] }) {
+export default function MobileMenu({ items, children }: { items: Item[]; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const t = uiStringsFor("en");
@@ -37,6 +37,7 @@ export default function MobileMenu({ items }: { items: Item[] }) {
           {items.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
           ))}
+          {children ? <div className="esm-menu-account">{children}</div> : null}
         </nav>
       ) : null}
     </div>

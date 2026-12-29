@@ -205,6 +205,14 @@ a:hover { color: var(--accent-strong); }
   font-weight: 600;
   font-size: 0.95rem;
   border: 1px solid #D8DEE6;
+  text-decoration: none;
+  cursor: default;
+  pointer-events: none;
+}
+.esm-plan-soon:hover,
+.esm-plan-soon:focus {
+  text-decoration: none;
+  color: var(--esm-ink-soft, #4B5A6E);
 }
 .esm-plans-free-cta {
   margin-top: 24px;

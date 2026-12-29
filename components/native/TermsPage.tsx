@@ -7,7 +7,12 @@ type Item = { title: string; body: string };
 type FaqEntryJson = { question: string; answer: string };
 
 export default function TermsPage() {
-  const content = termsContent;
+  const content = termsContent as unknown as {
+    h1: string;
+    sections: { id: string; title: string; body: string; items?: Item[] }[];
+    faq?: FaqEntryJson[];
+  };
+  const faq = content.faq ?? [];
   const responsibilities = content.sections.find((s) => s.id === "your-responsibilities");
 
   return (
@@ -34,14 +39,16 @@ export default function TermsPage() {
               />
             </Section>
           ) : null}
-          <Section id="terms-questions" title="Terms questions">
-            <Faq
-              items={(content.faq as FaqEntryJson[]).map((entry) => ({
-                question: entry.question,
-                answer: inline(entry.answer),
-              }))}
-            />
-          </Section>
+          {faq.length ? (
+            <Section id="terms-questions" title="Terms questions">
+              <Faq
+                items={faq.map((entry) => ({
+                  question: entry.question,
+                  answer: inline(entry.answer),
+                }))}
+              />
+            </Section>
+          ) : null}
         </Section>
       </main>
       <SiteFooter />

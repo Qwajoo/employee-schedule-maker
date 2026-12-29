@@ -5,7 +5,10 @@ import cookiesContent from "@/content/cookies.json";
 type Item = { title: string; body: string };
 
 export default function CookiesPage() {
-  const content = cookiesContent;
+  const content = cookiesContent as unknown as {
+    h1: string;
+    sections: { id: string; title: string; body: string; items?: Item[] }[];
+  };
 
   return (
     <>

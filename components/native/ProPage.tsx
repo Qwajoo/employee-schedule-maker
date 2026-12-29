@@ -7,12 +7,22 @@ import proContent from "@/content/employee-schedule-maker-pro.json";
 
 type SectionJson = { id: string; title: string; body?: string };
 type FaqEntryJson = { question: string; answer: string };
+type Item = { label?: string; text?: string; h?: string; b?: string };
 
 // Landing variant for the Pro search need: the same browser-local engine
 // (ScheduleTool) sits directly below a short H1 hint, and the topic guide and
 // answers follow it in the order stored in content/employee-schedule-maker-pro.json.
 export default function ProPage() {
-  const content = proContent;
+  const content = proContent as unknown as {
+    h1: string;
+    description: string;
+    heroText: string;
+    ctas: { label: string; href: string }[];
+    sections: { id: string; title: string; body: string; items?: Item[] }[];
+    faq?: FaqEntryJson[];
+    toolSection?: SectionJson;
+    faqTitle?: string;
+  };
   const cta = content.ctas.find((item) => item.href === "/pricing/") ?? content.ctas[0];
   const toolId = "tool";
   const sections = content.sections as SectionJson[];
@@ -25,7 +35,7 @@ export default function ProPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <Section id="top" title={content.h1} level={1} lead={content.heroHint}>
+        <Section id="top" title={content.h1} level={1}>
           {cta ? (
             <p>
               <a className="esm-button-primary" href={cta.href}>
@@ -58,7 +68,7 @@ export default function ProPage() {
 
         <Section id="faq" title={faqTitle}>
           <Faq
-            items={(content.faq as FaqEntryJson[]).map((entry) => ({
+            items={((content.faq ?? []) as FaqEntryJson[]).map((entry) => ({
               question: entry.question,
               answer: inline(entry.answer),
             }))}
