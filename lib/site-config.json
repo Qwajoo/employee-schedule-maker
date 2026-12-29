@@ -240,6 +240,17 @@
       "navLabel": "Shift schedule maker",
       "lastModified": "2026-12-28",
       "canonical": "/shift-schedule-maker/"
+    },
+    {
+      "path": "/how-to-make-a-work-schedule/",
+      "contentKey": "how-to-make-a-work-schedule",
+      "role": "guide",
+      "title": "How to Make a Work Schedule: 5 Steps and Example",
+      "description": "Learn how to make a work schedule in five steps. Edit a real 5-person example, check conflicts, overtime and labor cost, then print or export your weekly roster.",
+      "index": true,
+      "navLabel": "Make a Work Schedule",
+      "lastModified": "2026-12-29",
+      "canonical": "/how-to-make-a-work-schedule/"
     }
   ],
   "nav": [
@@ -258,6 +269,10 @@
     {
       "label": "Shift schedule maker",
       "href": "/shift-schedule-maker/"
+    },
+    {
+      "label": "Make a Work Schedule",
+      "href": "/how-to-make-a-work-schedule/"
     }
   ],
   "navGroups": [],
@@ -981,6 +996,10 @@
         {
           "label": "Shift schedule maker",
           "href": "/shift-schedule-maker/"
+        },
+        {
+          "label": "Make a Work Schedule",
+          "href": "/how-to-make-a-work-schedule/"
         }
       ]
     },

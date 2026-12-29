@@ -72,6 +72,10 @@ export default function ShiftScheduleMakerPage() {
         ))}
 
         <Section id="faq" title="Shift schedule maker questions">
+          <p>
+            Starting from a blank week? Read our step-by-step guide on{" "}
+            <a href="/how-to-make-a-work-schedule/">how to make a work schedule</a>.
+          </p>
           <Faq
             items={(content.faq as FaqEntryJson[]).map((entry) => ({
               question: entry.question,
