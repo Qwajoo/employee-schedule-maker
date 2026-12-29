@@ -1,4 +1,4 @@
-import { Faq, Section, inline } from "@/components/Layout";
+import { Faq, HeroTool, Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
@@ -28,21 +28,9 @@ export default function EmployeeScheduleTemplatePage() {
     <>
       <SiteHeader />
       <main id="main">
-        <Section id="top" title={content.h1} lead={content.heroText} level={1}>
-          <div className="esm-cta-row">
-            {content.ctas.map((cta) => (
-              <p key={cta.href}>
-                <a className={cta.primary ? "esm-button-primary" : "esm-button-secondary"} href={cta.href}>
-                  {cta.label}
-                </a>
-              </p>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="tool" title="Weekly schedule template editor">
+        <HeroTool id="tool" title={content.h1} intro={inline(content.heroText)}>
           <ScheduleTool strings={uiStringsFor("en")} />
-        </Section>
+        </HeroTool>
 
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
@@ -64,6 +52,16 @@ export default function EmployeeScheduleTemplatePage() {
             }))}
           />
         </Section>
+
+        <Closing
+          title={content.h1}
+          line={content.description}
+          action={
+            <a className="esm-button-primary" href="#tool">
+              Fill the template in the maker
+            </a>
+          }
+        />
       </main>
       <SiteFooter />
     </>

@@ -9,7 +9,7 @@ type Item = { title: string; body: string };
 export default function ContactPage() {
   const content = contactContent;
   const whatToWrite = content.sections.find((s) => s.id === "what-to-write");
-  const cannotHelp = content.sections.find((s) => s.id === "what-we-cant-help-with");
+  const cannotHelp = content.sections.find((s) => s.id === "what-we-cannot-help");
 
   return (
     <>
@@ -35,13 +35,15 @@ export default function ContactPage() {
 
         {cannotHelp ? (
           <Section id={cannotHelp.id} title={cannotHelp.title} lead={inline(cannotHelp.body)}>
-            <Points
-              items={(cannotHelp.items as Item[]).map((item) => ({
-                title: item.title,
-                text: item.body,
-                key: item.title,
-              }))}
-            />
+            {Array.isArray(cannotHelp.items) ? (
+              <Points
+                items={(cannotHelp.items as Item[]).map((item) => ({
+                  title: item.title,
+                  text: item.body,
+                  key: item.title,
+                }))}
+              />
+            ) : null}
           </Section>
         ) : null}
 

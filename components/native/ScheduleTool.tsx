@@ -1,17 +1,13 @@
 "use client";
 
-// The first-screen scheduling workbench. The schedule is solved the moment
-// the page opens (a 5-person sample team, restaurant pattern) and rebuilds
-// deterministically on every edit — all client-side, no network call.
-//
-// Inputs, top to bottom:
-//   1. quick shift-pattern tabs (restaurant, 2-2-3, Pitman, DuPont, 4x10, 8h 3-shift)
-//   2. a visual employee row editor (name, role, unavailable-day toggles, remove)
-//   3. "More options": max hours, hourly rate, and the advanced paste-as-text box
-//   4. Generate Schedule — re-runs the solver from the current rows
-//   5. the solved week grid, hours/overtime/cost table, checks line, exports
+// Client-side weekly roster solver. Computes in-browser with no network call.
+// DOM contract: data-tool-input="staff" (lines: Name, Role, MaxHours, Rate, DaysOff),
+// data-tool-input="weeks", #esm-generate (data-tool-action="generate"),
+// data-tool-output="schedule-grid", root data-state ("preview" before a run,
+// "working" during solve, then "success" or "error"). Legacy pipe-paste textarea
+// keeps id/name/data-tool-input "esmstaff" inside folded <details>.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useAccount } from "../AccountArea";
 import {
@@ -30,32 +26,23 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 const FREE_ROW_LIMIT = 5;
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const usd = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => `$${usd.format(n)}`;
+
 const ICS_BASE_MONDAY = () => {
   const now = new Date();
-  const day = (now.getDay() + 6) % 7; // 0 = Monday
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
-  return monday;
+  const day = (now.getDay() + 6) % 7;
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
 };
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
-
+function pad(n: number) { return String(n).padStart(2, "0"); }
 function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
 }
-
-function csvEscape(value: string) {
-  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
-}
-
+function csvEscape(value: string) { return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value; }
 function csvOf(result: ScheduleResult) {
   const lines: string[] = [];
   lines.push(["Shift", ...DAY_SHORT].map(csvEscape).join(","));
@@ -69,11 +56,10 @@ function csvOf(result: ScheduleResult) {
   lines.push("");
   lines.push(["Person", "Role", "Shifts", "Hours", "Overtime", "Est. cost"].map(csvEscape).join(","));
   result.hours.forEach((p) => {
-    lines.push([p.name, p.role, String(p.shifts), `${p.hours}h`, `${p.overtime}h`, `$${p.cost.toFixed(2)}`].map(csvEscape).join(","));
+    lines.push([p.name, p.role, String(p.shifts), `${p.hours} h`, `${p.overtime} h`, money(p.cost)].map(csvEscape).join(","));
   });
   return lines.join("\n");
 }
-
 function icsOf(result: ScheduleResult) {
   const monday = ICS_BASE_MONDAY();
   const stamp = (dayOffset: number, time: string, addDays = 0) => {
@@ -83,173 +69,126 @@ function icsOf(result: ScheduleResult) {
     d.setHours(h, m, 0, 0);
     return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   };
-  const out = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Employee Schedule Maker//Schedule//EN",
-    "CALSCALE:GREGORIAN",
-  ];
+  const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Employee Schedule Maker//Schedule//EN", "CALSCALE:GREGORIAN"];
   let n = 0;
   result.shifts.forEach((shift, s) => {
-    result.assignments
-      .filter((a) => a.shiftIndex === s && a.staffIndex !== null)
-      .forEach((a) => {
-        const startDay = a.day;
-        const crossesMidnight = Number(shift.end.split(":")[0]) <= Number(shift.start.split(":")[0]);
-        n += 1;
-        out.push(
-          "BEGIN:VEVENT",
-          `UID:esm-${n}-${startDay}-${s}@employeeschedulemaker.app`,
-          `SUMMARY:${shift.label} - ${result.staff[a.staffIndex as number].name}`,
-          `DTSTART:${stamp(startDay, shift.start)}`,
-          `DTEND:${stamp(startDay, shift.end, crossesMidnight ? 1 : 0)}`,
-          "END:VEVENT",
-        );
-      });
+    result.assignments.filter((a) => a.shiftIndex === s && a.staffIndex !== null).forEach((a) => {
+      const crosses = Number(shift.end.split(":")[0]) <= Number(shift.start.split(":")[0]);
+      n += 1;
+      out.push("BEGIN:VEVENT", `UID:esm-${n}-${a.day}-${s}@employeeschedulemaker.app`, `SUMMARY:${shift.label} - ${result.staff[a.staffIndex as number].name}`, `DTSTART:${stamp(a.day, shift.start)}`, `DTEND:${stamp(a.day, shift.end, crosses ? 1 : 0)}`, "END:VEVENT");
+    });
   });
   out.push("END:VCALENDAR");
   return out.join("\r\n");
 }
 
 export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
-  const [rows, setRows] = useState<StaffMember[]>(() => sampleStaff());
+  const initialSample = useMemo(() => sampleStaff(), []);
+  const [rows, setRows] = useState<StaffMember[]>(initialSample);
+  const [staffText, setStaffText] = useState(() => staffToText(initialSample));
+  const [pipeText, setPipeText] = useState(() => initialSample.map((s) => `${s.name} | ${s.role} | ${s.daysOff.length ? s.daysOff.map((d) => DAY_SHORT[d]).join(", ") : "-"}`).join("\n"));
   const [pattern, setPattern] = useState<PatternId>(DEFAULT_OPTIONS.pattern);
   const [maxHours, setMaxHours] = useState(DEFAULT_OPTIONS.maxHoursPerWeek);
   const [rate, setRate] = useState(DEFAULT_OPTIONS.hourlyRate);
-  const [runId, setRunId] = useState(0);
-  const [paste, setPaste] = useState(() => staffToText(sampleStaff()));
+  const [weeks, setWeeks] = useState(1);
   const [pasteIssues, setPasteIssues] = useState<string[]>([]);
-  const [error, setError] = useState("");
+  const [hasRun, setHasRun] = useState(false);
+  const [working, setWorking] = useState(false);
   const [announce, setAnnounce] = useState("");
 
-  const atLimit = rows.length >= FREE_ROW_LIMIT;
-
-  const result = useMemo(
-    () =>
-      generateScheduleFromStaff(rows, {
-        pattern,
-        maxHoursPerWeek: maxHours,
-        hourlyRate: rate,
-      }),
-    // runId forces a fresh solve on "Generate Schedule" even when nothing changed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rows, pattern, maxHours, rate, runId],
-  );
-
-  // Keep the advanced paste box in step with the rows unless the visitor is
-  // typing in it right now.
   useEffect(() => {
-    const active = document.activeElement;
-    if (!(active instanceof HTMLTextAreaElement && active.id === "esmstaff")) {
-      setPaste(staffToText(rows));
+    if (document.activeElement?.id !== "esm-staff-lines") setStaffText(staffToText(rows));
+    if (document.activeElement?.id !== "esmstaff") {
+      setPipeText(rows.map((s) => `${s.name} | ${s.role} | ${s.daysOff.length ? s.daysOff.map((d) => DAY_SHORT[d]).join(", ") : "-"}`).join("\n"));
     }
   }, [rows]);
 
-  const setRow = (i: number, patch: Partial<StaffMember>) => {
-    setError("");
-    setRows((prev) => prev.map((row, j) => (j === i ? { ...row, ...patch } : row)));
+  const effectiveRows = useMemo(() => rows.map((r) => ({
+    ...r,
+    maxHours: r.maxHours ?? maxHours,
+    rate: r.rate ?? rate,
+  })), [rows, maxHours, rate]);
+
+  const result = useMemo(
+    () => generateScheduleFromStaff(effectiveRows, { pattern, maxHoursPerWeek: maxHours, hourlyRate: rate }),
+    [effectiveRows, pattern, maxHours, rate],
+  );
+
+  const runError = working ? "" : pasteIssues.length > 0
+    ? pasteIssues[0]
+    : hasRun && rows.length === 0
+      ? t.errorNoStaff
+      : hasRun && result.checks.unfilled > 0
+        ? `Not enough available staff: ${result.checks.unfilled} shifts are unfilled within the weekly hour caps. Add staff or raise max hours (or trim shifts) to cover every shift.`
+        : "";
+
+  const rootState = working ? "working" : runError || pasteIssues.length > 0 ? "error" : hasRun ? "success" : "preview";
+
+  const applyStaffText = (text: string) => {
+    setStaffText(text);
+    const parsed = parseStaff(text, rate);
+    setPasteIssues(parsed.issues);
+    if (parsed.staff.length > 0 || text.trim() === "") setRows(parsed.staff.slice(0, FREE_ROW_LIMIT));
   };
 
-  const toggleOff = (i: number, day: number) => {
-    setError("");
-    setRows((prev) =>
-      prev.map((row, j) => {
-        if (j !== i) return row;
-        const daysOff = row.daysOff.includes(day)
-          ? row.daysOff.filter((d) => d !== day)
-          : [...row.daysOff, day].sort((a, b) => a - b);
-        return { ...row, daysOff };
-      }),
-    );
-  };
-
-  const addRow = () => {
-    if (atLimit) return;
-    setError("");
-    setRows((prev) => [...prev, { name: "", role: "", daysOff: [] }]);
-  };
-
-  const removeRow = (i: number) => {
-    setError("");
-    setRows((prev) => prev.filter((_, j) => j !== i));
-  };
-
-  const resetSample = () => {
-    setError("");
-    setRows(sampleStaff());
-  };
-
-  const clearAll = () => {
-    setRows([]);
-  };
-
-  const onPasteChange = (text: string) => {
-    setPaste(text);
-    // Any dash in the days-off column (—, –, −) means "no days off", exactly as
-    // the hint shows it; parseStaff only knows the ASCII "-".
-    const { staff, issues } = parseStaff(text.replace(/[\u2010-\u2015\u2212]/g, "-"));
-    setPasteIssues(issues);
-    if (staff.length > 0) {
-      setError("");
-      setRows(staff.slice(0, FREE_ROW_LIMIT));
-    }
+  const onPipeChange = (text: string) => {
+    setPipeText(text);
+    const normalised = text.replace(/[\u2010-\u2015\u2212]/g, "-");
+    // Pipe lines: Name | Role | DaysOff (| MaxHours | Rate optional)
+    const converted = normalised.split(/\r?\n/).map((ln) => {
+      if (!ln.includes("|")) return ln;
+      const f = ln.split("|").map((s) => s.trim());
+      if (f.length <= 3) {
+        return `${f[0] || ""}, ${f[1] || "Staff"}, ${maxHours}, ${rate}${f[2] && f[2] !== "-" ? ", " + f[2] : ""}`;
+      }
+      return `${f[0] || ""}, ${f[1] || "Staff"}, ${f[3] || maxHours}, ${f[4] || rate}${f[2] && f[2] !== "-" ? ", " + f[2] : ""}`;
+    }).join("\n");
+    const parsed = parseStaff(converted, rate);
+    setPasteIssues(parsed.issues);
+    if (parsed.staff.length > 0 || text.trim() === "") setRows(parsed.staff.slice(0, FREE_ROW_LIMIT));
   };
 
   const generate = () => {
-    if (rows.length === 0) {
-      setError(t.errorNoStaff);
-      setAnnounce(t.errorNoStaff);
+    setErrorlessGenerate();
+  };
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+  function setErrorlessGenerate() {
+    if (pasteIssues.length > 0 || rows.length === 0) {
+      setHasRun(true);
+      setWorking(false);
+      const msg = pasteIssues[0] || t.errorNoStaff;
+      setAnnounce(msg);
       return;
     }
-    setError("");
-    setRunId((n) => n + 1);
-    setAnnounce(
-      formatMessage(t.resultAnnounce, {
-        conflicts: result.checks.conflicts,
-        overtime: result.checks.overtimeHours,
-        unfilled: result.checks.unfilled,
-      }),
-    );
-  };
+    setWorking(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setWorking(false);
+      setHasRun(true);
+      const r = generateScheduleFromStaff(effectiveRows, { pattern, maxHoursPerWeek: maxHours, hourlyRate: rate });
+      setAnnounce(formatMessage(t.resultAnnounce, { conflicts: r.checks.conflicts, overtime: r.checks.overtimeHours, unfilled: r.checks.unfilled }));
+    }, 160);
+  }
 
   const exportPdf = () => {
-    try {
-      download(schedulePdf(result, t.printWatermark), "employee-schedule.pdf");
-    } catch {
-      setError(t.pdfError);
-    }
+    try { download(schedulePdf(result, t.printWatermark), "employee-schedule.pdf"); }
+    catch { setAnnounce(t.pdfError); }
   };
-
   const account = useAccount();
   const isPro = account.status === "signed-in" && account.plan === "pro" && Boolean(account.subscription);
   const [exportNotice, setExportNotice] = useState(false);
   const [exportError, setExportError] = useState("");
 
   const exportCsv = () => {
-    if (!isPro) {
-      setExportNotice(true);
-      return;
-    }
-    try {
-      download(new Blob([csvOf(result)], { type: "text/csv;charset=utf-8" }), "employee-schedule.csv");
-      setExportError("");
-      setExportNotice(false);
-    } catch {
-      setExportError(t.exportError);
-    }
+    if (!isPro) { setExportNotice(true); return; }
+    try { download(new Blob([csvOf(result)], { type: "text/csv;charset=utf-8" }), "employee-schedule.csv"); setExportError(""); setExportNotice(false); }
+    catch { setExportError(t.exportError); }
   };
   const exportIcs = () => {
-    if (!isPro) {
-      setExportNotice(true);
-      return;
-    }
-    try {
-      download(new Blob([icsOf(result)], { type: "text/calendar;charset=utf-8" }), "employee-schedule.ics");
-      setExportError("");
-      setExportNotice(false);
-    } catch {
-      setExportError(t.exportError);
-    }
+    if (!isPro) { setExportNotice(true); return; }
+    try { download(new Blob([icsOf(result)], { type: "text/calendar;charset=utf-8" }), "employee-schedule.ics"); setExportError(""); setExportNotice(false); }
+    catch { setExportError(t.exportError); }
   };
 
   const totalHours = result.hours.reduce((sum, p) => sum + p.hours, 0);
@@ -259,235 +198,110 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   return (
     <div
       className="esm-tool"
-      data-capability="schedule-generator"
-      data-operation="generate-schedule"
-      data-state={error || pasteIssues.length > 0 ? "error" : "success"}
+      data-capability="weekly-roster-solver"
+      data-operation="tool-spec"
+      data-state={rootState}
+      data-has-run={hasRun ? "true" : "false"}
     >
-      {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
       <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
         {PATTERNS.map((p) => (
-          <button
-            key={p.id}
-            id={`esm-pattern-${p.id}`}
-            name={`esm-pattern-${p.id}`}
-            type="button"
-            className={`esm-tab${pattern === p.id ? " esm-tab-active" : ""}`}
-            aria-pressed={pattern === p.id}
-            onClick={() => setPattern(p.id)}
-          >
+          <button key={p.id} id={`esm-pattern-${p.id}`} name={`esm-pattern-${p.id}`} type="button" className={`esm-tab${pattern === p.id ? " esm-tab-active" : ""}`} aria-pressed={pattern === p.id} onClick={() => { setPattern(p.id); }}>
             {p.label}
           </button>
         ))}
       </div>
       <p className="esm-hint">{t.patternHint}</p>
 
-      {/* Visual employee row editor — the primary staff input. */}
-      <p className="esm-field-label" id="esm-rows-label">{t.toolTitle}</p>
-      <div className="esm-rows" aria-labelledby="esm-rows-label">
-        {rows.map((row, i) => (
-          <div className="esm-row" key={i}>
-            <div className="esm-row-main">
-              <input
-                id={`esm-name-${i}`}
-                name={`esm-name-${i}`}
-                className="esm-input esm-input-name"
-                type="text"
-                value={row.name}
-                aria-label={t.nameAria}
-                placeholder="Name"
-                onChange={(e) => setRow(i, { name: e.target.value })}
-              />
-              <input
-                id={`esm-role-${i}`}
-                name={`esm-role-${i}`}
-                className="esm-input esm-input-role"
-                type="text"
-                value={row.role}
-                aria-label={t.roleAria}
-                placeholder="Role"
-                onChange={(e) => setRow(i, { role: e.target.value })}
-              />
-            </div>
-            <details className="esm-row-off">
-              <summary>
-                {t.daysOffLabel}:{" "}
-                {row.daysOff.length > 0
-                  ? row.daysOff.map((d) => DAY_SHORT[d]).join(", ")
-                  : t.daysOffNone}
-              </summary>
-              <div className="esm-row-days" role="group" aria-label={`${row.name || t.nameAria}: ${t.offAria}`}>
-                {DAY_SHORT.map((short, d) => (
-                  <label
-                    key={d}
-                    className={`esm-day${row.daysOff.includes(d) ? " esm-day-off" : ""}`}
-                    htmlFor={`esm-off-${i}-${d}`}
-                  >
-                    <input
-                      id={`esm-off-${i}-${d}`}
-                      name={`esm-off-${i}-${d}`}
-                      type="checkbox"
-                      checked={row.daysOff.includes(d)}
-                      onChange={() => toggleOff(i, d)}
-                    />
-                    <span aria-hidden="true">{short}</span>
-                    <span className="esm-sr">{`${row.name || t.nameAria} ${t.offAria} ${DAY_SHORT[d]}`}</span>
-                  </label>
-                ))}
-              </div>
-            </details>
-            <button
-              type="button"
-              className="esm-row-remove"
-              aria-label={`${row.name || t.nameAria}: ${t.removeEmployee}`}
-              onClick={() => removeRow(i)}
-            >
-              ×
-            </button>
+      <div className="esm-staff-main">
+        <label className="esm-field" htmlFor="esm-staff-lines">
+          <span className="esm-field-label">{t.staffLabel}</span>
+          <textarea
+            id="esm-staff-lines"
+            name="staff"
+            data-tool-input="staff"
+            className="esm-textarea"
+            rows={5}
+            value={staffText}
+            onChange={(e) => applyStaffText(e.target.value)}
+          />
+        </label>
+        <p className="esm-hint">One person per line: Name, Role, Max hours, Rate, Days off (optional, e.g. Tue). Free covers up to 5 staff for 1 week.</p>
+        <div className="esm-options-inline">
+          <label className="esm-field" htmlFor="weeks">
+            <span className="esm-field-label">Weeks</span>
+            <input id="weeks" name="weeks" data-tool-input="weeks" className="esm-input" type="number" min={1} max={52} value={weeks} onChange={(e) => setWeeks(Math.max(1, Math.min(52, Number(e.target.value) || 1)))} />
+          </label>
+          <div className="esm-row-actions">
+            <button type="button" className="esm-button-quiet esm-pointer" onClick={() => { const s = sampleStaff(); setPasteIssues([]); setRows(s); }}>{t.resetToSample}</button>
+            <button type="button" className="esm-button-quiet esm-pointer" onClick={() => { setPasteIssues([]); setRows([]); setStaffText(""); }}>{t.clearAll}</button>
           </div>
-        ))}
+        </div>
+        {weeks > 1 ? <p className="esm-note">Free solves 1 week at a time; Pro covers up to 52 weeks in one run.</p> : null}
       </div>
 
-      <div className="esm-row-actions">
-        <button
-          type="button"
-          id="esm-add-employee"
-          name="esm-add-employee"
-          className="esm-button-quiet esm-pointer"
-          onClick={addRow}
-          disabled={atLimit}
-        >
-          + {t.addEmployee}
-        </button>
-        <button type="button" className="esm-button-quiet esm-pointer" onClick={resetSample}>
-          {t.resetToSample}
-        </button>
-        <button type="button" className="esm-button-quiet esm-pointer" onClick={clearAll}>
-          {t.clearAll}
-        </button>
-      </div>
-      {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
-      <p className="esm-note">{t.exampleCredit}</p>
-
-      {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
       <details className="esm-more">
         <summary>{t.optionsOpen}</summary>
         <div className="esm-more-grid">
           <label className="esm-field">
             <span className="esm-field-label">{t.maxHoursLabel}</span>
-            <input
-              id="esm-max-hours"
-              name="esm-max-hours"
-              className="esm-input"
-              type="number"
-              min={1}
-              max={80}
-              value={maxHours}
-              onChange={(e) => setMaxHours(Math.max(1, Math.min(80, Number(e.target.value) || 1)))}
-            />
+            <input id="esm-max-hours" name="esm-max-hours" className="esm-input" type="number" min={1} max={80} value={maxHours} onChange={(e) => setMaxHours(Math.max(1, Math.min(80, Number(e.target.value) || 1)))} />
           </label>
           <label className="esm-field">
             <span className="esm-field-label">{t.rateLabel}</span>
-            <input
-              id="esm-rate"
-              name="esm-rate"
-              className="esm-input"
-              type="number"
-              min={0}
-              step="0.5"
-              value={rate}
-              onChange={(e) => setRate(Math.max(0, Number(e.target.value) || 0))}
-            />
+            <input id="esm-rate" name="esm-rate" className="esm-input" type="number" min={0} step="0.5" value={rate} onChange={(e) => setRate(Math.max(0, Number(e.target.value) || 0))} />
           </label>
         </div>
         <details className="esm-paste">
           <summary>{t.pasteTitle}</summary>
           <label className="esm-field" htmlFor="esmstaff">
             <span className="esm-field-label">{t.staffLabel}</span>
-            <textarea
-              id="esmstaff"
-              name="esmstaff"
-              className="esm-textarea"
-              data-tool-input="esmstaff"
-              rows={5}
-              value={paste}
-              onChange={(e) => onPasteChange(e.target.value)}
-            />
+            <textarea id="esmstaff" name="esmstaff" className="esm-textarea" data-tool-input="esmstaff" rows={5} value={pipeText} onChange={(e) => onPipeChange(e.target.value)} />
           </label>
-          <p className="esm-hint">{t.toolHint}</p>
-          {pasteIssues.length > 0 ? (
-            <p className="esm-error">
-              {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
-            </p>
-          ) : null}
+          <p className="esm-hint">Pipe format: Name | Role | Days off (e.g. Mon, Wed or -).</p>
         </details>
       </details>
+
       {pasteIssues.length > 0 ? (
-        <p className="esm-error" role="alert" data-tool-error>
-          {t.errorBadDay}
-        </p>
+        <p className="esm-error" role="alert" data-tool-error>{pasteIssues[0]}</p>
       ) : null}
 
-      {/* Primary action: re-runs the solver from the current rows. */}
-      <button
-        type="button"
-        id="esm-generate"
-        name="esm-generate"
-        className="esm-button-primary esm-generate"
-        data-operation="generate-schedule"
-        data-jtbd-action="generate-schedule"
-        data-tool-action="generate"
-        onClick={generate}
-      >
+      <button type="button" id="esm-generate" name="esm-generate" className="esm-button-primary esm-generate" data-jtbd-action="generate-schedule" data-tool-action="generate" onClick={generate}>
         {rows.length === 0 ? t.generateNotReady : t.generateReady}
       </button>
-      {error ? (
-        <p className="esm-error" role="alert" data-tool-error>
-          {error}
-        </p>
+      {working ? (
+        <div className="esm-working" role="status" aria-live="polite">
+          <p>Building the weekly roster from availability and hour caps…</p>
+          <div className="esm-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50} aria-label="Solving schedule"><span style={{ width: "50%" }} /></div>
+        </div>
       ) : null}
-      <p className="esm-sr" role="status" aria-live="polite">
-        {announce}
-      </p>
+      <p className="esm-sr" role="status" aria-live="polite">{announce}</p>
 
-      {/* The solved week, ready before any click. */}
-      <div className="esm-result" data-tool-output="schedule-grid">
+      <div className="esm-result" data-tool-output="schedule-grid" data-state={runError ? "error" : hasRun ? "result" : "preview"}>
         <h2 className="esm-result-heading">{t.resultHeading}</h2>
+        <p className="esm-summary-line">
+          Total {totalHours} h · Est. cost {money(totalCost)} · {result.staff.length} staff
+        </p>
+        {runError ? (
+          <p className="esm-error" role="alert" data-tool-error>{runError}</p>
+        ) : null}
+        {rows.length > FREE_ROW_LIMIT ? <p className="esm-note">{t.freeRowsNote}</p> : null}
+
         <div className="esm-scroll">
           <table className="esm-grid">
             <thead>
               <tr>
-                <th scope="col" className="esm-grid-shift-col">
-                  {t.patternLabel}
-                </th>
-                {DAY_SHORT.map((day) => (
-                  <th scope="col" key={day}>
-                    {day}
-                  </th>
-                ))}
+                <th scope="col" className="esm-grid-shift-col">{t.patternLabel}</th>
+                {DAY_SHORT.map((day) => <th scope="col" key={day}>{day}</th>)}
               </tr>
             </thead>
             <tbody>
               {result.shifts.map((shift, s) => (
                 <tr key={shift.label}>
-                  <th scope="row" className="esm-grid-shift">
-                    {shift.label}
-                    <span className="esm-grid-time">
-                      {shift.start}–{shift.end}
-                    </span>
-                  </th>
+                  <th scope="row" className="esm-grid-shift">{shift.label}<span className="esm-grid-time">{shift.start}–{shift.end}</span></th>
                   {DAY_SHORT.map((_, day) => {
-                    const a = result.assignments.find(
-                      (as) => as.day === day && as.shiftIndex === s,
-                    );
+                    const a = result.assignments.find((as) => as.day === day && as.shiftIndex === s);
                     const filled = a && a.staffIndex !== null;
-                    return (
-                      <td
-                        key={day}
-                        className={`esm-cell esm-shift-${s % 3}${filled ? "" : " esm-cell-open"}`}
-                      >
-                        {filled ? result.staff[a!.staffIndex as number].name : t.unfilledCell}
-                      </td>
-                    );
+                    return <td key={day} className={`esm-cell esm-shift-${s % 3}${filled ? "" : " esm-cell-open"}`}>{filled ? result.staff[a!.staffIndex as number].name : t.unfilledCell}</td>;
                   })}
                 </tr>
               ))}
@@ -495,70 +309,33 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
           </table>
         </div>
 
-        <details className="esm-hours-fold">
-          <summary>
-            {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
-            {t.colOvertime}: {totalOvertime}h
-          </summary>
+        <details className="esm-hours-fold" open>
+          <summary>{t.hoursHeading} — {t.totalLabel}: {totalHours} h · {money(totalCost)} · {t.colOvertime}: {totalOvertime} h</summary>
           <div className="esm-scroll">
             <table className="esm-hours">
-            <thead>
-              <tr>
-                <th scope="col">{t.colName}</th>
-                <th scope="col">{t.colRole}</th>
-                <th scope="col">{t.colShifts}</th>
-                <th scope="col">{t.colHours}</th>
-                <th scope="col">{t.colOvertime}</th>
-                <th scope="col">{t.colCost}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.hours.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row">{p.name}</th>
-                  <td>{p.role}</td>
-                  <td>{p.shifts}</td>
-                  <td>{p.hours}h</td>
-                  <td className={p.overtime > 0 ? "esm-overtime" : undefined}>{p.overtime}h</td>
-                  <td>${p.cost.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row" colSpan={3}>
-                  {t.totalLabel}
-                </th>
-                <td>{totalHours}h</td>
-                <td>{totalOvertime}h</td>
-                <td>${totalCost.toFixed(2)}</td>
-              </tr>
-            </tfoot>
-          </table>
+              <thead>
+                <tr><th scope="col">{t.colName}</th><th scope="col">{t.colRole}</th><th scope="col">{t.colShifts}</th><th scope="col">{t.colHours}</th><th scope="col">{t.colOvertime}</th><th scope="col">{t.colCost}</th></tr>
+              </thead>
+              <tbody>
+                {result.hours.map((p) => (
+                  <tr key={p.name}><th scope="row">{p.name}</th><td>{p.role}</td><td>{p.shifts}</td><td>{p.hours} h</td><td className={p.overtime > 0 ? "esm-overtime" : undefined}>{p.overtime} h</td><td>{money(p.cost)}</td></tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colSpan={3}>{t.totalLabel}</th><td>{totalHours} h</td><td>{totalOvertime} h</td><td>{money(totalCost)}</td></tr>
+              </tfoot>
+            </table>
           </div>
         </details>
 
-        <p className="esm-checks">
-          {formatMessage(t.checksLine, {
-            conflicts: result.checks.conflicts,
-            overtime: result.checks.overtimeHours,
-            unfilled: result.checks.unfilled,
-          })}
-        </p>
+        <p className="esm-checks">{formatMessage(t.checksLine, { conflicts: result.checks.conflicts, overtime: result.checks.overtimeHours, unfilled: result.checks.unfilled })}</p>
+        <p className="esm-note">{t.exampleCredit}</p>
 
         <div className="esm-exports">
-          <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
-            {t.printExport}
-          </button>
-          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
-            {isPro ? t.csvExport : t.csvExportPro}
-          </button>
-          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
-            {isPro ? t.icsExport : t.icsExportPro}
-          </button>
-          <p className="esm-note esm-feedback">
-            Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
-          </p>
+          <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>{t.printExport}</button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>{isPro ? t.csvExport : t.csvExportPro}</button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>{isPro ? t.icsExport : t.icsExportPro}</button>
+          <p className="esm-note esm-feedback">Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.</p>
         </div>
         {exportNotice && !isPro ? (
           <p className="esm-note" role="status" data-export-pro-notice="">

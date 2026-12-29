@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Cards, Faq, Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/how-to-make-a-work-schedule.json";
@@ -43,7 +42,8 @@ function BodyBlocks({ body }: { body: string }) {
 
 // Guide page for the "how to make a work schedule" keyword: the copy agent's
 // approved words verbatim, rendered in the shared section system in the same
-// family as /employee-schedule-template/ with the live scheduler embedded.
+// family as /employee-schedule-template/. A guide links to the tool; it does
+// not carry the scheduler again.
 export default function HowToMakeAWorkSchedulePage() {
   const ctas = content.ctas as CtaJson[];
   const sections = content.sections as SectionJson[];
@@ -64,10 +64,6 @@ export default function HowToMakeAWorkSchedulePage() {
               </a>
             ))}
           </div>
-        </Section>
-
-        <Section id="tool" title="Work schedule editor">
-          <ScheduleTool strings={uiStringsFor("en")} />
         </Section>
 
         {sections.map((section) => (
@@ -104,7 +100,7 @@ export default function HowToMakeAWorkSchedulePage() {
           title={content.h1}
           line={content.description}
           action={
-            <a className="esm-button-primary" href="#tool">
+            <a className="esm-button-primary" href="/#tool">
               {ctas[0]?.label ?? "Make my work schedule"}
             </a>
           }

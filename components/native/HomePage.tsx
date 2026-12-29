@@ -1,4 +1,4 @@
-import { HeroTool, Section, Cards, Faq, Closing, inline } from "@/components/Layout";
+import { HeroTool, Section, Points, Faq, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
@@ -12,16 +12,13 @@ type FaqEntryJson = { question: string; answer: string };
 export default function HomePage() {
   const content = homeContent;
   const section = (id: string) => content.sections.find((s) => s.id === id);
-  const answerSections = [
-    section("what-schedule-maker-does"),
-    section("five-person-sample-week"),
-    section("why-84-hours-costs-1512"),
-    section("how-checks-work"),
-    section("adjusting-week-for-team"),
-  ].filter((s): s is NonNullable<typeof s> => Boolean(s));
-  const toolSupport = section("tool-support");
   const howItWorks = section("how-it-works");
-  const startNow = section("start-now");
+  const workedExample = section("worked-example");
+  const checksAndCost = section("checks-and-cost");
+  const printAndShare = section("print-and-share");
+  const whenToChoosePro = section("when-to-choose-pro");
+  const manualGrids = section("manual-grids-vs-solver");
+  const buildAnotherWeek = section("build-another-week");
 
   return (
     <>
@@ -35,42 +32,70 @@ export default function HomePage() {
           <ScheduleTool strings={uiStringsFor("en")} />
         </HeroTool>
 
-        {answerSections.map((answer) => (
-          <Section key={answer.id} id={answer.id} title={answer.title}>
-            {answer.body}
-            {(answer as { sampleSummary?: string }).sampleSummary ? (
-              <p>{(answer as { sampleSummary?: string }).sampleSummary}</p>
-            ) : null}
-            {sectionTable(answer) ? <SectionTable table={sectionTable(answer)} /> : null}
+        {howItWorks ? (
+          <Section id={howItWorks.id} title={howItWorks.title} lead={inline(howItWorks.body)}>
+            <Points
+              ordered
+              items={(howItWorks.steps as Step[]).map((step) => ({
+                title: step.title,
+                text: inline(step.body),
+              }))}
+            />
           </Section>
-        ))}
+        ) : null}
 
-        {toolSupport ? (
-          <Section id={toolSupport.id} title={toolSupport.title} lead={inline(toolSupport.body)}>
-            <Cards>
-              {(toolSupport.items as Item[]).map((item) => (
-                <article key={item.title} className="esm-card">
-                  <h3>{item.title}</h3>
-                  <p>{inline(item.body)}</p>
-                </article>
-              ))}
-            </Cards>
-            <SectionTable table={sectionTable(toolSupport)} />
+        {workedExample ? (
+          <Section
+            id={workedExample.id}
+            title={workedExample.title}
+            lead={inline(workedExample.body)}
+            aside={
+              <time dateTime="2026-12-29">Figures checked against the live tool on 2026-12-29</time>
+            }
+          >
+            <SectionTable table={sectionTable(workedExample)} />
+          </Section>
+        ) : null}
+
+        {checksAndCost ? (
+          <Section id={checksAndCost.id} title={checksAndCost.title} lead={inline(checksAndCost.body)}>
+            <Points
+              items={(checksAndCost.items as Item[]).map((item) => ({
+                title: item.title,
+                text: inline(item.body),
+              }))}
+            />
+          </Section>
+        ) : null}
+
+        {printAndShare ? (
+          <Section id={printAndShare.id} title={printAndShare.title} lead={inline(printAndShare.body)}>
+            <Points
+              items={(printAndShare.items as Item[]).map((item) => ({
+                title: item.title,
+                text: inline(item.body),
+              }))}
+            />
+          </Section>
+        ) : null}
+
+        {whenToChoosePro ? (
+          <Section
+            id={whenToChoosePro.id}
+            title={whenToChoosePro.title}
+            lead={inline(whenToChoosePro.body)}
+            band
+          >
             <p>
-              Scheduling a larger team? See the same solver presented for bigger rosters on the{" "}
-              <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
+              The limits, price and fit are laid out on the{" "}
+              <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page, with
+              the <a href="/pricing/">pricing</a> for both tiers.
             </p>
           </Section>
         ) : null}
 
-        {howItWorks ? (
-          <Section
-            id={howItWorks.id}
-            title={howItWorks.title}
-            lead={inline(howItWorks.body)}
-            band
-          >
-          </Section>
+        {manualGrids ? (
+          <Section id={manualGrids.id} title={manualGrids.title} lead={inline(manualGrids.body)} />
         ) : null}
 
         <Section id="questions" title="Questions people ask before they schedule">
@@ -82,14 +107,14 @@ export default function HomePage() {
           />
         </Section>
 
-        {startNow ? (
+        {buildAnotherWeek ? (
           <Closing
-            id={startNow.id}
-            title={startNow.title}
-            line={inline(startNow.body)}
+            id={buildAnotherWeek.id}
+            title={buildAnotherWeek.title}
+            line={inline(buildAnotherWeek.body)}
             action={
               <a className="esm-button-primary" href="#tool">
-                Make my schedule now
+                Generate my schedule
               </a>
             }
           />

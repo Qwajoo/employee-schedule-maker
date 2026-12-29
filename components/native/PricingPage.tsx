@@ -8,6 +8,9 @@ type TableRow = { cells: string[] };
 type SectionJson = { id: string; title: string; body: string; items?: { title: string; body: string; bullets?: string[] }[]; table?: { caption: string; columns: string[]; rows: TableRow[]; lastCheckedAt?: string } };
 
 const proColumn = ["Up to 50", "Up to 52 weeks", "Watermark-free", "Included", "Included", "Included", "Not needed"];
+const freeFeatures = ["Up to 5 employees", "1 week at a time", "Automatic scheduling and checks", "Print and watermarked PDF"];
+const proMonthlyFeatures = ["Up to 50 employees", "Up to 52 weeks", "Watermark-free PDF and CSV export", ".ics calendar export", "Cancel anytime"];
+const proYearlyFeatures = ["Up to 50 employees", "Up to 52 weeks", "Watermark-free PDF and CSV export", ".ics calendar export", "Save 17% compared with monthly"];
 
 export default function PricingPage() {
   const content = pricingContent;
@@ -28,68 +31,37 @@ export default function PricingPage() {
         <Section id="plans-grid" title={plans?.title} lead={inline(plans?.body)}>
           <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}>
             <PlanCard
-              name={freeItem?.title}
-              price="$0"
-              period="no card, no sign up"
-              features={freeItem?.bullets ?? [freeItem?.body]}
-              action={
-                <a className="esm-button-secondary" href="/#tool">
-                  Start free
-                </a>
-              }
-            />
-            <PlanCard
-              name={proItem?.title}
-              price="$9"
-              period="per month"
-              terms="Billed monthly. Cancel anytime."
-              featured
-              billing="month"
-              features={proItem?.bullets ?? [proItem?.body]}
-              action={
-                <a
-                  href="/api/pay/checkout?plan=pro&period=month"
-                  data-shipsite-checkout
-                  data-product="pro"
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  aria-disabled="true"
-                  className="esm-plan-soon"
-                >
-                  Pro checkout opening soon — not on sale yet
-                </a>
-              }
-            />
-            <PlanCard
-              name={proYearItem?.title}
-              price="$90"
-              period="per year"
-              terms="$7.50/mo equivalent · save 17%. Billed once a year. Cancel anytime."
-              billing="year"
-              features={proYearItem?.bullets ?? [proYearItem?.body]}
-              action={
-                <a
-                  href="/api/pay/checkout?plan=pro&period=year"
-                  data-shipsite-checkout
-                  data-product="pro"
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  aria-disabled="true"
-                  className="esm-plan-soon"
-                >
-                  Pro checkout opening soon — not on sale yet
-                </a>
-              }
-            />
-          </Plans>
+            name={freeItem?.title ?? "Free"}
+            price="$0"
+            period="free forever"
+            terms="5 staff, 1 week at a time · no account needed"
+            features={freeFeatures}
+            action={<a href="/#tool" className="esm-plan-link">Open the free schedule maker</a>}
+          />
+          <PlanCard
+            name={proItem?.title ?? "Pro Monthly"}
+            price="$9"
+            period="per month"
+            billing="month"
+            terms="Charged monthly · no free trial · cancel anytime"
+            features={proMonthlyFeatures}
+            action={<a href="/employee-schedule-maker-pro/" className="esm-plan-link">See what Pro includes</a>}
+          />
+          <PlanCard
+            name={proYearItem?.title ?? "Pro Yearly"}
+            price="$7.50"
+            period="per month equivalent"
+            billing="year"
+            terms="Billed $90 yearly · save 17% ($90 instead of $108) · no free trial · cancel anytime"
+            features={proYearlyFeatures}
+            action={<a href="/employee-schedule-maker-pro/" className="esm-plan-link">See what Pro includes</a>}
+          />
+        </Plans>
           <div className="esm-plans-free-cta">
             <a className="esm-button-primary" href="/#tool">
               Continue with the free tool
             </a>
-            <p>
-              Pro ($9/month or $90/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
-              previews and watermarked PDF/print export (no CSV or .ics) stay open now with no sign-up.
-            </p>
+            <p className="esm-note">Pro ($9/month or $90/year) adds watermark-free PDF, CSV and .ics exports for up to 50 staff across 52 weeks. The free plan covers 5 staff for one week at a time, with a small watermark on PDF.</p>
           </div>
           <p>
             Scheduling more than 5 staff? The same tool, ready for up to 50, is on the{" "}

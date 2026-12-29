@@ -16,9 +16,8 @@ await build({
 
 const { generateSchedule, schedulePdf } = await import(String("../.cache/pdf-test.cjs"));
 
-const outcome = generateSchedule("Ada | server | —\nBen | cook | Sat, Sun\nCara | barista | Mon\nDan | cook | —\nEve | host | Sun", { shiftsPerDay: 2, maxHoursPerWeek: 40, hourlyRate: 15 });
-if (!outcome.ok) { console.log("MEASURE " + JSON.stringify({ name: "schedule-solved", ok: false, detail: JSON.stringify(outcome.issues) })); process.exit(1); }
-const result = outcome.result;
+const result = generateSchedule("Ada, server, 40, 15\nBen, cook, 40, 15, Sat\nCara, barista, 40, 15, Mon\nDan, cook, 40, 15\nEve, host, 40, 15, Sun", { pattern: "restaurant", maxHoursPerWeek: 40, hourlyRate: 15 });
+if (!result || !result.assignments || result.assignments.length === 0) { console.log("MEASURE " + JSON.stringify({ name: "schedule-solved", ok: false })); process.exit(1); }
 const blob = schedulePdf(result, "Free preview — employeeschedulemaker.app");
 const bytes = Buffer.from(await blob.arrayBuffer());
 

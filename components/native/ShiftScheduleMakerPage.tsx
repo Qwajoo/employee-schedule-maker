@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { Section, Faq, Closing, inline } from "@/components/Layout";
+import { Section, Faq, HeroTool, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
@@ -46,23 +46,9 @@ export default function ShiftScheduleMakerPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <Section id="top" title={content.h1} lead={content.heroText} level={1}>
-          <div className="esm-cta-row">
-            {ctas.map((cta, index) => (
-              <a
-                key={cta.href + cta.label}
-                className={cta.primary ?? index === 0 ? "esm-button-primary" : "esm-button-secondary"}
-                href={cta.href}
-              >
-                {cta.label}
-              </a>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="tool" title="Shift schedule maker editor">
+        <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <ScheduleTool strings={uiStringsFor("en")} />
-        </Section>
+        </HeroTool>
 
         {(content.sections as SectionJson[]).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
