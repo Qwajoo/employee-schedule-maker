@@ -123,8 +123,13 @@ export async function handlePay(request, env) {
   if (!sellingEnabled(env)) {
     return json({ error: "selling_paused", detail: "Pro checkout is in preparation; no charge occurs before it opens." }, 503);
   }
-  // Selling paused: the live Waffo checkout/return/webhook/portal handlers
-  // are implemented when the owner enables sales (SHIPSITE_PUBLIC_SALES_ALLOWED=true)
-  // and the store and webhook are registered at go-live.
+  // Selling paused: never leave a visitor who clicked a checkout link on raw JSON.
+  // Redirect them to a human page; API callers still get the JSON error.
+  if (request.method === "GET" || request.method === "HEAD") {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: new URL("/pricing/#plans", request.url).toString(), "Cache-Control": "no-store" },
+    });
+  }
   return json({ error: "selling_paused", detail: "Checkout is not open yet." }, 503);
 }

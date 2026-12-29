@@ -45,7 +45,7 @@ export default function PricingPage() {
             billing="month"
             terms="Charged monthly · no free trial · cancel anytime"
             features={proMonthlyFeatures}
-            action={<a href="/employee-schedule-maker-pro/" className="esm-plan-link">See what Pro includes</a>}
+            action={<a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="pricing" data-shipsite-offer="pro-monthly" className="esm-plan-link">Buy Pro monthly — $9/month</a>}
           />
           <PlanCard
             name={proYearItem?.title ?? "Pro Yearly"}
@@ -54,7 +54,7 @@ export default function PricingPage() {
             billing="year"
             terms="Billed $90 yearly · save 17% ($90 instead of $108) · no free trial · cancel anytime"
             features={proYearlyFeatures}
-            action={<a href="/employee-schedule-maker-pro/" className="esm-plan-link">See what Pro includes</a>}
+            action={<a href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta data-shipsite-moment="pricing" data-shipsite-offer="pro-annual" className="esm-plan-link">Buy Pro yearly — $90/year</a>}
           />
         </Plans>
           <div className="esm-plans-free-cta">
