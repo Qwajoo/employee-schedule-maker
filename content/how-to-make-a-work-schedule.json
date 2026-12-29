@@ -1,0 +1,89 @@
+{
+  "title": "How to Make a Work Schedule: 5 Steps and Example",
+  "description": "Learn how to make a work schedule in five steps. Edit a real 5-person example, check conflicts, overtime and labor cost, then print or export your weekly roster.",
+  "h1": "How to Make a Work Schedule from Scratch",
+  "heroText": "Try the steps on the live, pre-filled schedule: change a staff entry, press **Generate**, and read the checks before you share the week. Prefer a wider workspace? [Open the full schedule maker](/#tool).",
+  "ctas": [
+    {
+      "label": "Make my work schedule",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "Start from a schedule template",
+      "href": "/employee-schedule-template/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-steps",
+      "title": "How to make a work schedule in five steps",
+      "body": "To make a weekly work schedule, define the work to cover, enter who can work it, let the scheduler generate assignments, resolve the warnings, and publish one checked version. Here is the whole process before you start:\n\nThe free version covers a single week for **up to 5 staff**, with no account required. Your entries and generated schedule are processed locally in your browser rather than uploaded to a scheduling server.",
+      "items": [
+        {
+          "title": "1. List roles and shift times",
+          "body": "Write down each job role and the daily shift windows you need across Monday–Sunday. Decide on one or two shifts per day, plus weekly hours caps."
+        },
+        {
+          "title": "2. Enter availability and days off",
+          "body": "Add each person to the staff list with a role and unavailable days. Include realistic weekly hours limits so the week is feasible before generation."
+        },
+        {
+          "title": "3. Auto-generate coverage",
+          "body": "Press **Generate** to place shifts around those constraints. Let the solver build the first draft instead of filling every cell yourself."
+        },
+        {
+          "title": "4. Check conflicts, overtime and labor cost",
+          "body": "Read Conflicts, Overtime and Unfilled shifts alongside weekly hours and dollar costs. Adjust inputs and regenerate until the plan works."
+        },
+        {
+          "title": "5. Print or export the checked week",
+          "body": "Review the print-friendly view or export a PDF, then give the team one clearly identified final version."
+        }
+      ]
+    },
+    {
+      "id": "roles-shifts-availability",
+      "title": "Prepare roles, shift times and availability",
+      "body": "Good scheduling starts with a small, accurate brief. List the job roles your operation actually needs, then describe coverage as daily shift windows rather than vague expectations such as “morning” or “busy times.” Choose one shift per day when a single team covers the operating period, or two when the day is divided into separate shifts. Set weekly hours caps that reflect what each person can work.\n\nThe staff input uses one person per line in this format: **Name | role | days off**. Fields are separated by vertical bars, and multiple days off are separated by commas:\n\n`Ben | cook | Sat, Sun`\n\nThis means Ben is a cook and is unavailable on Saturday and Sunday—not that those are the only days he works. Leave the days-off field empty when a person has no listed unavailable days, and keep day names consistent with the sample format. Enter hourly pay rates where you want the cost check to be meaningful. If you are comparing ways to organize shifts before committing to times, the [shift schedule maker](/shift-schedule-maker/) can help frame that coverage plan."
+    },
+    {
+      "id": "rest-days-coverage",
+      "title": "Handle rest days and coverage demand",
+      "body": "Days off are constraints, not preferences. The solver avoids assigning a person on a listed day off and works within weekly hours caps. That makes accurate absence information more valuable than a perfectly balanced staff list: adding an invented day off removes real availability and can create gaps elsewhere.\n\nFor someone who is available only on weekends, list the working week’s other days as unavailable, such as `Mon, Tue, Wed, Thu, Fri`. Do not enter `Sat, Sun` and expect weekend-only assignments.\n\nCoverage demand is the other side of the equation. Two daily shift windows create more demand than one, and operating all seven days requires enough available people to cover those windows without exceeding caps. **Unfilled shifts** indicate demand that the generated schedule has not staffed. They do not mean the solver ignored a day off. First reduce avoidable demand or correct availability; if demand still exceeds what the team can supply, you need more available capacity rather than a manual assignment that breaks a constraint."
+    },
+    {
+      "id": "five-person-example",
+      "title": "Generate a week with an editable five-person example",
+      "body": "Use the pre-filled five-person example above to connect each input to the grid. Its five staff lines represent step 2, its shift setup represents step 1, and the Monday–Sunday grid is the step 3 result. The checks and totals beneath the grid supply step 4.\n\nTo run a controlled experiment, replace the sample entries with this set, keeping each line’s three fields in the same order:\n\n`Maya | cook | Sun`\n`Ben | cook | Sat, Sun`\n`Ana | server | Tue`\n`Luis | server | Wed, Sun`\n`Sam | cashier | Mon`\n\nPress **Generate** and note the shape of the result: who works on Saturday, each person’s weekly hours, and the status of the three check groups. Now change only Ben’s line to `Ben | cook | Sun` and press **Generate** again. Ben has become available on Saturday, so the solver has another person it may use for Saturday coverage. Whether it assigns him still depends on coverage demand and the rest of the team’s constraints.\n\nCompare the two runs rather than expecting one particular cell to move. Look for changes in assigned hours, Saturday’s staffing and any flags. If you edit cells by hand instead, make only a small, explained adjustment—for example, fine-tuning a swap after the automatic draft—and check its effect on that person’s week."
+    },
+    {
+      "id": "check-hours-cost",
+      "title": "Check overtime, conflicts and labor cost",
+      "body": "Read the three check groups as different questions, not as three labels for the same problem. **Conflicts** point to assignments that clash with constraints being checked. **Overtime** flags weekly hours that cross the applicable overtime setting. **Unfilled shifts** show where coverage demand remains unmet.\n\nThen inspect per-person weekly hours. A week can have no unfilled shift and still concentrate too much work on one person or leave another underused. Hourly rates turn assigned hours into dollar labor-cost figures, while team totals show the combined staffing cost. Compare those figures after a change: covering a gap with extra hours for one person may raise both weekly workload and cost.\n\nTo clear a flag, fix its cause and press **Generate** again. For a day-off clash or coverage gap, correct the relevant availability entry. For overtime, revisit hours caps, shift demand or who is available. For unfilled shifts, adjust feasible demand or available staff. Always read the new checks after rerunning; results from the previous grid do not validate the edited inputs."
+    },
+    {
+      "id": "export-print-handoff",
+      "title": "Export, print and hand off to the team",
+      "body": "Once the checks and hours look right, use the print-friendly view to confirm that names, days and assignments are legible at the size you will publish. You can print a wall or noticeboard copy, or use PDF export to create a file to send through your usual team channel.\n\nFree print and PDF output carries a small watermark. Watermark-free PDF is part of Pro; Pro is not on sale yet, with checkout opening soon, so no charge is made today. For a larger starting point before you generate, see the [editable weekly schedule template](/employee-schedule-template/).\n\nFor handoff, label the file with its week dates and tell the team which version replaces any earlier draft. If a late change requires a rerun, regenerate, recheck and resend the updated file rather than circulating a separately edited copy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should everyone receive the same number of weekly hours?",
+      "answer": "Not necessarily. Balance hours within people’s availability, roles and caps instead of forcing equality. Read weekly hours beside the checks so an apparently fair distribution does not create coverage gaps."
+    },
+    {
+      "question": "What should I do when someone calls in sick after I publish?",
+      "answer": "Record the person’s new unavailable period, regenerate and review the checks and labor cost. If you fine-tune the automatic draft by hand, recheck the affected hours. Then send one replacement schedule and identify it as superseding the earlier version."
+    },
+    {
+      "question": "Can I build a repeating rotation with the same method?",
+      "answer": "Use one weekly run for each week you need and carry the intended pattern forward yourself. Generating separate weeks does not make them one solver-enforced multiweek rotation, so check each week’s result independently."
+    },
+    {
+      "question": "Does a clean check result prove legal compliance?",
+      "answer": "No. The checks are planning aids. Break rules, rest requirements, local employment law, union agreements and employment contracts still need review for your workplace."
+    }
+  ]
+}

@@ -54,6 +54,8 @@ export default function EmployeeScheduleTemplatePage() {
         <Section id="faq" title="Template questions, answered">
           <p>
             Working with rotating shift patterns instead? Try the <a href="/shift-schedule-maker/">Shift Schedule Maker</a>.
+            Starting from a blank week? Read our step-by-step guide on{" "}
+            <a href="/how-to-make-a-work-schedule/">how to make a work schedule</a>.
           </p>
           <Faq
             items={(content.faq as FaqEntryJson[]).map((entry) => ({
