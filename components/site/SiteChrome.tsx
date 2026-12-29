@@ -48,7 +48,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
         </nav>
         <span className="esm-header-spacer" />
         <a className="esm-header-cta" href="/#tool">Make a schedule</a>
-        <AccountArea />
+        <span className="esm-header-account"><AccountArea /></span>
         <MobileMenu items={config.nav ?? []}>
           <AccountArea layout="list" />
         </MobileMenu>
