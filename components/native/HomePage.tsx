@@ -12,7 +12,13 @@ type FaqEntryJson = { question: string; answer: string };
 export default function HomePage() {
   const content = homeContent;
   const section = (id: string) => content.sections.find((s) => s.id === id);
-  const definition = section("schedule-maker-definition");
+  const answerSections = [
+    section("what-schedule-maker-does"),
+    section("five-person-sample-week"),
+    section("why-84-hours-costs-1512"),
+    section("how-checks-work"),
+    section("adjusting-week-for-team"),
+  ].filter((s): s is NonNullable<typeof s> => Boolean(s));
   const toolSupport = section("tool-support");
   const howItWorks = section("how-it-works");
   const startNow = section("start-now");
@@ -29,13 +35,15 @@ export default function HomePage() {
           <ScheduleTool strings={uiStringsFor("en")} />
         </HeroTool>
 
-        {definition ? (
-          <Section id={definition.id} title={definition.title}>
-            <p>{definition.body}</p>
-            <p>{(definition as { sampleSummary?: string }).sampleSummary}</p>
-            <SectionTable table={sectionTable(definition)} />
+        {answerSections.map((answer) => (
+          <Section key={answer.id} id={answer.id} title={answer.title}>
+            {answer.body}
+            {(answer as { sampleSummary?: string }).sampleSummary ? (
+              <p>{(answer as { sampleSummary?: string }).sampleSummary}</p>
+            ) : null}
+            {sectionTable(answer) ? <SectionTable table={sectionTable(answer)} /> : null}
           </Section>
-        ) : null}
+        ))}
 
         {toolSupport ? (
           <Section id={toolSupport.id} title={toolSupport.title} lead={inline(toolSupport.body)}>

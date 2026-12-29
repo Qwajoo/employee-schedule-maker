@@ -12,9 +12,14 @@
   ],
   "sections": [
     {
-      "id": "schedule-maker-definition",
-      "title": "Employee schedule maker definition and verified sample",
-      "body": "An employee schedule maker is a tool that turns a staff list and each person's availability into a completed weekly work schedule, assigning shifts and checking for conflicts, overtime and unfilled slots automatically. It serves teams of 5–50 staff, such as restaurants, retail stores, clinics and warehouses. Employee Schedule Maker runs entirely browser-local on your own device, requires no sign-up, and is free for up to 5 staff on a one-week schedule.",
+      "id": "what-schedule-maker-does",
+      "title": "What an employee schedule maker does",
+      "body": "An employee schedule maker turns a list of staff names, roles and availability into a completed weekly shift schedule, then checks it for conflicts, overtime and unfilled shifts before anyone works a turn. Instead of moving names around a spreadsheet by hand, you enter who can work when and get a solved Monday–Sunday grid in one step.\n\nThe free employee schedule maker on this page runs entirely on your device in the browser, with no account or sign-up, and is free for up to 5 staff on a one-week schedule. You can [try the employee schedule maker](#tool) above with the ready-made sample, or read on to check its numbers line by line. For larger rosters, the [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) page presents the same solver for bigger teams."
+    },
+    {
+      "id": "five-person-sample-week",
+      "title": "A five-person week you can check line by line",
+      "body": "The tool above opens pre-filled with a real, editable five-person sample team — Ada, Ben, Cara, Diego and Maya — on a restaurant pattern across Monday–Sunday. There are 14 shifts in the week: two per day, Opening 9:00–15:00 and Closing 15:00–21:00, and each shift is 6 hours long. Nothing is hidden behind an example screenshot; you can edit any name or day off and watch the grid change.",
       "sampleSummary": "On this page, the pre-filled sample team of 5 staff (Ada, Ben, Cara, Diego and Maya) works 14 shifts across Monday–Sunday — Opening 9:00–15:00 and Closing 15:00–21:00 — totaling 84 scheduled hours and a labor cost of $1,512.00 at the sample hourly rate of $18.00 per hour, with 0 conflicts, 0 overtime and 0 unfilled shifts.",
       "table": {
         "caption": "Verified numbers from the pre-filled sample on this page",
@@ -45,6 +50,21 @@
           }
         ]
       }
+    },
+    {
+      "id": "why-84-hours-costs-1512",
+      "title": "Why 84 hours costs $1,512",
+      "body": "Each of the 14 shifts lasts 6 hours (9:00–15:00 or 15:00–21:00), so 14 shifts × 6h = 84 scheduled hours. At the sample hourly rate of $18.00 per hour, 14 shifts × 6h × $18.00 = $1,512.00. Multiplying the other way gives the same answer: 84 hours × $18.00/hour = $1,512.00.\n\nThe per-person rows add up to the same total: Ada works 3 shifts for 18 hours ($324.00), Ben works 2 shifts for 12 hours ($216.00), and Cara, Diego and Maya each work 3 shifts for 18 hours ($324.00 each). Together that is 14 shifts and 84 hours, and $324.00 + $216.00 + $324.00 + $324.00 + $324.00 = $1,512.00. Changing the hourly rate in More options recalculates every cost line and the total."
+    },
+    {
+      "id": "how-checks-work",
+      "title": "How conflicts, overtime and unfilled shifts are checked",
+      "body": "After assigning the week, the solver runs three checks on every generated schedule and prints them in its checks line below the grid. On the pre-filled sample, that line reads: “Conflicts: 0 · Overtime: 0 · Unfilled shifts: 0.”\n\nA conflict means one person has been given overlapping or duplicate shifts on the same day or assigned against the days off you marked for them. Overtime counts weekly hours above the maximum hours per person set in More options (each person's overtime is summed separately). Unfilled shifts counts shift slots for which no available staff member could be assigned. These checks cover scheduling availability, the weekly hours cap and open slots from the inputs you typed; the labor cost shown alongside them is an estimate at a single hourly rate, not a payroll or tax calculation."
+    },
+    {
+      "id": "adjusting-week-for-team",
+      "title": "Adjusting the week for your own team",
+      "body": "To make the week your own, edit the staff list directly in the rows: replace Ada, Ben, Cara, Diego and Maya with your own employees' names and roles, and remove rows you do not need. A free employee schedule maker fits up to 5 staff on one week; keeping a person's name blank excludes them from new assignments.\n\nNext, set availability and pay: open “Days off” on any person's row and tick the weekdays they cannot work (for example Sat and Sun for weekends off), then open “More options” to change the hourly rate from $18.00 or adjust the weekly maximum hours. Press “Generate Schedule” to regenerate the whole week in one click, and check the new hours-per-person totals and checks line before printing or saving the free PDF."
     },
     {
       "id": "tool-support",
