@@ -12,6 +12,7 @@ type FaqEntryJson = { question: string; answer: string };
 export default function HomePage() {
   const content = homeContent;
   const section = (id: string) => content.sections.find((s) => s.id === id);
+  const definition = section("schedule-maker-definition");
   const toolSupport = section("tool-support");
   const howItWorks = section("how-it-works");
   const startNow = section("start-now");
@@ -27,6 +28,14 @@ export default function HomePage() {
         >
           <ScheduleTool strings={uiStringsFor("en")} />
         </HeroTool>
+
+        {definition ? (
+          <Section id={definition.id} title={definition.title}>
+            <p>{definition.body}</p>
+            <p>{(definition as { sampleSummary?: string }).sampleSummary}</p>
+            <SectionTable table={sectionTable(definition)} />
+          </Section>
+        ) : null}
 
         {toolSupport ? (
           <Section id={toolSupport.id} title={toolSupport.title} lead={inline(toolSupport.body)}>
