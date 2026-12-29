@@ -200,6 +200,9 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handleContact, handleEvents, handlePay } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent, handleStripeWebhook } from "./backend/fulfillment.mjs";
+import { handleAuthFallback } from "./backend/auth-fallback.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -208,13 +211,24 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const { pathname } = new URL(request.url);
+    // Platform auth and payment relay, mounted above the site's own /api
+    // dispatch and the static fallback: they answer first when bound.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     if (pathname.startsWith("/api/")) {
       if (pathname.startsWith("/api/auth/")) {
-        const authResponse = await handleShipsiteAuth(request, env);
-        if (authResponse) return authResponse;
+        // Unbound platform module: the site's own fallback session routes.
+        const fallbackAuth = await handleAuthFallback(request, env);
+        if (fallbackAuth) return fallbackAuth;
       }
       if (pathname === "/api/_site/contact") return handleContact(request, env);
       if (pathname === "/api/_site/events") return handleEvents(request, env);
+      if (pathname === "/api/pay/webhook") return handleStripeWebhook(request, env);
       if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
       return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
