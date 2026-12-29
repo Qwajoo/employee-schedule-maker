@@ -1,4 +1,5 @@
 "use client";
+import { reportCheckoutAttempt, reportVerifiedPurchase } from "@/lib/conversion-events";
 
 // The header's account area (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (bpmfinderonline.com): "Sign-in usually sits at the top right, isn't it? I signed in successfully
@@ -98,6 +99,27 @@ export function accountNow(): Account {
 export function refreshAccount(): Promise<void> {
   pending ??= readAccount().finally(() => { pending = null; });
   return pending;
+}
+
+/** Wired into the checkout handler when subscription checkout opens: reports only a server-created session. */
+export function reportSubscriptionCheckoutCreated(input: { planId: string; orderId?: string }): void {
+  reportCheckoutAttempt(input.planId, input.orderId);
+}
+
+/** Wired into order-status verification: reports purchase only for a confirmed paid order, never on page load. */
+export function reportSubscriptionOrderStatus(input: {
+  planId: string;
+  orderId: string;
+  status: string;
+  amountUsd?: number;
+}): void {
+  if (input.status === "paid") {
+    reportVerifiedPurchase({
+      planId: input.planId,
+      orderId: input.orderId,
+      ...(typeof input.amountUsd === "number" ? { amountUsd: input.amountUsd } : {}),
+    });
+  }
 }
 
 /** Ends the session: the Worker clears its cookies, the header shows Sign in again at once. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
