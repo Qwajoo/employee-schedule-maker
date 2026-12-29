@@ -1,8 +1,8 @@
 {
   "title": "Contact – Employee Schedule Maker",
-  "description": "Questions about a schedule, a result that looks wrong, billing or your data — write to the team behind Employee Schedule Maker.",
-  "h1": "Contact Employee Schedule Maker",
-  "heroText": "Use the form on this page. Tell us what you were scheduling and what you expected, and we will get back to you.",
+  "description": "Reach the team behind Employee Schedule Maker: report a wrong result, ask about Pro billing, or request deletion of your data.",
+  "h1": "Contact",
+  "heroText": "Use the message form on this page to reach us. We read every message and reply within a few business days.",
   "ctas": [
     {
       "label": "Back to the schedule maker",
@@ -14,75 +14,35 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "One topic per message helps us answer faster.",
+      "body": "Tell us what you were doing and what you expected, so we can act on the message without a follow-up round.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the staff list, availability and shifts you entered, and the result you expected. That is what we need to reproduce the schedule."
+          "body": "Include the staff list, availability and shifts you entered, the schedule you got, and what you expected instead."
         },
         {
           "title": "A missing feature",
-          "body": "Tell us the shift pattern, export format or check your team needs. Requests steer what gets built next."
+          "body": "Describe the task you could not finish, and how you tried to do it."
         },
         {
-          "title": "Billing and the Pro plan",
-          "body": "Billing, subscription, renewal or refund questions. Include the email you paid with."
+          "title": "Pro billing or a refund",
+          "body": "Include the email address on the payment and roughly when you paid."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Ask what is stored or request deletion of your account data. Schedules you never saved exist only in your browser."
-        }
-      ],
-      "table": {
-        "caption": "What to put in your message",
-        "columns": [
-          "Topic",
-          "What to include"
-        ],
-        "rows": [
-          {
-            "label": "A result that looks wrong",
-            "value": "The staff list, availability and shifts you entered, and the result you expected."
-          },
-          {
-            "label": "A missing feature",
-            "value": "The shift pattern, export format or check your team needs."
-          },
-          {
-            "label": "Billing and the Pro plan",
-            "value": "The email you paid with, and whether the question is billing, subscription, renewal or a refund."
-          },
-          {
-            "label": "Privacy and deletion",
-            "value": "What you want to know about stored data, or the account data you want deleted."
-          }
-        ]
-      }
-    },
-    {
-      "id": "what-we-cant-help-with",
-      "title": "What we cannot help with",
-      "body": "Employee Schedule Maker builds schedules; it is not a payroll, time-clock or legal service.",
-      "items": [
-        {
-          "title": "Payroll and wages",
-          "body": "We cannot process pay, calculate taxes or produce payslips from your schedule."
-        },
-        {
-          "title": "Labor-law compliance",
-          "body": "Whether a schedule meets your local labor rules is a question for a professional in your jurisdiction, not for us."
-        },
-        {
-          "title": "Time-clock records",
-          "body": "Hours actually worked are tracked by your clock-in system; we only plan the hours you assign."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and from which plan or account."
         }
       ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We build the scheduling tool; we are not an employment law or payroll service. Questions about labor rules, pay rates or disputes between you and your staff are outside what we can answer, and we cannot judge whether a specific schedule meets your local legal requirements."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact – Employee Schedule Maker",
-    "url": "https://employeeschedulemaker.app/contact/"
+    "name": "Contact – Employee Schedule Maker"
   }
 }

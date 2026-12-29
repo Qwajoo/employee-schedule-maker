@@ -1,173 +1,302 @@
 {
-  "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
-  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Free export is a watermarked PDF or print view only; Pro adds watermark-free PDF, CSV and .ics exports and is not on sale yet.",
-  "h1": "Employee Schedule Maker",
-  "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — and Employee Schedule Maker builds a weekly schedule in one click. A deterministic solver runs browser local — nothing is uploaded — and checks every slot for double-booking, availability conflicts and overtime before you export. Free covers up to 5 staff on a one-week schedule with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro ($9/month or $90/year) adds up to 50 staff, 52 weeks and watermark-free PDF, CSV and .ics exports, and Pro is not on sale yet: checkout is opening soon and no charge is made today. [See Pro plans](/pricing/)",
+  "title": "Employee Schedule Maker: Free Weekly Roster, No Sign Up",
+  "description": "Employee Schedule Maker builds a weekly staff roster in your browser, checks conflicts, overtime and labor cost, and exports a printable schedule free.",
+  "h1": "Employee Schedule Maker for Weekly Staff Rosters",
+  "heroText": "This employee schedule maker turns your staff list, days off and shift pattern into a complete weekly roster in one click. It runs in your browser with nothing uploaded and no account required. The free plan covers up to 5 employees for one single week, so a small team can test a real roster before paying.",
   "ctas": [
     {
-      "label": "Make my schedule now",
+      "label": "Build my weekly schedule",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Open the shift schedule maker",
+      "href": "/shift-schedule-maker/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-schedule-maker-does",
-      "title": "What an employee schedule maker does",
-      "body": "An employee schedule maker turns a list of staff names, roles and availability into a completed weekly shift schedule, then checks it for conflicts, overtime and unfilled shifts before anyone works a turn. Instead of moving names around a spreadsheet by hand, you enter who can work when and get a solved Monday–Sunday grid in one step.\n\nThe free employee schedule maker on this page runs entirely on your device in the browser, with no account or sign-up, and is free for up to 5 staff on a one-week schedule. You can [try the employee schedule maker](#tool) above with the ready-made sample, or read on to check its numbers line by line. For larger rosters, the [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) page presents the same solver for bigger teams."
+      "id": "how-it-works",
+      "title": "How the roster is built",
+      "body": "Give the solver the people, constraints and coverage you need. It places the shifts as a batch instead of asking you to fill a grid.",
+      "steps": [
+        {
+          "title": "Add your team and limits",
+          "body": "Enter each person's name, role, days off, maximum weekly hours and hourly rate. Staff names can also be added from a pasted list."
+        },
+        {
+          "title": "Choose shift presets",
+          "body": "Pick a coverage pattern such as Restaurant, 8-hour three-shift, 4x10, 2-2-3, Pitman or DuPont, then set any pattern-specific staffing needs."
+        },
+        {
+          "title": "Generate the week's shifts",
+          "body": "Auto scheduling fills the required slots while respecting availability and weekly hour limits, producing a complete draft in one action."
+        },
+        {
+          "title": "Fine-tune only if needed",
+          "body": "Review the draft and adjust an input when the plan should change. You do not have to assemble or place every shift by hand."
+        }
+      ]
     },
     {
-      "id": "five-person-sample-week",
-      "title": "A five-person week you can check line by line",
-      "body": "The tool above opens pre-filled with a real, editable five-person sample team — Ada, Ben, Cara, Diego and Maya — on a restaurant pattern across Monday–Sunday. There are 14 shifts in the week: two per day, Opening 9:00–15:00 and Closing 15:00–21:00, and each shift is 6 hours long. Nothing is hidden behind an example screenshot; you can edit any name or day off and watch the grid change.",
-      "sampleSummary": "On this page, the pre-filled sample team of 5 staff (Ada, Ben, Cara, Diego and Maya) works 14 shifts across Monday–Sunday — Opening 9:00–15:00 and Closing 15:00–21:00 — totaling 84 scheduled hours and a labor cost of $1,512.00 at the sample hourly rate of $18.00 per hour, with 0 conflicts, 0 overtime and 0 unfilled shifts.",
+      "id": "worked-example",
+      "title": "A week you can check",
+      "body": "The starting sample uses five people and fourteen six-hour shifts across opening and closing coverage. Every figure below is recalculated when inputs change.",
       "table": {
-        "caption": "Verified numbers from the pre-filled sample on this page",
+        "caption": "Sample weekly hours, overtime and estimated labor cost",
         "columns": [
-          "Sample measure",
-          "Verified result"
+          "Person",
+          "Role",
+          "Shifts",
+          "Hours",
+          "Overtime",
+          "Est. cost"
         ],
         "rows": [
           {
-            "label": "Sample team (5 staff)",
-            "value": "Ada, Ben, Cara, Diego and Maya"
+            "cells": [
+              "Ada",
+              "server",
+              "3",
+              "18 h",
+              "0 h",
+              "$324.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-ada",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
           },
           {
-            "label": "Shifts across Monday–Sunday",
-            "value": "14 shifts: Opening 9:00–15:00 and Closing 15:00–21:00"
+            "cells": [
+              "Ben",
+              "cook",
+              "2",
+              "12 h",
+              "0 h",
+              "$216.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-ben",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
           },
           {
-            "label": "Scheduled hours",
-            "value": "84 scheduled hours"
+            "cells": [
+              "Cara",
+              "barista",
+              "3",
+              "18 h",
+              "0 h",
+              "$324.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-cara",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
           },
           {
-            "label": "Labor cost at sample hourly rate ($18.00/hour)",
-            "value": "$1,512.00"
+            "cells": [
+              "Diego",
+              "host",
+              "3",
+              "18 h",
+              "0 h",
+              "$324.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-diego",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
           },
           {
-            "label": "Checks",
-            "value": "0 conflicts, 0 overtime and 0 unfilled shifts"
+            "cells": [
+              "Maya",
+              "chef",
+              "3",
+              "18 h",
+              "0 h",
+              "$324.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-maya",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
+          },
+          {
+            "cells": [
+              "Team total",
+              "All roles",
+              "14",
+              "84 h",
+              "0 h",
+              "$1,512.00"
+            ],
+            "status": "working",
+            "recordKey": "sample-total",
+            "evidenceRefs": [
+              "ev_136"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://employeeschedulemaker.app/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-29"
       }
     },
     {
-      "id": "why-84-hours-costs-1512",
-      "title": "Why 84 hours costs $1,512",
-      "body": "Each of the 14 shifts lasts 6 hours (9:00–15:00 or 15:00–21:00), so 14 shifts × 6h = 84 scheduled hours. At the sample hourly rate of $18.00 per hour, 14 shifts × 6h × $18.00 = $1,512.00. Multiplying the other way gives the same answer: 84 hours × $18.00/hour = $1,512.00.\n\nThe per-person rows add up to the same total: Ada works 3 shifts for 18 hours ($324.00), Ben works 2 shifts for 12 hours ($216.00), and Cara, Diego and Maya each work 3 shifts for 18 hours ($324.00 each). Together that is 14 shifts and 84 hours, and $324.00 + $216.00 + $324.00 + $324.00 + $324.00 = $1,512.00. Changing the hourly rate in More options recalculates every cost line and the total."
-    },
-    {
-      "id": "how-checks-work",
-      "title": "How conflicts, overtime and unfilled shifts are checked",
-      "body": "After assigning the week, the solver runs three checks on every generated schedule and prints them in its checks line below the grid. On the pre-filled sample, that line reads: “Conflicts: 0 · Overtime: 0 · Unfilled shifts: 0.”\n\nA conflict means one person has been given overlapping or duplicate shifts on the same day or assigned against the days off you marked for them. Overtime counts weekly hours above the maximum hours per person set in More options (each person's overtime is summed separately). Unfilled shifts counts shift slots for which no available staff member could be assigned. These checks cover scheduling availability, the weekly hours cap and open slots from the inputs you typed; the labor cost shown alongside them is an estimate at a single hourly rate, not a payroll or tax calculation."
-    },
-    {
-      "id": "adjusting-week-for-team",
-      "title": "Adjusting the week for your own team",
-      "body": "To make the week your own, edit the staff list directly in the rows: replace Ada, Ben, Cara, Diego and Maya with your own employees' names and roles, and remove rows you do not need. A free employee schedule maker fits up to 5 staff on one week; keeping a person's name blank excludes them from new assignments.\n\nNext, set availability and pay: open “Days off” on any person's row and tick the weekdays they cannot work (for example Sat and Sun for weekends off), then open “More options” to change the hourly rate from $18.00 or adjust the weekly maximum hours. Press “Generate Schedule” to regenerate the whole week in one click, and check the new hours-per-person totals and checks line before printing or saving the free PDF."
-    },
-    {
-      "id": "tool-support",
-      "title": "What the free tool does",
-      "body": "The free tier is the whole scheduling job for a small team, and it all runs on your device: one staff list box, a Generate button, and a checked schedule with the numbers that matter. No account, nothing uploaded, nothing installed. One click generates a full 5-staff, 14-shift (84-hour) weekly schedule without 10–14 manual setup steps.",
+      "id": "checks-and-cost",
+      "title": "Conflict checks and weekly hours",
+      "body": "A filled square is not enough if the same person is booked twice or assigned on a day off. Review the checks before sharing the roster.",
       "items": [
         {
-          "title": "Auto-fills every shift",
-          "body": "Set one or two shifts per day and the solver assigns a person to each slot across Monday–Sunday, respecting days off and the weekly hours cap."
+          "title": "Double-booking and availability",
+          "body": "Conflict checks flag overlapping assignments and shifts placed on days the person marked unavailable, rather than treating every open cell as interchangeable."
         },
         {
-          "title": "Checks the result",
-          "body": "The result carries a checks line — Conflicts, Overtime and Unfilled shifts — so you know the week is coverable before you print it."
+          "title": "Overtime and weekly hours",
+          "body": "Hours are summed per person against your weekly limit. Overtime is shown separately so a long week is visible before the schedule leaves your desk."
         },
         {
-          "title": "Totals hours and labor cost",
-          "body": "Each person's shifts are summed into weekly hours and, with your hourly rate entered, dollar cost, with team totals underneath."
+          "title": "Estimated labor cost",
+          "body": "Estimated cost multiplies paid shift hours by each hourly rate. US federal overtime rules have specific thresholds and exemptions, which managers should verify with the [Department of Labor](https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/2024/08/24-564-CHI-WHD.SOL-WARE%20LANDSCAPING%20COJ.pdf)."
         },
         {
-          "title": "Prints the week",
-          "body": "A print-friendly view puts the grid and the totals on paper. Free print and PDF export always carry a small watermark; watermark-free PDF is part of Pro, which is not on sale yet."
-        },
-        {
-          "title": "Stays private and free",
-          "body": "Free covers up to 5 staff on a one-week schedule. Your staff list never leaves the browser, so there is nothing to sign up for."
+          "title": "Patterns for repeating coverage",
+          "body": "Fixed patterns suit rotating coverage, while a restaurant-style pattern fits different opening and closing needs across weekdays. For rotating setups, see the [shift schedule maker guide](/shift-schedule-maker/)."
         }
-      ],
-      "table": {
-        "caption": "The free tier at a glance",
-        "columns": [
-          "What the tool does",
-          "What you get on the free tier"
-        ],
-        "rows": [
-          {
-            "label": "Auto-fills every shift",
-            "value": "Every slot Monday–Sunday covered for one or two shifts a day, respecting days off and the weekly hours cap you set."
-          },
-          {
-            "label": "Checks the result",
-            "value": "A checks line reporting Conflicts, Overtime and Unfilled shifts before you print."
-          },
-          {
-            "label": "Totals hours and labor cost",
-            "value": "Each person's weekly hours, dollar cost at your hourly rate, and team totals underneath."
-          },
-          {
-            "label": "Prints the week",
-            "value": "A print-friendly grid and totals; free PDF and print export are watermarked only (CSV and .ics are Pro features)."
-          },
-          {
-            "label": "Stays private and free",
-            "value": "Runs on your device with no account, up to 5 staff on a one-week schedule. Pro lifts limits to 50 staff and 52 weeks (not on sale yet)."
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "From a staff list to a checked, printable schedule in five steps."
+      "id": "print-and-share",
+      "title": "Print view and download options",
+      "body": "Free rosters can be exported as a watermarked PDF or used in the print view for a paper sheet. CSV and .ics calendar files belong to Pro.",
+      "items": [
+        {
+          "title": "A clean page for the wall",
+          "body": "The printable layout puts days across columns and people or shift patterns down the side, making hours easy to scan away from a screen."
+        },
+        {
+          "title": "An editable starting point",
+          "body": "If you prefer to prepare a blank roster before deciding on coverage, start from the [editable weekly schedule template](/employee-schedule-template/) and fill it in your spreadsheet tool."
+        }
+      ]
     },
     {
-      "id": "start-now",
-      "title": "Start with this week's schedule",
-      "body": "The tool above is pre-filled with a five-person sample team. Press Generate to see the solver work, then replace the list with your own staff and run it again — everything happens on your device."
+      "id": "when-to-choose-pro",
+      "title": "When a larger team needs Pro",
+      "body": "Upgrade when headcount or planning horizon outgrows the free week. Pro costs $9/month or $90/year and covers up to 50 staff across 52 weeks. It also removes the PDF watermark and unlocks CSV and .ics exports. Scheduling, checks and file creation run on your device; payment unlocks those browser features. Compare the billing options on [pricing](/pricing/) or read about [Employee Schedule Maker Pro](/employee-schedule-maker-pro/)."
+    },
+    {
+      "id": "manual-grids-vs-solver",
+      "title": "Auto scheduling vs manual grids",
+      "body": "In a schedule maker comparison, separate tools that draw a grid from tools that solve constraints. Manual builders often rely on drag and drop to move names into boxes; that is useful for rearranging, but leaves coverage and hour checks to you. This page starts from a computed draft, and our [five-step scheduling guide](/how-to-make-a-work-schedule/) explains the planning decisions behind it."
+    },
+    {
+      "id": "build-another-week",
+      "title": "Ready to make your roster?",
+      "body": "Replace the sample names with your crew and [build your weekly schedule](/) in the tool above."
     }
   ],
   "faq": [
     {
-      "question": "What is an employee schedule maker?",
-      "answer": "A tool that turns a staff list and their availability into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver assigns every shift, checks for conflicts and overtime, and gives you a weekly schedule with hours and cost per person — free, with no sign-up."
+      "question": "Will the same inputs produce the same schedule twice?",
+      "answer": "Yes. The solver is deterministic, meaning identical staff details, days off, hour limits and shift pattern produce the same assignment. Change an input and the solver calculates a new result from that revised set."
     },
     {
-      "question": "Which shift patterns can it handle?",
-      "answer": "One or two shifts per day, across the Monday–Sunday week. Days-off notes in the staff list (for example “Ben | cook | Sat, Sun”) create weekend-only, weekday-only, part-time and early/late rotation patterns; the solver keeps each person inside their availability and the weekly hours cap you set."
+      "question": "What can an exported .ics file do?",
+      "answer": "An .ics file stores calendar events in the iCalendar format defined by [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545#section-3.6). Compatible calendar apps can import those events so shift times appear beside personal appointments."
     },
     {
-      "question": "Is my staff information uploaded anywhere?",
-      "answer": "No. Scheduling runs entirely browser local, so your staff names, availability and schedules stay on your device and never reach this site's servers. Details are in the [privacy policy](/privacy/) and [terms](/terms/)."
+      "question": "What is excluded from the estimated cost?",
+      "answer": "The estimate covers scheduled hours multiplied by the entered hourly rate. It does not calculate payroll taxes, benefits, tips, holiday premiums or employer-specific overtime rules. Treat the figure as a planning estimate and verify pay with your payroll records."
     },
     {
-      "question": "Who is this built for?",
-      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff — a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher — who needs a fair, conflict-free schedule without spreadsheets. The free tier covers up to 5 staff on a one-week schedule."
-    },
-    {
-      "question": "What happens when my team grows past the free limits?",
-      "answer": "Free covers up to 5 staff for one week with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro ($9/month or $90/year) lifts the limits to up to 50 staff and 52 weeks and adds watermark-free PDF, CSV and .ics exports. Pro is not on sale yet: checkout is opening soon and nothing is charged today. [See Pro plans](/pricing/)"
+      "question": "Which jobs does this tool leave out?",
+      "answer": "It does not record clock-ins, run payroll, approve shift swaps or send staff notifications. Use it to plan and check coverage; keep attendance and payment administration in the systems your business already uses."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Employee Schedule Maker",
-    "url": "https://employeeschedulemaker.app/",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web browser",
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "0",
-      "highPrice": "90",
-      "offerCount": "3"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://employeeschedulemaker.app/#software",
+        "name": "Employee Schedule Maker",
+        "url": "https://employeeschedulemaker.app/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "isAccessibleForFree": true,
+        "description": "Browser-local weekly employee scheduling with constraint auto-scheduling, conflict and overtime checks, labor cost estimates and printable exports.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://employeeschedulemaker.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the same inputs produce the same schedule twice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The solver is deterministic, meaning identical staff details, days off, hour limits and shift pattern produce the same assignment. Change an input and the solver calculates a new result from that revised set."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can an exported .ics file do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An .ics file stores calendar events in the iCalendar format defined by RFC 5545. Compatible calendar apps can import those events so shift times appear beside personal appointments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is excluded from the estimated cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The estimate covers scheduled hours multiplied by the entered hourly rate. It does not calculate payroll taxes, benefits, tips, holiday premiums or employer-specific overtime rules. Treat the figure as a planning estimate and verify pay with your payroll records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which jobs does this tool leave out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It does not record clock-ins, run payroll, approve shift swaps or send staff notifications. Use it to plan and check coverage; keep attendance and payment administration in the systems your business already uses."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

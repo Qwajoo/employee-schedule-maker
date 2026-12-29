@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-26 · Contact storage (B1) is blocked by Cloudflare D1 capacity: the account holds 10 D1 databases (none belongs to employeeschedulemaker) and `wrangler d1 create` answers "You have reached the maximum number of D1 databases f — why: Verified 2026-12-26: `npx wrangler d1 list` = 10 DBs (reference-checker, finance-resume-checker, song-key-bpm-finder, bank-statement-converter each x2, faceratiotest, cleantimer-db), all inspected for tables and none is this site's; `npx wrangler d1 create emp (from run_1c3a6723-9ca)
 
 ## Lessons
-_(none yet)_
+- 2026-12-29 · 构建排班首页时，手机页眉必须允许链接换行或收进抽屉（禁止 nowrap 撑出 555px），并显式编写 .ss-primary:disabled 与 [aria-disabled="true"] 的灰蓝底墨蓝字规则（未就绪文案 Add staff to generate）。 — why: 本轮唯一一次 render_draft 在 390px 宽实测出页眉横向溢出与品牌被挤出屏幕，控件表里主按钮未就绪格因缺 CSS 落回浏览器默认灰。 (from run_3fad722b-ac9-design)

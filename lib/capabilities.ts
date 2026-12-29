@@ -5,58 +5,52 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Send a message",
-    "summary": "Clean and submit a visitor's contact message to the site's contact handler.",
+    "title": "Prepare contact message",
+    "summary": "Trims surrounding whitespace from the visitor's message before the contact form submits it through the site's contact endpoint.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim",
-        "collapse-whitespace"
+        "trim"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The name, email and message are sent to the site owner only to answer the visitor.",
+    "privacyNote": "Submitted only when the visitor presses the send button on the contact form.",
     "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
       {
         "id": "message",
         "kind": "text",
-        "label": "Your message",
+        "label": "Message",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Sent confirmation"
+        "label": "Prepared message"
       }
     ],
     "states": {
-      "idle": "Empty form with a visible Send button",
-      "working": "Sending…",
-      "success": "Status line confirming the message was sent",
-      "error": "Status line naming the missing field",
-      "empty": "No result yet"
+      "idle": "Waiting for a message",
+      "working": "Preparing message",
+      "success": "Message ready to send",
+      "error": "Enter a message before sending",
+      "empty": "Message is empty"
     },
-    "validation": [],
+    "validation": [
+      {
+        "id": "non-empty",
+        "rule": "trimmed message is non-empty",
+        "message": "Write your message before sending."
+      }
+    ],
     "limits": {
-      "notes": "Delivery is handled by the platform contact handler; this binding only cleans the text."
+      "maxInputBytes": 32768,
+      "notes": "Plain text message only."
     },
     "telemetry": [
-      "contact-message-run"
+      "contact-submit"
     ]
   }
 ];

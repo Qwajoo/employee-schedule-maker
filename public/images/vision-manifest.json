@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29T18:45:02.724Z",
+  "assets": {
+    "/images/slots/template-week-grid.png": {
+      "path": "/images/slots/template-week-grid.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d9dad3",
+        "#d4d5ce",
+        "#e1e3dd",
+        "#b1b1a7",
+        "#dee0d9"
+      ],
+      "contentDescription": "Close-up of a spiral-bound paper daily planner labeled Monday with hourly time slots, a goals box, meal fields, and a small blank seven-column weekday grid card resting on top.",
+      "subjectTags": [
+        "planner",
+        "calendar",
+        "week grid",
+        "schedule",
+        "paper",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-29T18:45:02.724Z",
+      "sourceEtag": "0d55fbdcc4373fd279dfbad312330ca0"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-29T18:45:02.724Z"
+  }
+}

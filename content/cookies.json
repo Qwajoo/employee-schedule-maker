@@ -1,40 +1,36 @@
 {
   "title": "Cookie Notice - Employee Schedule Maker",
-  "description": "Which cookies and third-party scripts employeeschedulemaker.app uses: none for scheduling, only Waffo's checkout cookies when you buy Pro.",
-  "h1": "Cookie notice",
-  "heroText": "",
-  "ctas": [],
+  "description": "How Employee Schedule Maker uses browser storage and cookies for schedules, accounts and payments, and how to manage them.",
+  "h1": "Cookie Notice",
+  "heroText": "This notice explains how Employee Schedule Maker uses cookies and browser storage when you build schedules, sign in or manage a paid plan.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "scheduling-needs-no-cookies",
-      "title": "Scheduling needs no cookies",
-      "body": "Making a shift schedule here sets no cookies and runs no tracking scripts. The tool runs in your browser with no sign up, so there is no session to remember and no analytics watching your work. Any settings the tool remembers between visits are stored locally in your browser's own storage on your device, which you can clear at any time in your browser settings."
+      "id": "browser-storage",
+      "title": "Schedule data in your browser",
+      "body": "Schedule inputs and working rosters are stored locally in your browser so the scheduling tool can calculate and restore your work without sending the roster to an advertising service. Clearing site data or using a different browser or device can remove or separate that local working copy. Export or download a copy before clearing browser data if you need to keep the roster."
     },
     {
-      "id": "cookies-we-do-set",
-      "title": "Cookies that can appear",
-      "body": "One situation adds cookies, and they come from Waffo, not from us.",
-      "items": [
-        {
-          "title": "Waffo checkout",
-          "body": "If you buy Pro, Waffo sets cookies during checkout to run the payment securely and to detect fraud. These follow Waffo's own cookie and privacy notices, and they are only present around the payment pages."
-        }
-      ]
+      "id": "cookies-used",
+      "title": "Cookies and similar storage",
+      "body": "Strictly necessary cookies or storage identifiers may keep sign-in sessions secure, maintain a selected account state and support checkout or subscription management. Service providers involved in payment processing may also use their own cookies when you open a hosted checkout or billing portal. These are functional uses tied to the action you request, not a promise that every browser setting will make the site work identically."
     },
     {
-      "id": "no-ads-no-analytics",
-      "title": "No ads, no analytics",
-      "body": "We run no advertising, no analytics service and no social media pixels anywhere on the site, including on the pages that describe rotating shifts, the overtime check and the labor cost report. If that ever changes, this page will list the service, what it sets and why, before it goes live."
+      "id": "manage-cookies",
+      "title": "Managing cookies and local data",
+      "body": "You can delete cookies and site data through your browser settings and block non-essential cookies where your browser offers that control. Blocking storage required for sign-in, checkout or saving work in the page may prevent those features from completing. Browser controls differ, so use your browser's help pages for the exact menu names and check the [Privacy Policy](/privacy/) for related data-handling details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Employee Schedule Maker",
-      "url": "https://employeeschedulemaker.app/"
-    }
+    "name": "Cookie Notice - Employee Schedule Maker",
+    "url": "https://employeeschedulemaker.app/cookies/"
   }
 }

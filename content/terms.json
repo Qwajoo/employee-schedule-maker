@@ -1,84 +1,109 @@
 {
   "title": "Terms of Use - Employee Schedule Maker",
-  "description": "The rules for using Employee Schedule Maker: free browser-local scheduling, the Pro plan and its limits, fair use, and what the tool does not promise.",
-  "h1": "Terms of use",
-  "heroText": "",
-  "ctas": [],
+  "description": "Terms of Use for Employee Schedule Maker, covering acceptable use, scheduling responsibility, subscriptions, refunds, termination and liability.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Employee Schedule Maker. By using the site, you agree to use the tool lawfully and to review schedules before publishing them.",
+  "ctas": [
+    {
+      "label": "Open the schedule maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Employee Schedule Maker runs in your browser and builds rotating shift schedules without an account. The free tier covers up to 5 staff over 1 week with watermarked PDF/print export (CSV and .ics are not included on Free). Pro is planned to add up to 50 staff, 52 weeks, watermark-free PDF, CSV and .ics exports at $9/month or $90/year, but Pro is not on sale yet: checkout is in preparation and no charge happens before it opens."
-    },
-    {
-      "id": "your-responsibilities",
-      "title": "Your responsibilities",
-      "body": "You use the schedules you make to run your own team, and you are responsible for them complying with your local employment rules, working-time laws and any agreements with your staff. The overtime check and conflict check in the tool follow the caps you enter; they are a scheduling aid, not legal advice, and a schedule the tool produces can still need a human review before you publish it.",
+      "id": "using-the-service",
+      "title": "Permission to use the tool",
+      "body": "We grant you a non-exclusive, revocable permission to use the website and generate schedules for your own personal or business operations, subject to these terms and the limits of the plan you use.",
       "items": [
         {
-          "title": "Acceptable use",
-          "body": "Do not use the site to break the law, to resell access, or to attempt to disrupt or reverse engineer the service."
+          "title": "Your schedule content",
+          "body": "You retain responsibility for the staff names, availability notes and other material you enter, and you must have a lawful basis for using that information."
         },
         {
-          "title": "Your staff data",
-          "body": "Staff names, roles and availability constraints you enter stay on your device. You are responsible for having a lawful basis for processing that data about your employees, and for keeping your exports safe."
+          "title": "Service scope",
+          "body": "The site provides scheduling assistance and file exports. It does not provide legal, tax, human-resources or accounting advice tailored to your business."
         }
       ]
     },
     {
-      "id": "pro-plan",
-      "title": "Pro subscriptions",
-      "body": "Pro is billed at $9 a month or $90 a year through Waffo once checkout opens; checkout is in preparation, so no charge happens before it opens. A subscription can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
+      "id": "results-and-responsibility",
+      "title": "You approve the final roster",
+      "body": "Automatic scheduling checks the constraints you supply, but the quality of the result depends on complete and accurate inputs. Always review coverage, breaks, rest periods and overtime before sharing a schedule.",
+      "items": [
+        {
+          "title": "Estimates are not pay records",
+          "body": "Weekly hours and labor cost figures are planning aids. Actual pay can differ because of local rules, premiums, deductions or hours actually worked."
+        },
+        {
+          "title": "No unlawful scheduling",
+          "body": "Do not use generated rosters to discriminate unlawfully, evade mandatory rest rules or misclassify workers where the law forbids it."
+        }
+      ]
     },
     {
-      "id": "no-warranty",
-      "title": "No warranty, limits of liability",
-      "body": "The tool is provided as is. We aim for a correct, deterministic schedule every run, but we do not promise the service will be uninterrupted or error free, and we are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish. Nothing in these terms takes away rights you have under consumer law that cannot be waived.",
-      "table": {
-        "caption": "The warranty and liability terms in short",
-        "columns": [
-          "Point",
-          "What this means"
-        ],
-        "rows": [
-          {
-            "label": "Correctness",
-            "value": "We aim for a correct, deterministic schedule every run, but the tool is provided as is."
-          },
-          {
-            "label": "Service availability",
-            "value": "We do not promise the service will be uninterrupted or error free."
-          },
-          {
-            "label": "Liability",
-            "value": "We are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish."
-          },
-          {
-            "label": "Your rights",
-            "value": "Nothing in these terms takes away rights you have under consumer law that cannot be waived."
-          }
-        ]
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I use the schedules commercially?",
-      "answer": "Yes. Schedules you build are yours to use for running your business, on the free tier and on Pro. Exported files carry no licence restrictions; Pro removes the watermark from the PDF export that the free preview adds."
+      "id": "plans-and-billing",
+      "title": "Free and paid plans",
+      "body": "The free plan covers up to 5 employees for one single week. Paid Pro subscriptions are billed in the period you select at checkout, and the applicable price is shown before purchase.",
+      "items": [
+        {
+          "title": "Renewal and cancellation",
+          "body": "Where a paid subscription renews automatically, you may cancel future renewals according to the billing instructions. Access continues for the period already paid unless your cancellation terms state otherwise."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refund eligibility and cancellation procedures are set out on our [Refunds and Cancellations page](/refund/). Nothing in these terms limits rights you have under mandatory consumer law."
+        }
+      ]
     },
     {
-      "question": "What happens to my schedule if I cancel Pro?",
-      "answer": "Export what you need before the paid period ends. After it ends the tool returns to the free limits of 5 staff and one schedule week, and Pro features such as the full-year schedule and the ICS calendar download stop."
+      "id": "acceptable-use-and-termination",
+      "title": "Acceptable use and termination",
+      "body": "You may not disrupt the site, probe or bypass its security controls, scrape it abusively, distribute malware through it, or use it to infringe another person's rights.",
+      "items": [
+        {
+          "title": "Breach consequences",
+          "body": "We may restrict or suspend access when use threatens the service or breaks these terms. Material or repeated breach can lead to termination of the offending account or subscription."
+        },
+        {
+          "title": "Unused periods and refunds",
+          "body": "Termination for your material breach does not create a right to cash reimbursement for unused subscription time, except where our refund policy or applicable law requires otherwise."
+        },
+        {
+          "title": "Account and data deletion",
+          "body": "You may request account or service-data deletion through the contact form. Deletion does not remove transaction records we are legally required to retain."
+        }
+      ]
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Site materials and your exports",
+      "body": "The site's software, design and written content are owned by or licensed to Employee Schedule Maker. Exporting a schedule gives you the file for your own lawful use; it does not transfer ownership of the underlying software.",
+      "items": [
+        {
+          "title": "Feedback",
+          "body": "If you send a suggestion for improving the tool, you allow us to use that idea without owing compensation, while your private roster content remains yours."
+        },
+        {
+          "title": "Brand use",
+          "body": "You may refer to the site factually, but may not present your copy or service as endorsed by or officially affiliated with Employee Schedule Maker."
+        }
+      ]
+    },
+    {
+      "id": "availability-and-changes",
+      "title": "Availability, liability and updates",
+      "body": "We work to keep the browser tool dependable, but browsers, devices and network connections can fail. Keep your own downloaded copies of rosters you rely on and avoid leaving the only copy in unsaved browser state.",
+      "items": [
+        {
+          "title": "Reasonable liability boundary",
+          "body": "To the extent permitted by law, the service is provided without a guarantee of uninterrupted availability. Nothing in these terms excludes liability or consumer rights that the law does not allow to be excluded."
+        },
+        {
+          "title": "Changes to the terms",
+          "body": "When these terms are updated, the revised text is posted on this page. If you have a question about a term, write to us through the [contact page](/contact/)."
+        }
+      ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Employee Schedule Maker",
-      "url": "https://employeeschedulemaker.app/"
-    }
-  }
+  ]
 }

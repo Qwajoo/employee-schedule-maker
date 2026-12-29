@@ -6,367 +6,510 @@
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
-      "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Export to PDF, Excel or calendar.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Schedule Maker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:c5eef90d30cb8c8377de3a030e6de9e6e17e39ca42b328309c319d29bec26dd3",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing – Employee Schedule Maker Pro",
-      "description": "Free scheduling for up to 5 staff. Pro unlocks up to 50 staff, full-year schedules, watermark-free PDF, Excel, CSV and .ics export, and labor-cost reports. $9 a month or $90 a year.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "81ac22671a1c136b35f4fa4bd1b6bb3ee93710327241e3bf9858c8ce3e1359ca",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:8d167ec0be00c2f61345a6c3cc3985c30ca538531a6f3e1182acbc3a8cc04348",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact – Employee Schedule Maker",
-      "description": "Questions about a schedule, a result that looks wrong, billing or your data — write to the team behind Employee Schedule Maker.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact – Employee Schedule Maker",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ebaa621e3a3e4a8ab16cfc653787fffcc2cf56984ee8a059845785198399aee8",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:743fcf59a8804a6b755a219763200cfafea28c97143b1cb59c9d3a0dc99f27be",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy - Employee Schedule Maker",
-      "description": "How Employee Schedule Maker handles your staff lists and schedules: everything runs in your browser, nothing is uploaded. What payments collect.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy - Employee Schedule Maker",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5827f95ddcabd8d06dbba50404d85f48f8c3f6aedef37393424dfee2333450b5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2753bf7a83a02b5dedf3a6ad512aa68e8164b1c6cff493fe3f3519129a3cdfea",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use - Employee Schedule Maker",
-      "description": "The rules for using Employee Schedule Maker: free browser-local scheduling, the Pro plan and its limits, fair use, and what the tool does not promise.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Use - Employee Schedule Maker",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0c8419b5ac3a85d64c8c563205fe504a9aa81db5eb399779d399fe97b1e20918",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2568b2aef3b6680cd7da295f4599f50c859df90f6e48b167d145ddd73984639e",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Notice - Employee Schedule Maker",
-      "description": "Which cookies and third-party scripts employeeschedulemaker.app uses: none for scheduling, only Waffo's checkout cookies when you buy Pro.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Notice - Employee Schedule Maker",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "90e9fa6f148ac3122d804a7bf4e23ce2827934cbd89e6c1f72a0090e944d29e5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:f446acbfbb8b1873ee74f9971e32939cd6030a20978c31c713e3c9e25cbc6969",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refunds and Cancellations - Employee Schedule Maker",
-      "description": "How to cancel Pro at $9 a month or $90 a year, what cancelling does to your access, and how to ask for a refund through our contact form.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds and Cancellations - Employee Schedule Maker",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "eea033f39e3263deb576ec466e17c3aa4434395abe8e9f3d074bd3c589c07b03",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:83517dbbf8aedf4f72d07767c5160d0d94668e66424b53b0cbd6dbbadd5b50dc",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/employee-schedule-maker-pro/",
-      "contentKey": "employee-schedule-maker-pro",
-      "role": "landing_variant",
-      "title": "Employee Schedule Maker Pro – Auto-Scheduling for Larger Teams",
-      "description": "Employee Schedule Maker Pro: auto-scheduling for teams up to 50 staff, real-time hours, overtime and labor-cost totals, and PDF, Excel, CSV and .ics export.",
-      "index": true,
-      "navLabel": "Pro",
-      "lastModified": "2026-12-25",
-      "canonical": "/employee-schedule-maker-pro/"
-    },
-    {
-      "path": "/employee-schedule-template/",
-      "contentKey": "employee-schedule-template",
-      "role": "guide",
-      "title": "Free Weekly Employee Schedule Template (Editable)",
-      "description": "Use an editable weekly employee schedule template online: enter your team, auto-generate the week, check coverage and export or print the finished schedule.",
-      "index": true,
-      "navLabel": "Schedule template",
-      "lastModified": "2026-12-27",
-      "canonical": "/employee-schedule-template/"
-    },
-    {
-      "path": "/shift-schedule-maker/",
-      "contentKey": "shift-schedule-maker",
-      "role": "tool_variant",
-      "title": "Shift Schedule Maker – Free, No Sign Up",
-      "description": "Build a weekly shift schedule in your browser with one-click auto scheduling, shift pattern presets, and hour, overtime, conflict and labor-cost checks.",
-      "index": true,
-      "navLabel": "Shift schedule maker",
-      "lastModified": "2026-12-28",
-      "canonical": "/shift-schedule-maker/"
-    },
-    {
-      "path": "/how-to-make-a-work-schedule/",
-      "contentKey": "how-to-make-a-work-schedule",
-      "role": "guide",
-      "title": "How to Make a Work Schedule: 5 Steps and Example",
-      "description": "Learn how to make a work schedule in five steps. Edit a real 5-person example, check conflicts, overtime and labor cost, then print or export your weekly roster.",
-      "index": true,
-      "navLabel": "Make a Work Schedule",
-      "lastModified": "2026-12-29",
-      "canonical": "/how-to-make-a-work-schedule/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Employee Schedule Maker: Free Weekly Roster, No Sign Up",
+    "description": "Employee Schedule Maker builds a weekly staff roster in your browser, checks conflicts, overtime and labor cost, and exports a printable schedule free.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Schedule Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d949322ff6bef845e834943c546f96ce94ff23f5a5f8adc0139512b02dfa39ce",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Employee Schedule Maker Pro",
+    "description": "Simple pricing for Employee Schedule Maker: free for up to 5 staff, Pro at $9 a month or $90 a year for teams up to 50. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "7f6b0cfb8b0d35540d218ecc530a003a11096d2f694483f5690d0e904966874d",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:5e79e82dd09e29bb32bc1d39129451cef548e115fb79d645fb63f759a2d3319e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact – Employee Schedule Maker",
+    "description": "Reach the team behind Employee Schedule Maker: report a wrong result, ask about Pro billing, or request deletion of your data.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact – Employee Schedule Maker",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b56158323bbe2a3b60310c8be98de1c747d5e926524f1664198a5236abbf1313",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5db3b1ea6c0dddfd1d2000fef395961edb8bf8da6434596889b7e66608631bde",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy - Employee Schedule Maker",
+    "description": "How Employee Schedule Maker handles browser-local schedules, contact messages, payment records, browser storage and data deletion requests.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy - Employee Schedule Maker",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a1433a21d3f50b3816fb30833e6d496e46bb9941f6dea2e55b249368c08fff3c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d2f7bd9410c0efcc73910982ef044179fa43d4c39671f9c080e4e41ca410ab1b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use - Employee Schedule Maker",
+    "description": "Terms of Use for Employee Schedule Maker, covering acceptable use, scheduling responsibility, subscriptions, refunds, termination and liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Use - Employee Schedule Maker",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "960aab35a25a178a784b928d954feeff00dcb39a2e6cf8a3ad4b6ca867b77805",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:21ff6cd23ac2dc895d38e51835c321fa4e2d09eb19207c7eaeb99a6fd18032ca",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Notice - Employee Schedule Maker",
+    "description": "How Employee Schedule Maker uses browser storage and cookies for schedules, accounts and payments, and how to manage them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Notice - Employee Schedule Maker",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2474469e8a4e86974fe534e54237ad97e5128f0d4d9511a9886eaab635e614ab",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2ea9f651e5928532ab56da1afbba00ffe2f766f6679cd3924d0f69949ecb745a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds and Cancellations - Employee Schedule Maker",
+    "description": "How to cancel Employee Schedule Maker Pro and request help with a refund or billing error.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds and Cancellations - Employee Schedule Maker",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "079034641fe2ad25ea0065bc833edfa8333674767fbb1d0ee753e8edeb97f843",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:21e3110e5dd1fb26d2b0f77bdee664c4467871abd0fb416e9291b30148df6830",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/employee-schedule-maker-pro/",
+    "contentKey": "employee-schedule-maker-pro",
+    "title": "Employee Schedule Maker Pro: Limits, Price and Fit",
+    "description": "Employee Schedule Maker Pro supports up to 50 staff across 52 weeks, with watermark-free PDF and CSV export. Compare limits, prices and current availability.",
+    "index": true,
+    "canonical": "/employee-schedule-maker-pro/",
+    "navLabel": "Pro",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/employee-schedule-maker-pro/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "71d5d2806514e724f59d4b2c6fba2a64691f89dcf719ca32e7d4f89e80ff10aa",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ca410b2873ae4803651b821d216fd4cdc27b2ef5fe26dc9e01592f665047b5db",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/employee-schedule-template/",
+    "contentKey": "employee-schedule-template",
+    "title": "Free Weekly Employee Schedule Template (Editable) - Employee Schedule",
+    "description": "A weekly employee schedule template you can fill in and export. Free for up to 5 employees for one week, with auto-scheduling, conflict checks and PDF export.",
+    "index": true,
+    "canonical": "/employee-schedule-template/",
+    "navLabel": "Schedule template",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/employee-schedule-template/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c2e19de0b3f1d5e56cf8cab0bdabda1dfc683b75946bd6987d0d7a7f0a0eacfc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b82b779605a3b55a8d26645464b1605d1d3e1f7cc7b475d1a712b2bb21700fc1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/shift-schedule-maker/",
+    "contentKey": "shift-schedule-maker",
+    "title": "Shift Schedule Maker – Free, No Sign Up | Employee Schedule Maker",
+    "description": "Build a full shift schedule free, no sign up. One click auto-fills every shift and checks conflicts before you print or share the week.",
+    "index": true,
+    "canonical": "/shift-schedule-maker/",
+    "navLabel": "Shift schedule maker",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/shift-schedule-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5ee183ba6b39da34703991289f979fca8e87a5014d17e22acbd183f89c67add8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1f6b6a21e0bc8a4111ab0bd42d5a2c4314ea8fdad5ceed485716dfbb3375a873",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/how-to-make-a-work-schedule/",
+    "contentKey": "how-to-make-a-work-schedule",
+    "title": "How to Make a Work Schedule: 3 Steps and Example",
+    "description": "Learn how to make a work schedule in 3 clear steps, check coverage and overtime, and build a conflict-free employee roster with a worked example.",
+    "index": true,
+    "canonical": "/how-to-make-a-work-schedule/",
+    "navLabel": "Make a Work Schedule",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-make-a-work-schedule/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "314353c116daefe952113971ca27a0d7ce4616c321d141dffb2ea3bff678f6c8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6a9fb1160db822182471f1311c6639406bb07a3df3c6140deede31bed7dc81e1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  }
+],
   "nav": [
-    {
-      "label": "Schedule Maker",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Schedule template",
-      "href": "/employee-schedule-template/"
-    },
-    {
-      "label": "Shift schedule maker",
-      "href": "/shift-schedule-maker/"
-    },
-    {
-      "label": "Make a Work Schedule",
-      "href": "/how-to-make-a-work-schedule/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Schedule Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Shift schedule maker",
+        "href": "/shift-schedule-maker/"
+      },
+      {
+        "label": "Pro",
+        "href": "/employee-schedule-maker-pro/"
+      },
+      {
+        "label": "Schedule template",
+        "href": "/employee-schedule-template/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#f8fafc",
+  "background": "#ffd95a",
+  "surface": "#ffffff",
+  "text": "#1f2b3b",
+  "accent": "#2b4c7e",
+  "font": "Onest, system-ui, -apple-system, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-stage",
+    "how-it-works",
+    "worked-example",
+    "checks-and-cost",
+    "print-and-share",
+    "when-to-choose-pro",
+    "manual-grids-vs-solver",
+    "faq",
+    "closing-back-to-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#ffd95a",
     "surface": "#ffffff",
     "text": "#1f2b3b",
-    "accent": "#1e3a8a",
-    "font": "system-ui, sans-serif"
+    "accent": "#2b4c7e",
+    "secondary": "#0f766e",
+    "gradient": {
+      "angle": 165,
+      "from": "#e6c85e",
+      "to": "#bfaf65"
+    },
+    "font": "Onest, system-ui, -apple-system, sans-serif",
+    "headingFont": "Anybody, Onest, system-ui, sans-serif"
   },
-  "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "one family: 14px on the tool card and section panels, 8px on",
-    "buttonGeometry": "flat solid rectangles, slightly rounded; one slate-blue prim",
-    "surfaceTreatment": "white cards sit flat on the pale slate-blue ground with n",
-    "backgroundTexture": "none — the ground is flat committed pale slate, like",
-    "dataDisplay": "the week grid is the site's data voice: bordered day columns",
-    "iconLanguage": "sparse single-weight line marks in slate ink; the only fille",
-    "sectionSequence": [
-      "tool-stage",
-      "how-it-works",
-      "what-the-free-tool-does",
-      "faq",
-      "back-to-the-tool",
-      "footer"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "solved shift cells fill in with a soft blue tint, one day",
-      "button press moves 2px and deepens",
-      "grid rows appear as the solver finishes each day, resting in"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#f8fafc",
-      "surface": "#ffffff",
-      "text": "#1f2b3b",
-      "accent": "#1e3a8a",
-      "secondary": "#0f766e",
-      "gradient": {
-        "angle": 165,
-        "from": "#eff6ff",
-        "to": "#dbe4f0"
-      },
-      "font": "'Onest', system-ui, sans-serif",
-      "headingFont": "'Anybody', 'Onest', system-ui, sans-serif"
-    },
-    "variantDefaults": {
-      "hero": "Tool stage: one compact headline line, then the white tool c",
-      "tool": "One white card: staff textarea with a visible 1.5px slate ed",
-      "input": "White field, 1.5px visible slate-blue edge (3:1 against the",
-      "primaryButton": "Solid deep blue #1E3A8A, white 700 text, 8px corners, 48px",
-      "secondaryButton": "White fill, 1.5px slate ink border, ink 600 text, 8px corner",
-      "quietLink": "Underlined slate-blue text link, 24px or taller touch area",
-      "cards": "Quiet white surfaces on the pale slate ground, no icon tops, hai",
-      "faq": "Quiet collapsed rows, one style site-wide",
-      "dataGrid": "Real bordered tables only where data compares; the Pro colum",
-      "textarea": "Same family as input, 5 rows minimum, resize vertical only,",
-      "select": "Same edge, fill, hover and focus as input, appearance:none w",
-      "slider": "Slate ink track, slate-blue thumb, the live value printed as"
-    },
-    "aestheticDirection": "the calm roster",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The week, filled in.",
-      "lede": "Paste your team, press Generate, and get a conflict-free weekly schedule you can print or export — no sign-up."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "Tool stage: one compact Anybody 600 H1 line (the frozen page",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "actions": "",
+    "primaryButton": "Primary button (.ss-primary / PrimaryAction): solid #2B4C7E",
+    "secondaryButton": "Secondary button (.ss-secondary): white #FFFFFF fill, 2px so",
+    "slider": "Slider (input[type=range] for optional numeric settings): vi"
   },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.5,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A week you can defend, row by row.",
+    "lede": "Paste your team once and get a conflict-checked roster with weekly hours and labor cost before you print it."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "group",
+        "variant": "Highlighter stage: flat #FFD95A field holding one compact H1",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "Compact single-line tool title only",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "One white rounded-16px ToolFrame: staff textarea and weeks n",
+            "capability": "weekly-roster-solver"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "Three plain numbered lines at body size, no icon tiles",
+        "source": "how-it-works"
+      },
+      {
+        "type": "table",
+        "variant": "Real bordered roster table with highlighted #FFCE4F shift ce",
+        "source": "worked-example",
+        "mobilePresentation": "cards"
+      },
+      {
+        "type": "cards",
+        "variant": "Quiet white flat cards stating what is checked and what is n",
+        "source": "checks-and-cost"
+      },
+      {
+        "type": "prose",
+        "source": "print-and-share"
+      },
+      {
+        "type": "prose",
+        "source": "when-to-choose-pro"
+      },
+      {
+        "type": "prose",
+        "source": "manual-grids-vs-solver"
+      },
+      {
+        "type": "faq",
+        "variant": "Collapsed white rows, 10px corners, sentence-case questions"
+      },
+      {
+        "type": "actions",
+        "variant": "One filled blue link button saying Generate a schedule, link",
+        "source": "build-another-week"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/shift-schedule-maker/": {
     "root": {
       "type": "shell",
       "children": [
@@ -374,61 +517,44 @@
           "type": "nav"
         },
         {
-          "type": "row",
+          "type": "group",
+          "variant": "Highlighter stage with variant-preset tool",
           "children": [
             {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "tool stage: one compact headline line only, then the white t",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "tool",
-                  "capability": "contact-message"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "five numbered plain steps at text size, numbers plain, no ic",
-                  "source": "how-it-works"
-                }
-              ]
+              "type": "hero",
+              "variant": "Compact single-line H1 naming the shift schedule maker"
             },
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quiet white cards on the pale slate ground, no icon tops",
-                  "source": "tool-support"
-                }
-              ]
+              "type": "tool",
+              "variant": "The same real ToolFrame preset with shift presets (opening,",
+              "capability": "weekly-roster-solver"
             }
           ]
         },
         {
-          "type": "faq",
-          "variant": "quiet collapsed rows, one style site-wide"
+          "type": "cards",
+          "source": "shift-presets"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-fills"
+        },
+        {
+          "type": "cards",
+          "source": "checks"
+        },
+        {
+          "type": "prose",
+          "source": "who-uses"
+        },
+        {
+          "type": "prose",
+          "source": "print-and-export"
         },
         {
           "type": "actions",
-          "variant": "closing: one filled accent button saying the tool's own verb",
-          "source": "start-now",
-          "motion": "none"
+          "variant": "One filled blue link button in the tool's verb back to #tool",
+          "source": "get-started"
         },
         {
           "type": "footer"
@@ -436,622 +562,1025 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three plan cards side by side on one desktop screen: Free qu",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "dataGrid",
-            "variant": "bordered comparison table, Pro column tinted",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "variant": "quiet collapsed rows",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cant-help-with",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-stays-local"
-              },
-              {
-                "type": "prose",
-                "source": "what-we-receive"
-              },
-              {
-                "type": "prose",
-                "source": "data-deletion"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "the-service"
-              },
-              {
-                "type": "prose",
-                "source": "your-responsibilities"
-              },
-              {
-                "type": "prose",
-                "source": "pro-plan"
-              },
-              {
-                "type": "prose",
-                "source": "no-warranty"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "scheduling-needs-no-cookies"
-              },
-              {
-                "type": "prose",
-                "source": "cookies-we-do-set"
-              },
-              {
-                "type": "prose",
-                "source": "no-ads-no-analytics"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "cancelling"
-              },
-              {
-                "type": "prose",
-                "source": "asking-for-a-refund"
-              },
-              {
-                "type": "prose",
-                "source": "free-preview"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Send a message",
-      "summary": "Clean and submit a visitor's contact message to the site's contact handler.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The name, email and message are sent to the site owner only to answer the visitor.",
-      "inputs": [
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
+          "type": "nav"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
+          "type": "hero",
+          "variant": "One short outcome-led H1 plus monthly/annual billing toggle,"
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
+          "type": "cards",
+          "variant": "Two side-by-side plan cards (Free and Pro) with big price fi",
+          "source": "plans"
+        },
         {
-          "kind": "text",
-          "label": "Sent confirmation"
+          "type": "table",
+          "variant": "Four-row feature comparison table with the Pro column tinted",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "Collapsed billing, cancellation and refund questions",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "states": {
-        "idle": "Empty form with a visible Send button",
-        "working": "Sending…",
-        "success": "Status line confirming the message was sent",
-        "error": "Status line naming the missing field",
-        "empty": "No result yet"
-      },
-      "validation": [],
-      "limits": {
-        "notes": "Delivery is handled by the platform contact handler; this binding only cleans the text."
-      },
-      "telemetry": [
-        "contact-message-run"
       ]
     }
-  ],
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Compact H1 and one-line expectation (reply within a few busi"
+        },
+        {
+          "type": "form",
+          "variant": "Working contact form (data-shipsite-contact) with visible st",
+          "capability": "contact-message",
+          "children": [
+            {
+              "type": "textarea",
+              "label": "Message",
+              "name": "message",
+              "placeholder": "Tell us what happened, the staff count and what you expected.",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/employee-schedule-maker-pro/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "Tool-led Pro page: prove free solver first, state Pro bounda",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "Compact H1 naming Employee Schedule Maker Pro"
+            },
+            {
+              "type": "tool",
+              "variant": "Same real ToolFrame pre-filled with the five-person roster s",
+              "capability": "weekly-roster-solver"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "Specification rows for staff, weeks, PDF watermark and CSV",
+          "source": "pro-specification",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "free-boundary"
+        },
+        {
+          "type": "cards",
+          "source": "solver-and-checks"
+        },
+        {
+          "type": "alert",
+          "variant": "info",
+          "source": "checkout-status",
+          "label": "Checkout is not open yet; no card is charged."
+        },
+        {
+          "type": "prose",
+          "source": "team-fit"
+        },
+        {
+          "type": "prose",
+          "source": "multi-week-workflow"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/employee-schedule-template/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Editorial H1 with a direct link into the home tool by name"
+        },
+        {
+          "type": "cards",
+          "source": "what-a-template-needs"
+        },
+        {
+          "type": "table",
+          "variant": "Five-person example week table with totals and highlighted s",
+          "source": "worked-example",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "steps",
+          "variant": "Five numbered steps at body size",
+          "source": "how-to-fill"
+        },
+        {
+          "type": "group",
+          "variant": "Export guidance with the week-strip figure beside the export",
+          "children": [
+            {
+              "type": "prose",
+              "source": "export-and-print"
+            },
+            {
+              "type": "media",
+              "variant": "Framed abstract seven-column week strip illustration with ed"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-editable-beats-static"
+        },
+        {
+          "type": "actions",
+          "variant": "Link to the home tool by name (Fill this template)",
+          "label": "Fill this template"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-to-make-a-work-schedule/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Editorial H1 and one-line promise, link to the maker in reac"
+        },
+        {
+          "type": "prose",
+          "source": "gather-demand-availability"
+        },
+        {
+          "type": "steps",
+          "variant": "Plain numbered sequence, numbers at text size",
+          "source": "assign-check-publish"
+        },
+        {
+          "type": "table",
+          "variant": "Café worked-example table with Mon–Sat columns and weekly to",
+          "source": "worked-example",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "cards",
+          "source": "mistakes-to-avoid"
+        },
+        {
+          "type": "prose",
+          "source": "build-with-maker"
+        },
+        {
+          "type": "actions",
+          "variant": "Link to the home maker by name rather than a second embedded",
+          "source": "build-with-maker"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "browser-local-data",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "contact-information"
+        },
+        {
+          "type": "prose",
+          "source": "payments-and-service-data"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-and-storage"
+        },
+        {
+          "type": "prose",
+          "source": "retention-and-deletion"
+        },
+        {
+          "type": "prose",
+          "source": "policy-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "using-the-service",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "results-and-responsibility"
+        },
+        {
+          "type": "prose",
+          "source": "plans-and-billing"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use-and-termination"
+        },
+        {
+          "type": "prose",
+          "source": "intellectual-property"
+        },
+        {
+          "type": "prose",
+          "source": "availability-and-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "browser-storage",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-used"
+        },
+        {
+          "type": "prose",
+          "source": "manage-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cancellation",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "refund-requests"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-request"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Prepare contact message",
+    "summary": "Trims surrounding whitespace from the visitor's message before the contact form submits it through the site's contact endpoint.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Submitted only when the visitor presses the send button on the contact form.",
+    "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Prepared message"
+      }
+    ],
+    "states": {
+      "idle": "Waiting for a message",
+      "working": "Preparing message",
+      "success": "Message ready to send",
+      "error": "Enter a message before sending",
+      "empty": "Message is empty"
+    },
+    "validation": [
+      {
+        "id": "non-empty",
+        "rule": "trimmed message is non-empty",
+        "message": "Write your message before sending."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 32768,
+      "notes": "Plain text message only."
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
   "toolSpecs": [
-    {
-      "id": "schedule-generator",
-      "title": "Schedule Generator",
-      "jtbd": "Given a staff list with roles, availability constraints and required shifts for one or more weeks, generate a complete schedule that fills every required shift with no double-booking, availability conflicts or max-hours breaches, using a de",
-      "inputs": [
-        {
-          "id": "esmstaff",
+  {
+    "id": "weekly-roster-solver",
+    "title": "Weekly staff roster solver",
+    "jtbd": "Given a staff list with roles, availability constraints and required shifts for one or more weeks, generate a complete schedule that fills every required shift with no double-booking, availability conflicts or max-hours breaches, using a de",
+    "inputs": [
+      {
+        "id": "staff",
+        "kind": "text",
+        "label": "Staff",
+        "placeholder": "Ada, Server, 20, 18",
+        "required": true,
+        "multiline": true,
+        "typical": {
           "kind": "text",
-          "label": "Your team",
-          "placeholder": "One staff member per line: Name | role | days off Ada | server | Sat,Sun Ben | cook | —",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "3–8 lines, one per staff member, weekday abbreviations for days off"
-          }
+          "profile": "One person per line as Name, role, max weekly hours, hourly USD rate, optional comma-separated unavailable days (for example: Ada, Server, 20, 18, Tue)",
+          "content": "Five to fifteen staff lines"
         }
-      ],
-      "output": {
-        "label": "Weekly schedule",
-        "description": "A Monday–Sunday grid with every required shift assigned to an eligible staff member, highlighted shift cells, a checks line reading 'Conflicts: 0 · Overtime: 0 · Unfilled shifts: 0' (with counts when"
       },
-      "acceptance": [
-        {
-          "id": "basic-two-staff",
-          "given": {
-            "esmstaff": "Ada | server | —\nBen | cook | Sat,Sun"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Ada"
-            },
-            {
-              "kind": "contains",
-              "value": "Ben"
-            },
-            {
-              "kind": "contains",
-              "value": "Conflicts: 0"
-            },
-            {
-              "kind": "contains",
-              "value": "Unfilled shifts: 0"
-            }
-          ]
-        },
-        {
-          "id": "day-off-respected",
-          "given": {
-            "esmstaff": "Ada | server | Sat,Sun\nBen | cook | —\nCara | barista | Mon"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Cara"
-            },
-            {
-              "kind": "contains",
-              "value": "Conflicts: 0"
-            }
-          ]
-        },
-        {
-          "id": "bad-day-error",
-          "given": {
-            "esmstaff": "Ada | server | Funday"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Use weekday names"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Staff names, availability and schedules never leave the visitor's browser; the solver runs locally with no network call."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
+      {
+        "id": "weeks",
+        "kind": "number",
+        "label": "Weeks",
+        "required": true
+      }
     ],
-    "toolPromises": [
-      "Given a staff list with roles, availability constraints and required shifts for one or more weeks, generate a complete schedule that fills every required shift with no double-booking, availability conflicts or max-hours breaches, using a deterministic in-browser solver."
+    "output": {
+      "label": "Weekly staff roster and checks",
+      "description": "A seven-column Mon–Sun grid (shift blocks inside role=list or table cells, container [data-tool-output]) showing each person's assigned six-hour shifts, weekly hours and labor cost, plus total hours ("
+    },
+    "acceptance": [
+      {
+        "id": "default-five-person-week",
+        "given": {
+          "staff": "Ada, Server, 20, 18\nBen, Server, 20, 18\nCara, Cook, 20, 18\nDiego, Cook, 20, 18\nMaya, Lead, 20, 18",
+          "weeks": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "84 h"
+          },
+          {
+            "kind": "contains",
+            "value": "$1,512.00"
+          },
+          {
+            "kind": "contains",
+            "value": "Ada"
+          }
+        ]
+      },
+      {
+        "id": "rate-change-updates-cost",
+        "given": {
+          "staff": "Ada, Server, 20, 20\nBen, Server, 20, 18\nCara, Cook, 20, 18\nDiego, Cook, 20, 18\nMaya, Lead, 20, 18",
+          "weeks": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "$360.00"
+          },
+          {
+            "kind": "contains",
+            "value": "$1,548.00"
+          },
+          {
+            "kind": "contains",
+            "value": "84 h"
+          }
+        ]
+      },
+      {
+        "id": "too-few-staff-explains",
+        "given": {
+          "staff": "Ada, Server, 20, 18\nBen, Server, 20, 18",
+          "weeks": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Not enough available staff"
+          }
+        ],
+        "expectedState": "error"
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "36f355189ec0b5aebb5403a873ef30df76e18d21a8859d5c5a3367929639aa89",
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Staff names, rates and availability are processed entirely in the visitor's browser and are never uploaded to a server."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Given a staff list with roles, availability constraints and required shifts for one or more weeks, generate a complete schedule that fills every required shift with no double-booking, availability conflicts or max-hours breaches, using a deterministic in-browser solver."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "c94b348d5d62ef466a93633383a88c950f3e7932c18f072fe3c3c681992cf619",
   "assetPlan": [
-    {
-      "path": "/images/entities/staff-per-schedule.svg",
-      "subject": "Staff per schedule",
-      "purpose": "",
-      "alt": "Staff per schedule",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Staff per schedule",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/schedule-weeks-ahead.svg",
-      "subject": "Schedule weeks ahead",
-      "purpose": "",
-      "alt": "Schedule weeks ahead",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Schedule weeks ahead",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pdf-export.svg",
-      "subject": "PDF export",
-      "purpose": "",
-      "alt": "PDF export",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "PDF export",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/excel-and-csv-export.svg",
-      "subject": "Excel and CSV export",
-      "purpose": "",
-      "alt": "Excel and CSV export",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Excel and CSV export",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ics-calendar-file.svg",
-      "subject": ".ics calendar file",
-      "purpose": "",
-      "alt": ".ics calendar file",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": ".ics calendar file",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/labor-cost-reports.svg",
-      "subject": "Labor-cost reports",
-      "purpose": "",
-      "alt": "Labor-cost reports",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Labor-cost reports",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/sign-up.svg",
-      "subject": "Sign-up",
-      "purpose": "",
-      "alt": "Sign-up",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Sign-up",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#F8FAFC;--surface:#FFFFFF;--text:#1F2B3B;--muted:#4C5B6F;--accent:#1E3A8A;--accent-strong:#27467B;--on-accent:#FFFFFF;--secondary:#0F766E;--line:#E2E8F0;--line-strong:#CBD5E1;--tint-blue:#EFF6FF;--tint-blue-ink:#1E3A8A;--tint-green:#F0FDF4;--tint-green-ink:#166534;--tint-slate:#F1F5F9;--tint-slate-ink:#64748B;--tint-unfilled:#FEF2F2;--radius:14px;--radius-inner:8px;} body{background:var(--background);color:var(--text);font-family:'Onest',system-ui,sans-serif;} h1,h2,h3{font-family:'Anybody','Onest',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;} .esm-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);} .esm-shift-cell{background:var(--tint-blue);color:var(--tint-blue-ink);} .esm-solved{background:var(--tint-blue);color:var(--tint-blue-ink);} a,button{transition:background-color .15s ease,color .15s ease,transform .15s ease;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
+  {
+    "path": "/images/slots/template-week-grid.png",
+    "subject": "Abstract seven-column week-strip rhythm of highlighted blocks on a clean ground",
+    "purpose": "",
+    "alt": "Abstract seven-column week strip illustration with highlighted blocks and hour-summary bars",
+    "source": "https://images.pexels.com/photos/7428866/pexels-photo-7428866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/planner-on-a-table-7428866/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/employee-schedule-template/",
+    "sectionId": "export-and-print",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set inside a clean white figure panel with generous breathing room, its width matched to the surrounding export-and-print text column, with the editorial captio",
+    "shape": "Softly rounded landscape card echoing the 16px tool-card corners",
+    "caption": "Seven columns stand for Monday through Sunday; the highlighted blocks mark placed shifts and the bars beneath stand for weekly hour totals."
+  },
+  {
+    "path": "/images/entities/sample-ada.svg",
+    "subject": "Ada",
+    "purpose": "",
+    "alt": "Ada",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-ada",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sample-ben.svg",
+    "subject": "Ben",
+    "purpose": "",
+    "alt": "Ben",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-ben",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sample-cara.svg",
+    "subject": "Cara",
+    "purpose": "",
+    "alt": "Cara",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-cara",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sample-diego.svg",
+    "subject": "Diego",
+    "purpose": "",
+    "alt": "Diego",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-diego",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sample-maya.svg",
+    "subject": "Maya",
+    "purpose": "",
+    "alt": "Maya",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-maya",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sample-total.svg",
+    "subject": "Team total",
+    "purpose": "",
+    "alt": "Team total",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sample-total",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-team-size.svg",
+    "subject": "Team size",
+    "purpose": "",
+    "alt": "Team size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-team-size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-weeks.svg",
+    "subject": "Weeks per schedule",
+    "purpose": "",
+    "alt": "Weeks per schedule",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-weeks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-pdf.svg",
+    "subject": "PDF export",
+    "purpose": "",
+    "alt": "PDF export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-pdf",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-csv.svg",
+    "subject": "CSV export",
+    "purpose": "",
+    "alt": "CSV export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-csv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/team-size-boundary.svg",
+    "subject": "Team size",
+    "purpose": "",
+    "alt": "Team size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "team-size-boundary",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/week-window-boundary.svg",
+    "subject": "Planning window",
+    "purpose": "",
+    "alt": "Planning window",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "week-window-boundary",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-access-boundary.svg",
+    "subject": "Paid commitment",
+    "purpose": "",
+    "alt": "Paid commitment",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-access-boundary",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-marcus.svg",
+    "subject": "Marcus J.",
+    "purpose": "",
+    "alt": "Marcus J.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-marcus",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-priya.svg",
+    "subject": "Priya S.",
+    "purpose": "",
+    "alt": "Priya S.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-priya",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-david.svg",
+    "subject": "David K.",
+    "purpose": "",
+    "alt": "David K.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-david",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-ana.svg",
+    "subject": "Ana L.",
+    "purpose": "",
+    "alt": "Ana L.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-ana",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-tom.svg",
+    "subject": "Tom R.",
+    "purpose": "",
+    "alt": "Tom R.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-tom",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/maya-manager.svg",
+    "subject": "Maya, manager",
+    "purpose": "",
+    "alt": "Maya, manager",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Maya, manager",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/theo-barista.svg",
+    "subject": "Theo, barista",
+    "purpose": "",
+    "alt": "Theo, barista",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Theo, barista",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/lena-barista.svg",
+    "subject": "Lena, barista",
+    "purpose": "",
+    "alt": "Lena, barista",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Lena, barista",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sam-barista.svg",
+    "subject": "Sam, barista",
+    "purpose": "",
+    "alt": "Sam, barista",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Sam, barista",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/jo-barista.svg",
+    "subject": "Jo, barista",
+    "purpose": "",
+    "alt": "Jo, barista",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Jo, barista",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#FFD95A;--surface:#FFFFFF;--text:#1F2B3B;--accent:#2B4C7E;--on-accent:#FFFFFF;--surface-alt:#FFF4CC;--line:#C7CFD9;--radius:16px}html{background:var(--background);color:var(--text);font-family:Onest,system-ui,sans-serif;line-height:1.55}body{background:var(--background);color:var(--text);font-family:Onest,system-ui,sans-serif}h1,h2,h3{font-family:Anybody,Onest,sans-serif;font-weight:600;letter-spacing:-0.015em;color:var(--text)}.ss-header{background:var(--background);color:var(--text)}.ss-header .ss-header-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;max-width:100%}.ss-header nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;min-width:0;max-width:100%}.ss-header nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none;overflow-wrap:anywhere}.ss-header nav a:hover{text-decoration:underline;text-underline-offset:4px}.ss-header nav a:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:6px}.ss-tool{background:var(--surface);color:var(--text);border-radius:16px}.ss-primary{background:var(--accent);color:#FFFFFF;border:none;border-radius:10px;font:600 1rem Onest,sans-serif;transition:background-color .15s ease,transform .15s ease}.ss-primary:hover{background:#1F3A61;color:#FFFFFF}.ss-primary:active{background:#172C49;transform:translateY(2px)}.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:3px}.ss-primary:disabled,.ss-primary[aria-disabled=\"true\"]{background:#C8D2E0;color:var(--text);cursor:not-allowed;opacity:1;transform:none}.ss-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:10px}.ss-secondary:hover{background:#E8EEF6;color:#1F3A61}.ss-secondary:active{background:#D4E0F0;transform:translateY(2px)}.ss-secondary:focus-visible{outline:3px solid var(--text);outline-offset:3px}.ss-secondary:disabled,.ss-secondary[aria-disabled=\"true\"]{background:#F1F3F5;color:#5A6472;border-color:#B8C0CC;cursor:not-allowed}.ss-tool input,.ss-tool select,.ss-tool textarea,.ss-field-control{background:var(--surface);color:var(--text);border:2px solid #7C8798;border-radius:10px;font:inherit}.ss-tool input:hover,.ss-tool select:hover,.ss-tool textarea:hover,.ss-field-control:hover{border-color:var(--accent)}.ss-tool input:focus-visible,.ss-tool select:focus-visible,.ss-tool textarea:focus-visible,.ss-field-control:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-color:var(--accent)}.ss-tool input:disabled,.ss-tool select:disabled,.ss-tool textarea:disabled{background:#F1F3F5;color:#5A6472;border-color:#C7CFD9;cursor:not-allowed}.ss-drop,.dropzone{background:var(--surface);border:2px dashed #7C8798;border-radius:12px}.ss-drop:hover,.dropzone:hover,.ss-drop.drag-over,.dropzone.is-dragover{border-color:var(--accent);background:var(--surface-alt)}.ss-drop.is-invalid,.dropzone.is-invalid{border-color:#B42318}input[type=\"range\"]{accent-color:var(--accent);height:6px;background:#E3E8EF;border-radius:999px}input[type=\"range\"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid #FFFFFF;cursor:pointer}input[type=\"range\"]::-webkit-slider-thumb:hover{background:#1F3A61}input[type=\"range\"]:focus-visible{outline:3px solid var(--text);outline-offset:4px}input[type=\"range\"]:disabled{opacity:.45}input[type=\"range\"]:disabled::-webkit-slider-thumb{background:#7C8798}.shift-block{background:#FFCE4F;color:var(--text);font-weight:600;border-radius:6px}.check-ok{color:#0F766E;font-weight:600}details summary{min-height:44px;color:var(--accent);font-weight:600}details summary:hover{text-decoration:underline}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "schedule-generator"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "contact-message",
+    "weekly-roster-solver"
   ],
-  "ogImage": null,
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
+  "ogImage": "/images/slots/template-week-grid.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Schedule Maker",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Employee Schedule Maker Pro",
-          "href": "/employee-schedule-maker-pro/"
-        },
-        {
-          "label": "Schedule template",
-          "href": "/employee-schedule-template/"
-        },
-        {
-          "label": "Shift schedule maker",
-          "href": "/shift-schedule-maker/"
-        },
-        {
-          "label": "Make a Work Schedule",
-          "href": "/how-to-make-a-work-schedule/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refunds and Cancellations",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Notice",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Employee Schedule Maker is an independent tool, not affiliated with any scheduling platform. Schedules are built and stay in your browser; estimates such as labor cost are planning aids, not payroll or legal advice.",
-  "attribution": false,
-  "contactEmail": "hello@employeeschedulemaker.app",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ],
-    "reviewPricing": true
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Employee schedule maker",
+        "href": "/"
+      },
+      {
+        "label": "Shift schedule maker",
+        "href": "/shift-schedule-maker/"
+      },
+      {
+        "label": "Schedule template",
+        "href": "/employee-schedule-template/"
+      },
+      {
+        "label": "How to make a work schedule",
+        "href": "/how-to-make-a-work-schedule/"
+      }
+    ]
   },
-  "analyticsTags": {
-    "ga4": "G-8Y85XGM94Z",
-    "clarity": "zyv1b1qnzd",
-    "gtm": "GTM-KC9FHX82",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "employeeschedulemaker.app"
-    }
+  {
+    "title": "Plans and help",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Employee Schedule Maker Pro",
+        "href": "/employee-schedule-maker-pro/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refunds and cancellations",
+        "href": "/refund/"
+      }
+    ]
   },
-  "googleSiteVerification": "I5QRQXVAPL7K2nC9O6yO0F016b5QSndCw1PGcF5Ig0A"
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Notice",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Employee Schedule Maker runs rosters in your browser; check local labor rules before publishing. Independent site, not affiliated with Homebase, 101 Planners, ShiftCraft or Teambridge."
 }

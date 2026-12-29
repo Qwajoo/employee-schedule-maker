@@ -1,12 +1,30 @@
 {
   "available": [
-    "/images/entities/staff-per-schedule.svg",
-    "/images/entities/schedule-weeks-ahead.svg",
-    "/images/entities/pdf-export.svg",
-    "/images/entities/excel-and-csv-export.svg",
-    "/images/entities/ics-calendar-file.svg",
-    "/images/entities/labor-cost-reports.svg",
-    "/images/entities/sign-up.svg"
+    "/images/slots/template-week-grid.png",
+    "/images/vision-manifest.json",
+    "/images/entities/sample-ada.svg",
+    "/images/entities/sample-ben.svg",
+    "/images/entities/sample-cara.svg",
+    "/images/entities/sample-diego.svg",
+    "/images/entities/sample-maya.svg",
+    "/images/entities/sample-total.svg",
+    "/images/entities/pricing-team-size.svg",
+    "/images/entities/pricing-weeks.svg",
+    "/images/entities/pricing-pdf.svg",
+    "/images/entities/pricing-csv.svg",
+    "/images/entities/team-size-boundary.svg",
+    "/images/entities/week-window-boundary.svg",
+    "/images/entities/billing-access-boundary.svg",
+    "/images/entities/ex-marcus.svg",
+    "/images/entities/ex-priya.svg",
+    "/images/entities/ex-david.svg",
+    "/images/entities/ex-ana.svg",
+    "/images/entities/ex-tom.svg",
+    "/images/entities/maya-manager.svg",
+    "/images/entities/theo-barista.svg",
+    "/images/entities/lena-barista.svg",
+    "/images/entities/sam-barista.svg",
+    "/images/entities/jo-barista.svg"
   ],
   "missing": []
 }

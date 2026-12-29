@@ -1,89 +1,215 @@
 {
-  "title": "How to Make a Work Schedule: 5 Steps and Example",
-  "description": "Learn how to make a work schedule in five steps. Edit a real 5-person example, check conflicts, overtime and labor cost, then print or export your weekly roster.",
-  "h1": "How to Make a Work Schedule from Scratch",
-  "heroText": "Try the steps on the live, pre-filled schedule: change a staff entry, press **Generate**, and read the checks before you share the week. Prefer a wider workspace? [Open the full schedule maker](/#tool).",
+  "title": "How to Make a Work Schedule: 3 Steps and Example",
+  "description": "Learn how to make a work schedule in 3 clear steps, check coverage and overtime, and build a conflict-free employee roster with a worked example.",
+  "h1": "How to Make a Work Schedule: 3 Steps",
+  "heroText": "Learning how to make a work schedule starts with known opening hours, required roles and real availability before anyone is assigned a shift. Follow the three steps below, or use [Employee Schedule Maker](/) to generate a conflict-free draft automatically and adjust only the details that need a manager's judgment.",
   "ctas": [
     {
-      "label": "Make my work schedule",
-      "href": "/#tool",
+      "label": "Build my work schedule",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Start from a schedule template",
-      "href": "/employee-schedule-template/"
+      "label": "Use a weekly template",
+      "href": "/employee-schedule-template/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "five-steps",
-      "title": "How to make a work schedule in five steps",
-      "body": "To make a weekly work schedule, define the work to cover, enter who can work it, let the scheduler generate assignments, resolve the warnings, and publish one checked version. Here is the whole process before you start:\n\nThe free version covers a single week for **up to 5 staff**, with no account required. Your entries and generated schedule are processed locally in your browser rather than uploaded to a scheduling server.",
-      "items": [
+      "id": "gather-demand-availability",
+      "title": "Define demand and availability",
+      "body": "A reliable roster begins with the work that must be covered, not with names on a blank grid. Separate fixed operating needs from staff preferences so every assignment later has a clear reason.",
+      "steps": [
         {
-          "title": "1. List roles and shift times",
-          "body": "Write down each job role and the daily shift windows you need across Monday–Sunday. Decide on one or two shifts per day, plus weekly hours caps."
+          "title": "List required shifts by role",
+          "body": "Write down each opening and closing period, service peak, handover and closing task. For every block, state the role needed and how many people must be present. Count positions, not bodies: two cashiers and one supervisor is three requirements, even if one employee holds two skills. Avoid adding spare names to a shift just to make the row look full."
         },
         {
-          "title": "2. Enter availability and days off",
-          "body": "Add each person to the staff list with a role and unavailable days. Include realistic weekly hours limits so the week is feasible before generation."
-        },
-        {
-          "title": "3. Auto-generate coverage",
-          "body": "Press **Generate** to place shifts around those constraints. Let the solver build the first draft instead of filling every cell yourself."
-        },
-        {
-          "title": "4. Check conflicts, overtime and labor cost",
-          "body": "Read Conflicts, Overtime and Unfilled shifts alongside weekly hours and dollar costs. Adjust inputs and regenerate until the plan works."
-        },
-        {
-          "title": "5. Print or export the checked week",
-          "body": "Review the print-friendly view or export a PDF, then give the team one clearly identified final version."
+          "title": "Collect availability before preferences",
+          "body": "Record hard unavailability first, such as classes, second jobs, approved leave and recurring care commitments. Keep preferred days or maximum weekly hours in a separate note. Ask staff to confirm the period the roster covers, then date-stamp late changes. If someone can work only certain start times, write the exact window instead of a vague note such as mornings."
         }
       ]
     },
     {
-      "id": "roles-shifts-availability",
-      "title": "Prepare roles, shift times and availability",
-      "body": "Good scheduling starts with a small, accurate brief. List the job roles your operation actually needs, then describe coverage as daily shift windows rather than vague expectations such as “morning” or “busy times.” Choose one shift per day when a single team covers the operating period, or two when the day is divided into separate shifts. Set weekly hours caps that reflect what each person can work.\n\nThe staff input uses one person per line in this format: **Name | role | days off**. Fields are separated by vertical bars, and multiple days off are separated by commas:\n\n`Ben | cook | Sat, Sun`\n\nThis means Ben is a cook and is unavailable on Saturday and Sunday—not that those are the only days he works. Leave the days-off field empty when a person has no listed unavailable days, and keep day names consistent with the sample format. Enter hourly pay rates where you want the cost check to be meaningful. If you are comparing ways to organize shifts before committing to times, the [shift schedule maker](/shift-schedule-maker/) can help frame that coverage plan."
+      "id": "assign-check-publish",
+      "title": "Assign, check and publish",
+      "body": "Once demand and availability are explicit, build the roster in passes. Each pass solves a narrower problem, which makes trade-offs easier to spot and explain.",
+      "steps": [
+        {
+          "title": "Place fixed and skilled shifts first",
+          "body": "Assign roles that fewer people can perform before filling general coverage. Place closing supervisors, opening keyholders and specialist positions while there is still choice. Fill remaining shifts with staff who meet both the role and availability requirements. Leave any unfilled block visibly open rather than assigning someone who cannot attend."
+        },
+        {
+          "title": "Check hours, rest and overtime",
+          "body": "Add each person's assigned hours and compare the total with their contracted limit and your internal policy. Flag split shifts, very short turnarounds between closing and opening, and stretches of consecutive days. Overtime is not simply a cost line: it can push a team member past the limit they agreed to. Move a block to an available colleague before publishing when the total breaks a rule you enforce."
+        },
+        {
+          "title": "Balance fairness and publish one version",
+          "body": "Review weekend, evening and holiday distribution across the whole team. Balance over several weeks rather than forcing every person's total to match on a week with uneven requests. Resolve open shifts, name one version as final, and publish it where staff already look for rosters. Include start and end times, role or station, location and the date each day belongs to."
+        }
+      ]
     },
     {
-      "id": "rest-days-coverage",
-      "title": "Handle rest days and coverage demand",
-      "body": "Days off are constraints, not preferences. The solver avoids assigning a person on a listed day off and works within weekly hours caps. That makes accurate absence information more valuable than a perfectly balanced staff list: adding an invented day off removes real availability and can create gaps elsewhere.\n\nFor someone who is available only on weekends, list the working week’s other days as unavailable, such as `Mon, Tue, Wed, Thu, Fri`. Do not enter `Sat, Sun` and expect weekend-only assignments.\n\nCoverage demand is the other side of the equation. Two daily shift windows create more demand than one, and operating all seven days requires enough available people to cover those windows without exceeding caps. **Unfilled shifts** indicate demand that the generated schedule has not staffed. They do not mean the solver ignored a day off. First reduce avoidable demand or correct availability; if demand still exceeds what the team can supply, you need more available capacity rather than a manual assignment that breaks a constraint."
+      "id": "worked-example",
+      "title": "Worked weekly example",
+      "body": "Consider a small café open from 07:00 to 19:00 with one manager, two baristas and a weekend peak. This illustrative roster shows how demand and limits produce assignments.",
+      "table": {
+        "caption": "Illustrative five-person café roster",
+        "columns": [
+          "Employee and role",
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Weekly hours"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Maya, manager",
+              "07:00–15:00",
+              "07:00–15:00",
+              "Off",
+              "Off",
+              "07:00–15:00",
+              "07:00–15:00",
+              "32"
+            ]
+          },
+          {
+            "cells": [
+              "Theo, barista",
+              "09:00–17:00",
+              "Off",
+              "09:00–17:00",
+              "09:00–17:00",
+              "09:00–17:00",
+              "Off",
+              "32"
+            ]
+          },
+          {
+            "cells": [
+              "Lena, barista",
+              "11:00–19:00",
+              "11:00–19:00",
+              "11:00–19:00",
+              "Off",
+              "Off",
+              "09:00–17:00",
+              "32"
+            ]
+          },
+          {
+            "cells": [
+              "Sam, barista",
+              "Off",
+              "Off",
+              "Off",
+              "11:00–19:00",
+              "11:00–19:00",
+              "09:00–17:00",
+              "24"
+            ]
+          },
+          {
+            "cells": [
+              "Jo, barista",
+              "Off",
+              "11:00–19:00",
+              "11:00–19:00",
+              "Off",
+              "Off",
+              "Off",
+              "16"
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "five-person-example",
-      "title": "Generate a week with an editable five-person example",
-      "body": "Use the pre-filled five-person example above to connect each input to the grid. Its five staff lines represent step 2, its shift setup represents step 1, and the Monday–Sunday grid is the step 3 result. The checks and totals beneath the grid supply step 4.\n\nTo run a controlled experiment, replace the sample entries with this set, keeping each line’s three fields in the same order:\n\n`Maya | cook | Sun`\n`Ben | cook | Sat, Sun`\n`Ana | server | Tue`\n`Luis | server | Wed, Sun`\n`Sam | cashier | Mon`\n\nPress **Generate** and note the shape of the result: who works on Saturday, each person’s weekly hours, and the status of the three check groups. Now change only Ben’s line to `Ben | cook | Sun` and press **Generate** again. Ben has become available on Saturday, so the solver has another person it may use for Saturday coverage. Whether it assigns him still depends on coverage demand and the rest of the team’s constraints.\n\nCompare the two runs rather than expecting one particular cell to move. Look for changes in assigned hours, Saturday’s staffing and any flags. If you edit cells by hand instead, make only a small, explained adjustment—for example, fine-tuning a swap after the automatic draft—and check its effect on that person’s week."
+      "id": "mistakes-to-avoid",
+      "title": "Mistakes that break rosters",
+      "body": "Most schedule failures come from assumptions made before publishing or changes made without checking the rest of the grid.",
+      "items": [
+        {
+          "title": "Treating availability as a suggestion",
+          "body": "Ignoring a stated class or care commitment creates a missed shift, not flexibility. Mark hard constraints differently from preferences."
+        },
+        {
+          "title": "Checking daily totals only",
+          "body": "Two people can both work eight hours on Tuesday while one exceeds a weekly cap by Friday. Review person-week totals and coverage together."
+        },
+        {
+          "title": "Hiding unfilled shifts",
+          "body": "Leaving a gap without a label makes the roster look complete. Mark vacancies clearly until someone qualified accepts them."
+        },
+        {
+          "title": "Rewriting the only published copy",
+          "body": "Unannounced edits cause staff to work from different versions. Note the change time and notify everyone affected by the revision."
+        }
+      ]
     },
     {
-      "id": "check-hours-cost",
-      "title": "Check overtime, conflicts and labor cost",
-      "body": "Read the three check groups as different questions, not as three labels for the same problem. **Conflicts** point to assignments that clash with constraints being checked. **Overtime** flags weekly hours that cross the applicable overtime setting. **Unfilled shifts** show where coverage demand remains unmet.\n\nThen inspect per-person weekly hours. A week can have no unfilled shift and still concentrate too much work on one person or leave another underused. Hourly rates turn assigned hours into dollar labor-cost figures, while team totals show the combined staffing cost. Compare those figures after a change: covering a gap with extra hours for one person may raise both weekly workload and cost.\n\nTo clear a flag, fix its cause and press **Generate** again. For a day-off clash or coverage gap, correct the relevant availability entry. For overtime, revisit hours caps, shift demand or who is available. For unfilled shifts, adjust feasible demand or available staff. Always read the new checks after rerunning; results from the previous grid do not validate the edited inputs."
-    },
-    {
-      "id": "export-print-handoff",
-      "title": "Export, print and hand off to the team",
-      "body": "Once the checks and hours look right, use the print-friendly view to confirm that names, days and assignments are legible at the size you will publish. You can print a wall or noticeboard copy, or use PDF export to create a file to send through your usual team channel.\n\nFree print and PDF output carries a small watermark. Watermark-free PDF is part of Pro; Pro is not on sale yet, with checkout opening soon, so no charge is made today. For a larger starting point before you generate, see the [editable weekly schedule template](/employee-schedule-template/).\n\nFor handoff, label the file with its week dates and tell the team which version replaces any earlier draft. If a late change requires a rerun, regenerate, recheck and resend the updated file rather than circulating a separately edited copy."
+      "id": "build-with-maker",
+      "title": "Make the roster with less manual checking",
+      "body": "Employee Schedule Maker runs auto scheduling from staff roles, availability and required shifts, returning a draft without double-booking or max-hours breaches. Conflict checks, weekly hours and estimated labor cost help you review the result before sharing. The free plan covers up to 5 employees for one single week, with PDF export available for sharing. Larger teams that need more staff or multiple weeks can review [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) or compare plans on [pricing](/pricing/). For a narrower shift-only workflow, try the [shift schedule maker](/shift-schedule-maker/).",
+      "items": [
+        {
+          "title": "Start with the automatic draft",
+          "body": "Enter the staff and shift requirements once, generate the roster, then make manual adjustments only where local knowledge calls for it."
+        },
+        {
+          "title": "Keep a clean handover copy",
+          "body": "Export the reviewed grid for printing or messaging, and keep the source inputs so the next schedule starts from confirmed constraints."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Should everyone receive the same number of weekly hours?",
-      "answer": "Not necessarily. Balance hours within people’s availability, roles and caps instead of forcing equality. Read weekly hours beside the checks so an apparently fair distribution does not create coverage gaps."
+      "question": "How far ahead should a work schedule be published?",
+      "answer": "Publish far enough ahead for employees to arrange transport, care and second jobs, and keep a consistent notice period where your workplace policy or local rules set one. Two to four weeks is a common planning horizon for predictable operations, but stable routines matter more than a universal number. State the publication day and the cut-off for availability changes so staff know when the roster stops changing."
     },
     {
-      "question": "What should I do when someone calls in sick after I publish?",
-      "answer": "Record the person’s new unavailable period, regenerate and review the checks and labor cost. If you fine-tune the automatic draft by hand, recheck the affected hours. Then send one replacement schedule and identify it as superseding the earlier version."
+      "question": "How do I convert labor demand into shift lengths?",
+      "answer": "Break the day into blocks where workload or staffing requirements change, then assign shifts that cover those blocks with a realistic handover. If the morning peak needs three people from 09:00 to 13:00 and the afternoon needs two until 17:00, use overlapping shifts rather than extending everyone to closing. Include break deductions when calculating paid hours, and label unpaid meal periods clearly."
     },
     {
-      "question": "Can I build a repeating rotation with the same method?",
-      "answer": "Use one weekly run for each week you need and carry the intended pattern forward yourself. Generating separate weeks does not make them one solver-enforced multiweek rotation, so check each week’s result independently."
+      "question": "How should part-time hours be shared fairly?",
+      "answer": "Compare fairness within each employee's agreed availability and contract terms, not by giving every person identical hours. A part-time worker capped at 20 hours should not receive extra shifts at the expense of a full-time colleague's contracted minimum, nor be forced above their limit. Track preferred shifts separately from promised hours, and rotate undesirable time slots over several weeks."
     },
     {
-      "question": "Does a clean check result prove legal compliance?",
-      "answer": "No. The checks are planning aids. Break rules, rest requirements, local employment law, union agreements and employment contracts still need review for your workplace."
+      "question": "What should I do when someone calls in sick?",
+      "answer": "Update the published roster and notify only the people affected, after checking qualified replacements' hours and availability. Do not rely on a group chat message that can scroll out of view. Confirm the replacement shift explicitly, record who accepted it, and issue one revised version. If nobody qualified is available, decide which tasks can be reduced before asking staff to work beyond safe or agreed limits."
+    },
+    {
+      "question": "Can I reuse last week's schedule?",
+      "answer": "Reuse the structure, not the assumptions. A previous week is a useful starting point for staffing patterns, recurring roles and shift templates, but holidays, leave, training and availability changes must be re-checked. Compare required coverage against the current week's dates, recalculate weekly totals, and review days off and closing-to-opening turnarounds before treating the copy as a finished roster."
+    },
+    {
+      "question": "How do I calculate estimated labor cost from a roster?",
+      "answer": "Multiply each person's scheduled paid hours by their hourly rate, then add the results. Keep unpaid breaks out of paid-hour totals and apply your applicable overtime premium separately where higher rates are triggered. Estimates exclude taxes, contributions and benefits unless you add them explicitly. Treat the figure as a planning check against budget, not as a payroll calculation."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Make a Work Schedule: 5 Steps and Example",
+    "description": "Learn how to make a work schedule in 5 clear steps, check coverage and overtime, and build a conflict-free employee roster with a worked example.",
+    "mainEntityOfPage": "https://employeeschedulemaker.app/how-to-make-a-work-schedule/",
+    "author": {
+      "@type": "Organization",
+      "name": "Employee Schedule Maker",
+      "url": "https://employeeschedulemaker.app/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Employee Schedule Maker",
+      "url": "https://employeeschedulemaker.app/"
+    }
+  }
 }
