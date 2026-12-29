@@ -85,6 +85,16 @@ function eventServerVersion(env) {
   return String(env.SHIPSITE_EVENT_VERSION || env.SHIPSITE_VERSION_ID || "");
 }
 
+// Measurement mode defaults to privacy-preserving aggregate (lib/site-config.json
+// runtimePrivacy.analytics = "aggregate"): no sid is persisted and attempt ids are
+// dropped. Only an explicit "visitor" mode stores a pseudonymous sid.
+function isAggregateMode(env) {
+  const configured = String(
+    env.SHIPSITE_MEASUREMENT_MODE || env.SHIPSITE_ANALYTICS_MODE || "aggregate"
+  ).toLowerCase();
+  return configured !== "visitor";
+}
+
 // Direct D1 write for the Worker's own verified server events (checkout/purchase/refund).
 export async function recordServerEvent(env, name, props = {}) {
   if (!env.DB) throw new Error("storage_unavailable");
