@@ -12,6 +12,41 @@
   ],
   "sections": [
     {
+      "id": "schedule-maker-definition",
+      "title": "Employee schedule maker definition and verified sample",
+      "body": "An employee schedule maker is a tool that turns a staff list and each person's availability into a completed weekly work schedule, assigning shifts and checking for conflicts, overtime and unfilled slots automatically. It serves teams of 5–50 staff, such as restaurants, retail stores, clinics and warehouses. Employee Schedule Maker runs entirely browser-local on your own device, requires no sign-up, and is free for up to 5 staff on a one-week schedule.",
+      "sampleSummary": "On this page, the pre-filled sample team of 5 staff (Ada, Ben, Cara, Diego and Maya) works 14 shifts across Monday–Sunday — Opening 9:00–15:00 and Closing 15:00–21:00 — totaling 84 scheduled hours and a labor cost of $1,512.00 at the sample hourly rate of $18.00 per hour, with 0 conflicts, 0 overtime and 0 unfilled shifts.",
+      "table": {
+        "caption": "Verified numbers from the pre-filled sample on this page",
+        "columns": [
+          "Sample measure",
+          "Verified result"
+        ],
+        "rows": [
+          {
+            "label": "Sample team (5 staff)",
+            "value": "Ada, Ben, Cara, Diego and Maya"
+          },
+          {
+            "label": "Shifts across Monday–Sunday",
+            "value": "14 shifts: Opening 9:00–15:00 and Closing 15:00–21:00"
+          },
+          {
+            "label": "Scheduled hours",
+            "value": "84 scheduled hours"
+          },
+          {
+            "label": "Labor cost at sample hourly rate ($18.00/hour)",
+            "value": "$1,512.00"
+          },
+          {
+            "label": "Checks",
+            "value": "0 conflicts, 0 overtime and 0 unfilled shifts"
+          }
+        ]
+      }
+    },
+    {
       "id": "tool-support",
       "title": "What the free tool does",
       "body": "The free tier is the whole scheduling job for a small team, and it all runs on your device: one staff list box, a Generate button, and a checked schedule with the numbers that matter. No account, nothing uploaded, nothing installed. One click generates a full 5-staff, 14-shift (84-hour) weekly schedule without 10–14 manual setup steps.",
