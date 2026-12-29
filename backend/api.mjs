@@ -98,10 +98,10 @@ export async function handleEvents(request, env) {
 // Free tier limits (site fact table): 5 staff, 1 week, watermarked preview.
 // Pro: up to 50+ staff, multi-week/rolling year, clean HD print PDF,
 // Excel/CSV/.ics exports, full hours + overtime labour cost report.
-// $9/mo or $90/yr, no trial. Selling paused until checkout goes live.
+// $9/mo or $69/yr, no trial. Selling paused until checkout goes live.
 export const PLAN_CATALOG = {
   free: { tier: "free", maxStaff: 5, maxWeeks: 1, watermark: true, exports: ["pdf"], price: null },
-  pro: { tier: "pro", maxStaff: 50, maxWeeks: 52, watermark: false, exports: ["pdf", "xlsx", "csv", "ics"], price: { monthly: 9, yearly: 90, currency: "USD" } },
+  pro: { tier: "pro", maxStaff: 50, maxWeeks: 52, watermark: false, exports: ["pdf", "xlsx", "csv", "ics"], price: { monthly: 9, yearly: 69, currency: "USD" } },
 };
 
 export function sellingEnabled(env) {

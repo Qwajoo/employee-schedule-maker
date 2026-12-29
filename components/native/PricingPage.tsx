@@ -52,9 +52,9 @@ export default function PricingPage() {
             />
             <PlanCard
               name={proYearItem?.title}
-              price="$90"
+              price="$69"
               period="per year"
-              terms="$7.50/mo equivalent · save 17%. Billed once a year. Cancel anytime."
+              terms="$5.75/mo equivalent · save 36%. Billed once a year. Cancel anytime."
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
@@ -67,7 +67,7 @@ export default function PricingPage() {
               Continue with the free tool
             </a>
             <p>
-              Pro ($9/month or $90/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
+              Pro ($9/month or $69/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
               previews and watermarked PDF/print export (no CSV or .ics) stay open now with no sign-up.
             </p>
           </div>

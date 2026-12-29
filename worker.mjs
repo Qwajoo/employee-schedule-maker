@@ -199,20 +199,41 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleContact, handleEvents, handlePay } from "./backend/api.mjs";
+import { handleSessionFallback } from "./backend/session.mjs";
+import { fulfillStripeEvent } from "./backend/fulfill.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform sign-in bridge and payment relay, mounted before any site
+    // routing (owner-accounts.md). Each returns null while unbound, and the
+    // site's own handlers below answer instead.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const { pathname } = new URL(request.url);
     if (pathname.startsWith("/api/")) {
       if (pathname.startsWith("/api/auth/")) {
-        const authResponse = await handleShipsiteAuth(request, env);
-        if (authResponse) return authResponse;
+      // Session fallback while the sign-in bridge is unbound (handleShipsiteAuth
+      // above answered everything it owns and returned null otherwise).
+      const sessionResponse = await handleSessionFallback(request, env);
+      if (sessionResponse) return sessionResponse;
+      if (pathname === "/api/auth/config" || pathname === "/api/auth/google/start" || pathname === "/api/auth/google/callback") {
+        // No provider configured: sign-in unavailable, never a dead link or an
+        // error-shaped session.
+        const origin = new URL(request.url).origin;
+        const browserNav = request.headers.get("sec-fetch-mode") === "navigate" ||
+          (request.headers.get("accept") ?? "").includes("text/html");
+        if (browserNav) return Response.redirect(origin + "/?sign_in=unavailable", 303);
+        return new Response(JSON.stringify({ error: "sign_in_unavailable" }), { status: 409, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
       }
+    }
       if (pathname === "/api/_site/contact") return handleContact(request, env);
       if (pathname === "/api/_site/events") return handleEvents(request, env);
       if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
