@@ -11,10 +11,11 @@ type CheckoutActionProps = {
 };
 
 /**
- * A paid-plan checkout control that only links to /api/pay/checkout once the
- * backend reports selling is open (GET /api/pay/plan). While Pro sales are
- * paused it renders a non-link coming-soon button with the same checkout hooks,
- * a plain-language no-charge note and a continue-free link.
+ * A paid-plan checkout link to /api/pay/checkout. It always renders the
+ * checkout anchor (with its data-shipsite-checkout and data-product hooks).
+ * While Pro sales are paused (selling !== true on /api/pay/plan), the link
+ * lands on /pricing/?checkout=coming-soon via the backend's 303 redirect,
+ * and shows a coming-soon label, a no-charge note and a continue-free link.
  */
 export default function CheckoutAction({
   planId,
@@ -59,9 +60,15 @@ export default function CheckoutAction({
 
   return (
     <span className="esm-checkout-action">
-      <span className={`${className} esm-checkout-coming-soon`}>
+      <a
+        className={className}
+        href={`/api/pay/checkout?plan=${encodeURIComponent(planId)}`}
+        data-shipsite-checkout="true"
+        data-product={planId}
+        data-shipsite-cta=""
+      >
         {comingSoonLabel ?? `${label} (coming soon)`}
-      </span>
+      </a>
       <span className="esm-checkout-note">Checkout opening soon — no charge today</span>
       {showFreeLink ? (
         <a className="esm-checkout-free-link" href="/#tool">

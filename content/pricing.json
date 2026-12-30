@@ -151,7 +151,7 @@
     },
     {
       "question": "How do I cancel Pro?",
-      "answer": "Cancel at any time through the billing link in your Waffo receipt email, or by asking us through the form on the [contact page](/contact/). Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for, and nothing renews after that."
+      "answer": "Cancel at any time via the [Manage or cancel subscription](/api/pay/portal) link on this Pricing page, through the billing link in your Waffo receipt email, or by asking us through the form on the [contact page](/contact/). Cancelling stops the next charge immediately; the paid limits stay live until the end of the period you have already paid for, and nothing renews after that."
     },
     {
       "question": "Can I get a refund?",

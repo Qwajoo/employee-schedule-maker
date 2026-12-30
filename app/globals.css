@@ -837,13 +837,6 @@ a:hover { color: var(--accent-strong); }
   gap: 0.4rem;
   max-width: 100%;
 }
-.esm-checkout-coming-soon[aria-disabled="true"] {
-  cursor: default;
-  opacity: 0.85;
-}
-.esm-checkout-coming-soon[aria-disabled="true"]:active {
-  transform: none;
-}
 .esm-checkout-note {
   font-size: 0.875rem;
   line-height: 1.4;
@@ -855,4 +848,36 @@ a:hover { color: var(--accent-strong); }
   color: var(--accent, #2b4c7e);
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+.esm-checkout-status-notice {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--accent, #2b4c7e);
+  border-radius: var(--radius-inner, 8px);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1f2b3b);
+  line-height: 1.5;
+}
+.esm-billing-portal-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.esm-billing-portal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--accent, #2b4c7e);
+  border-radius: var(--radius-inner, 8px);
+  background: var(--surface, #ffffff);
+  color: var(--accent, #2b4c7e);
+  font-weight: 700;
+  text-decoration: none;
+}
+.esm-billing-portal-link:hover {
+  background: var(--accent, #2b4c7e);
+  color: var(--on-accent, #ffffff);
 }

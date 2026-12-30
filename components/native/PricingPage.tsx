@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { Section, Plans, PlanCard, Faq, inline } from "@/components/Layout";
 import CheckoutAction from "@/components/CheckoutAction";
+import PricingCheckoutNotice from "@/components/PricingCheckoutNotice";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import pricingContent from "@/content/pricing.json";
 
@@ -23,6 +25,9 @@ export default function PricingPage() {
       <SiteHeader />
       <main id="main">
         <Section id="plans" title={content.h1} level={1}>
+          <Suspense fallback={null}>
+            <PricingCheckoutNotice />
+          </Suspense>
           <p>{inline(content.heroText)}</p>
         </Section>
 
@@ -80,6 +85,12 @@ export default function PricingPage() {
               previews and watermarked PDF/print export (no CSV or .ics) stay open with no sign-up.
             </p>
           </div>
+          <p className="esm-billing-portal-row">
+            Already subscribed?{" "}
+            <a className="esm-billing-portal-link" href="/api/pay/portal" data-shipsite-billing-portal="true">
+              Manage or cancel subscription
+            </a>
+          </p>
           <p>
             Scheduling more than 5 staff? The same tool, ready for up to 50, is on the{" "}
             <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
