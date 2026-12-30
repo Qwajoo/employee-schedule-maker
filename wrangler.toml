@@ -28,6 +28,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-c2287521-ca4-employee-schedu.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c2287521-ca4"
+WAFFO_STORE_ID = "STO_1G2ta6ivtHp0LDO9FGgRfQ"
 
 [env.preview]
 name = "employeeschedulemaker-app-preview"
@@ -55,6 +56,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-c2287521-ca4-employee-schedu.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_c2287521-ca4"
+WAFFO_STORE_ID = "STO_1G2ta6ivtHp0LDO9FGgRfQ"
 
 [env.production]
 name = "employeeschedulemaker-app"
@@ -82,3 +84,4 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://employeeschedulemaker.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c2287521-ca4"
+WAFFO_STORE_ID = "STO_1G2ta6ivtHp0LDO9FGgRfQ"
