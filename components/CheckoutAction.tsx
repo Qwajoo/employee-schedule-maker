@@ -59,16 +59,9 @@ export default function CheckoutAction({
 
   return (
     <span className="esm-checkout-action">
-      <button
-        type="button"
-        className={`${className} esm-checkout-coming-soon`}
-        data-shipsite-checkout="true"
-        data-product={planId}
-        data-shipsite-cta=""
-        aria-disabled="true"
-      >
+      <span className={`${className} esm-checkout-coming-soon`}>
         {comingSoonLabel ?? `${label} (coming soon)`}
-      </button>
+      </span>
       <span className="esm-checkout-note">Checkout opening soon — no charge today</span>
       {showFreeLink ? (
         <a className="esm-checkout-free-link" href="/#tool">
