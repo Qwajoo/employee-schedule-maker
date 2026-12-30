@@ -684,7 +684,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </p>
         ) : null}
         {exportError ? <p className="esm-note esm-error" role="alert">{exportError}</p> : null}
-        <p className="esm-note">{t.exampleCredit}</p>
+
         <p className="esm-note">{t.printNote}</p>
       </div>
     </div>

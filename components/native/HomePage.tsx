@@ -94,7 +94,7 @@ export default function HomePage() {
             line={inline(startNow.body)}
             action={
               <a className="esm-button-primary" href="#tool">
-                Make my schedule now
+                Generate Schedule
               </a>
             }
           />
