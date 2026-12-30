@@ -31,6 +31,40 @@
       "body": "Pro is billed at $9 a month or $90 a year through Waffo once checkout opens; checkout is in preparation, so no charge happens before it opens. A subscription can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
     },
     {
+      "id": "term-termination-breach",
+      "title": "Term, Termination & User Breach Liability",
+      "body": "Breach of these terms includes illegal use, reselling or sharing account access, disrupting or reverse engineering the service, fraud, or payment/chargeback abuse. If you breach these terms, we may issue a warning, suspend or terminate your access/account immediately, revoke paid Pro entitlements or unused access without refund, and pursue applicable legal remedies where permitted by law. We may also suspend or terminate access immediately when required by law, court order, or to prevent fraud or security harm. If we discontinue the paid service or terminate a subscription for reasons not caused by your breach, we will provide a pro-rata refund for the unused prepaid period. You may cancel your subscription or request account deletion at any time by contacting hello@employeeschedulemaker.app.",
+      "table": {
+        "caption": "Termination, breach and refund terms in short",
+        "columns": [
+          "Point",
+          "What this means"
+        ],
+        "rows": [
+          {
+            "label": "Breach examples",
+            "value": "Illegal use, reselling or sharing account access, disrupting or reverse engineering the service, fraud, or payment/chargeback abuse."
+          },
+          {
+            "label": "Remedies for breach",
+            "value": "We may issue a warning, suspend or terminate your access/account immediately, revoke paid Pro entitlements or unused access without refund, and pursue applicable legal remedies where permitted by law."
+          },
+          {
+            "label": "Fraud or legal termination",
+            "value": "We may suspend or terminate access immediately when required by law, court order, or to prevent fraud or security harm."
+          },
+          {
+            "label": "Non-breach termination refund",
+            "value": "If we discontinue the paid service or terminate a subscription for reasons not caused by your breach, we will provide a pro-rata refund for the unused prepaid period."
+          },
+          {
+            "label": "Cancellation and account deletion",
+            "value": "Users may cancel their subscription or request account deletion by contacting hello@employeeschedulemaker.app."
+          }
+        ]
+      }
+    },
+    {
       "id": "no-warranty",
       "title": "No warranty, limits of liability",
       "body": "The tool is provided as is. We aim for a correct, deterministic schedule every run, but we do not promise the service will be uninterrupted or error free, and we are not liable for staffing gaps, payroll errors or other losses that follow from a schedule you publish. Nothing in these terms takes away rights you have under consumer law that cannot be waived.",
