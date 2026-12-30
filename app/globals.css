@@ -158,7 +158,14 @@ a:hover { color: var(--accent-strong); }
 .esm-menu-pop a:hover { background: var(--grid-cell); }
 @media (max-width: 720px) {
   .esm-nav, .esm-header-cta { display: none; }
-  .esm-menu-btn { display: inline-flex; }
+  .esm-menu-btn { display: inline-flex; flex: none; }
+  .esm-header-inner { gap: 10px; padding: 8px 12px; }
+  .esm-header-spacer { display: none; }
+  .esm-brand { min-width: 0; flex: 1; font-size: 14px; gap: 6px; }
+  .esm-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .esm-brand span { display: none; }
 }
 
 /* ---------- footer ---------- */

@@ -26,9 +26,17 @@ export default function ProPage() {
       <SiteHeader />
       <main id="main">
         <Section id="top" title={content.h1} level={1} lead={content.heroHint}>
+          <p>
+            <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta>
+              Pro monthly — $9/month
+            </a>{" "}
+            <a className="esm-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta>
+              Pro annual — $90/year
+            </a>
+          </p>
           {cta ? (
             <p>
-              <a className="esm-button-primary" href={cta.href}>
+              <a href={cta.href}>
                 {cta.label}
               </a>
             </p>

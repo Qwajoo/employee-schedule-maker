@@ -47,7 +47,9 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
+                <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta>
+                  Subscribe monthly — $9/month
+                </a>
               }
             />
             <PlanCard
@@ -58,7 +60,9 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
+                <a className="esm-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta>
+                  Subscribe yearly — $90/year
+                </a>
               }
             />
           </Plans>
@@ -67,8 +71,8 @@ export default function PricingPage() {
               Continue with the free tool
             </a>
             <p>
-              Pro ($9/month or $90/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
-              previews and watermarked PDF/print export (no CSV or .ics) stay open now with no sign-up.
+              Pro ($9/month or $90/year) cancels anytime. Free scheduling for up to 5 staff, one-week
+              previews and watermarked PDF/print export (no CSV or .ics) stay open with no sign-up.
             </p>
           </div>
           <p>
