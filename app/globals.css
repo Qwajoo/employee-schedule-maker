@@ -822,3 +822,20 @@ a:hover { color: var(--accent-strong); }
 /* Design-floor repair: larger section display title and a 45-75 character measure. */
 :root { --ss-measure: 51ch; }
 .ss-section h1 { font-size: var(--step-5); }
+
+/* One height for every button in a shared CTA row */
+.esm-cta-row {
+  align-items: stretch;
+}
+.esm-cta-row > .esm-button-primary,
+.esm-cta-row > .esm-button-secondary,
+.esm-cta-row > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+/* Visible input border at >=3:1 against white */
+.esm-input {
+  border-color: #8496AD;
+}
