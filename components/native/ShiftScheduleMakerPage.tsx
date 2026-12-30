@@ -83,6 +83,8 @@ export default function ShiftScheduleMakerPage() {
             }))}
           />
           <p>
+            Scheduling around days off and specific unavailable hours? Try the{" "}
+            <a href="/employee-availability-schedule-maker/">Employee Availability Schedule Maker</a>.
             Also see the <a href="/employee-schedule-template/">Employee Schedule Template</a> and{" "}
             <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a>.
           </p>
