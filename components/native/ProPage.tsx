@@ -33,6 +33,14 @@ export default function ProPage() {
               </a>
             </p>
           ) : null}
+          <p>
+            <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-monthly">
+              Pro monthly — $9/month
+            </a>{" "}
+            <a className="esm-button-secondary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-annual">
+              Pro yearly — $90/year
+            </a>
+          </p>
         </Section>
 
         {toolSection ? (

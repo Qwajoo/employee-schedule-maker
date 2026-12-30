@@ -198,10 +198,10 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-import { handleContact, handleEvents, handlePay } from "./backend/api.mjs";
+import { handleContact, handleEvents } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
-import { fulfillStripeEvent, handleStripeWebhook } from "./backend/fulfillment.mjs";
+import { handleWaffoPay, handleWaffoWebhook } from "./backend/waffo.mjs";
 import { handleAuthFallback } from "./backend/auth-fallback.mjs";
 
 export default {
@@ -217,7 +217,7 @@ export default {
     if (authResponse) return authResponse;
     const relayResponse = await handleShipsiteRelay(request, env, {
       projectId: env.SHIPSITE_PROJECT_ID,
-      fulfill: (event, e) => fulfillStripeEvent(event, e),
+      fulfill: async () => ({ ok: false, error: "unsupported_provider" }),
     });
     if (relayResponse) return relayResponse;
     if (pathname.startsWith("/api/")) {
@@ -228,8 +228,8 @@ export default {
       }
       if (pathname === "/api/_site/contact") return handleContact(request, env);
       if (pathname === "/api/_site/events") return handleEvents(request, env);
-      if (pathname === "/api/pay/webhook") return handleStripeWebhook(request, env);
-      if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
+      if (pathname === "/api/pay/webhook") return handleWaffoWebhook(request, env);
+      if (pathname.startsWith("/api/pay/")) return handleWaffoPay(request, env);
       return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

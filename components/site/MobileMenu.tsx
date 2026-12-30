@@ -23,7 +23,7 @@ export default function MobileMenu({ items }: { items: Item[] }) {
   }, [open]);
 
   return (
-    <div ref={wrapRef} style={{ position: "relative" }}>
+    <div ref={wrapRef} className="esm-menu-wrap" style={{ position: "relative", flex: "0 0 auto" }}>
       <button type="button" className="esm-menu-btn" aria-expanded={open} aria-label={open ? t.menuClose : t.menuOpen}
         onClick={() => setOpen((v) => !v)}>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">

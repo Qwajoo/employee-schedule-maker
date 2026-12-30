@@ -8,6 +8,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
 import { SiteEvents } from "@/components/SiteEvents";
 import MobileMenu from "./MobileMenu";
+import { AccountArea } from "@/components/AccountArea";
 
 const brand = siteConfig.brandName ?? "Employee Schedule Maker";
 
@@ -47,6 +48,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
         </nav>
         <span className="esm-header-spacer" />
         <a className="esm-header-cta" href="/#tool">Make a schedule</a>
+        <AccountArea className="esm-account" />
         <MobileMenu items={config.nav ?? []} />
       </div>
     </header>

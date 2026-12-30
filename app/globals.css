@@ -158,7 +158,13 @@ a:hover { color: var(--accent-strong); }
 .esm-menu-pop a:hover { background: var(--grid-cell); }
 @media (max-width: 720px) {
   .esm-nav, .esm-header-cta { display: none; }
-  .esm-menu-btn { display: inline-flex; }
+  .esm-header-spacer { display: none; }
+  .esm-header-inner { padding: 10px 12px; gap: 10px; }
+  .esm-header .esm-brand { flex: 1 1 auto; min-width: 0; gap: 8px; font-size: 14px; line-height: 1.15; }
+  .esm-header .esm-brand span { min-width: 0; }
+  .esm-account { flex: 0 0 auto; }
+  .esm-menu-btn { display: inline-flex; flex: 0 0 auto; }
+  .esm-menu-pop { right: 0; min-width: 200px; max-width: calc(100vw - 24px); }
 }
 
 /* ---------- footer ---------- */

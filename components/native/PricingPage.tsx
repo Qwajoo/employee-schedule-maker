@@ -47,7 +47,9 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-monthly">
+                  Choose Pro monthly — $9/month
+                </a>
               }
             />
             <PlanCard
@@ -58,7 +60,9 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <a className="esm-button-secondary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-annual">
+                  Choose Pro yearly — $90/year
+                </a>
               }
             />
           </Plans>
