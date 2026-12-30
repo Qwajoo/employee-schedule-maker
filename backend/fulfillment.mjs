@@ -262,7 +262,7 @@ export async function handleStripeWebhook(request, env) {
     return json({ error: "webhook_not_configured", detail: "The payment webhook is not set up yet." }, 503);
   }
   const signatureHeader = request.headers.get("stripe-signature");
-  if (!signatureHeader) return json({ error: "invalid_signature" }, 401);
+  if (!signatureHeader) return json({ error: "invalid_signature" }, 400);
   const raw = await request.text();
   const parts = Object.fromEntries(signatureHeader.split(",").map((part) => {
     const eq = part.indexOf("=");
@@ -279,7 +279,7 @@ export async function handleStripeWebhook(request, env) {
   // Constant-ish time compare: compare every provided signature fully.
   const ok = signatures.some((provided) => provided.length === expected.length &&
     provided.split("").reduce((diff, ch, i) => diff | (ch.charCodeAt(0) ^ expected.charCodeAt(i)), 0) === 0);
-  if (!ok) return json({ error: "invalid_signature" }, 401);
+  if (!ok) return json({ error: "invalid_signature" }, 400);
 
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
