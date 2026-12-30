@@ -60,6 +60,11 @@ export default function HomePage() {
               Scheduling a larger team? See the same solver presented for bigger rosters on the{" "}
               <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a> page.
             </p>
+            <p>
+              Planning around time off? Our{" "}
+              <a href="/employee-availability-schedule-maker/">employee availability schedule maker</a>{" "}
+              fits days-off and unavailable-time scheduling.
+            </p>
           </Section>
         ) : null}
 
