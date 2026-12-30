@@ -8,6 +8,23 @@ import homeContent from "@/content/home.json";
 type Item = { title: string; body: string };
 type Step = { title: string; body: string };
 type FaqEntryJson = { question: string; answer: string };
+type EditorialSectionData = {
+  id: string;
+  title: string;
+  lead?: string;
+  paragraphs?: string[];
+  steps?: Step[];
+  bullets?: string[];
+};
+
+const EDITORIAL_IDS = [
+  "shift-building-workflow",
+  "retail-roster-example",
+  "restaurant-roster-example",
+  "clinic-roster-example",
+  "coverage-and-conflict-checks",
+  "export-options-for-the-week",
+];
 
 export default function HomePage() {
   const content = homeContent;
@@ -22,6 +39,9 @@ export default function HomePage() {
   const toolSupport = section("tool-support");
   const howItWorks = section("how-it-works");
   const startNow = section("start-now");
+  const editorialSections = EDITORIAL_IDS.map(section).filter(
+    (s): s is NonNullable<typeof s> => Boolean(s),
+  ) as unknown as EditorialSectionData[];
 
   return (
     <>
@@ -77,6 +97,36 @@ export default function HomePage() {
           >
           </Section>
         ) : null}
+
+        {editorialSections.map((item) => (
+          <Section
+            key={item.id}
+            id={item.id}
+            title={item.title}
+            lead={item.lead ? inline(item.lead) : undefined}
+          >
+            {(item.paragraphs ?? []).map((paragraph, index) => (
+              <p key={index}>{inline(paragraph)}</p>
+            ))}
+            {item.steps && item.steps.length > 0 ? (
+              <ol>
+                {item.steps.map((step) => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong> {inline(step.body)}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {item.bullets && item.bullets.length > 0 ? (
+              <ul>
+                {item.bullets.map((bullet, index) => (
+                  <li key={index}>{inline(bullet)}</li>
+                ))}
+              </ul>
+            ) : null}
+            {sectionTable(item) ? <SectionTable table={sectionTable(item)} /> : null}
+          </Section>
+        ))}
 
         <Section id="questions" title="Questions people ask before they schedule">
           <Faq

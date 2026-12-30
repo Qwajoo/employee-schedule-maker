@@ -1,6 +1,6 @@
 {
   "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
-  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Free export is a watermarked PDF or print view only; Pro adds watermark-free PDF, CSV and .ics exports and is not on sale yet.",
+  "description": "Free employee schedule maker with one-click scheduling, conflict and overtime checks, and PDF or print export. No sign-up needed for small teams.",
   "h1": "Employee Schedule Maker",
   "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — to build a checked weekly schedule in one click. Free covers up to 5 staff on one week with no sign-up and nothing uploaded. [See Pro plans](/pricing/) for bigger teams and more exports.",
   "ctas": [
@@ -93,6 +93,130 @@
       ]
     },
     {
+      "id": "shift-building-workflow",
+      "title": "From Availability to a Published Week: The Shift-Building Workflow",
+      "lead": "A dependable week starts with constraints, not guesswork. Here is how this employee schedule maker turns real availability into a roster you can post.",
+      "paragraphs": [
+        "Start by listing each team member with a plain name and a primary role, such as cashier, line cook, or receptionist. Mark fixed days off and recurring blocked hours before you think about shift length, because time off is the one constraint nobody wants overridden. Then choose the week start and the daily opening and closing windows. An employee schedule built on accurate availability needs far fewer manual swaps later, and the tool keeps those blocked hours out of every candidate slot from the very first pass.",
+        "Next, decide how long a standard shift runs and how many people must be on the floor at once. Enter the weekly hour ceiling per person so full-time and part-time targets stay distinct, then press Generate. This employee schedule maker solves the week in seconds on your device, returning a grid where each assigned block sits beside its role and daily totals. Review the totals column first, adjust one person's days off or role if a gap remains, and generate again. No login is required, and nothing leaves your browser."
+      ],
+      "steps": [
+        {
+          "title": "Enter people and roles.",
+          "body": "Use real names and the exact role each person covers so you can spot a missing skill at a glance."
+        },
+        {
+          "title": "Block days off and rest hours.",
+          "body": "Tick recurring days off and set maximum weekly hours for part-time and full-time staff separately."
+        },
+        {
+          "title": "Set demand and shift length.",
+          "body": "Pick opening and closing times, shift duration, and how many people are needed in each window."
+        },
+        {
+          "title": "Generate and inspect the grid.",
+          "body": "Let the employee schedule maker fill open slots, then scan daily totals for gaps or overloaded days."
+        },
+        {
+          "title": "Fine-tune and publish.",
+          "body": "Change one input at a time and regenerate until totals, days off, and role coverage all line up."
+        }
+      ]
+    },
+    {
+      "id": "retail-roster-example",
+      "title": "Retail Roster Example: A Clothing Store Across Peak Weekend Hours",
+      "lead": "A small apparel shop needs floor coverage at lunch and a stronger bench on Saturday, without pushing part-time associates past their hour caps.",
+      "paragraphs": [
+        "Picture a six-person retail team: two senior associates who can open the register, three part-time associates limited to twenty-four hours, and one manager working five eight-hour days. Weekday traffic peaks from 11:00 to 14:00, while Saturday needs three people on the floor from 10:00 until 18:00. Using our employee schedule maker, the owner marks Sunday closed for everyone and blocks Tuesday classes for one associate, then sets minimum coverage to two on weekdays and three on Saturday.",
+        "After the first pass, check the role column rather than just headcount: an open till with nobody authorized to run it is still a gap. This employee schedule maker flags understaffed windows so you can relax a day-off preference or add a short four-hour mid-shift block. Because the free tier supports up to five people on a single week, a larger store can split into two rotations or compare Pro terms for bigger teams, while a five-person shop exports immediately."
+      ],
+      "table": {
+        "caption": "Sample Saturday coverage targets for a six-person clothing store",
+        "columns": [
+          "Window",
+          "People on floor",
+          "Role focus",
+          "Break note"
+        ],
+        "rows": [
+          [
+            "08:30–10:00",
+            "2",
+            "Openers, register and fitting rooms",
+            "Staggered morning breaks"
+          ],
+          [
+            "10:00–13:00",
+            "3",
+            "Floor lead plus two associates",
+            "Rotate 30-minute breaks before 12:00"
+          ],
+          [
+            "13:00–16:00",
+            "3",
+            "Peak weekend coverage",
+            "Lunch relief covered by late starter"
+          ],
+          [
+            "16:00–19:00",
+            "2",
+            "Closing and fitting-room reset",
+            "One closer stays off register queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "restaurant-roster-example",
+      "title": "Restaurant Roster Example: Split Shifts, Closeouts, and Weekend Rush",
+      "lead": "Hospitality weeks fail on late closeouts followed by early prep. Group roles first and protect rest windows between back-to-back days.",
+      "paragraphs": [
+        "A nine-person bistro has cooks, servers, and a host who cannot cover the kitchen line. When you build the week here, enter each person's kitchen or floor role accurately and set staggered start times: prep at 09:30, service at 11:00, dinner push at 17:00, and closeout at 22:00. A restaurant lead using an employee schedule maker should give closers a later start the next morning rather than stacking a 07:00 prep shift straight after a midnight clean-down.",
+        "Split shifts are easier to audit when you keep them visible in the daily blocks instead of hiding them in notes. Give one senior cook a fixed closing block and avoid assigning every weekend close to the same person. This employee schedule maker keeps part-time hour ceilings hard, so a dishwasher capped at thirty hours is never quietly pushed into overtime just to fill a Friday gap."
+      ],
+      "bullets": [
+        "Pair every closing shift with a next-morning start at least ten hours later for the same person.",
+        "Keep kitchen and floor roles separate so a full dining room never relies on an untrained server on the line.",
+        "Cap part-time students at their weekly ceiling and verify Friday and Saturday coverage separately.",
+        "Use short overlap blocks at 17:00 so the dinner handoff has both the day lead and night lead present."
+      ]
+    },
+    {
+      "id": "clinic-roster-example",
+      "title": "Clinic Roster Example: Coverage Without Burnout Across Three Roles",
+      "lead": "Front-desk reception, rooming staff, and licensed clinicians cannot substitute for one another. Role-aware blocks make that visible.",
+      "paragraphs": [
+        "A small outpatient clinic opens at 08:00 for reception and 08:30 for patient rooms, with a one-hour lunch rotation and a hard close at 17:30. Map each team member to reception, medical assistant, or clinician and enter credential or training limits as separate roles. An employee schedule maker is only as safe as those labels: never lump a trainee into the same pool as a licensed practitioner just to make a row look full.",
+        "Stagger lunch relief in the middle of the day so reception never drops to zero while clinicians are with patients. Use the clinic's employee schedule view to confirm at least one qualified person remains on site for early arrivals and late departures, then print a clean copy for the staff room door."
+      ]
+    },
+    {
+      "id": "coverage-and-conflict-checks",
+      "title": "Coverage, Rest, and Conflict Checks Before Anything Goes Live",
+      "lead": "Generating a grid is half the job. The checks below are what turn a neat table into a week people can actually work.",
+      "paragraphs": [
+        "Coverage gaps happen when a slot is filled on paper but nobody present holds the right role, or when total headcount meets demand only at midday while the 16:00 rush goes short. Read the daily totals row by row and compare each window against your minimum floor target. When this employee schedule maker reports an uncovered block, treat it as a prompt to change an input rather than typing over the result by hand.",
+        "Conflicts come in two forms: hard conflicts such as a shift placed on a blocked day or above a weekly hour limit, and soft conflicts such as uneven weekend rotation or thin overlap at handoff. Our employee schedule maker enforces the hard limits during solving and highlights where supply falls short. Before you export, walk through four quick checks:"
+      ],
+      "bullets": [
+        "Hour ceilings: confirm nobody exceeds the weekly maximum and full-time staff are near their target hours.",
+        "Time off: verify every recurring day off and personal block stays blank for that person across all seven columns.",
+        "Skill mix: check each peak window has at least one opener, keyholder, or senior staffer who can act independently.",
+        "Rest between days: look down each column for late finish times paired with unusually early next-day starts."
+      ]
+    },
+    {
+      "id": "export-options-for-the-week",
+      "title": "Export, Print, and Calendar Options for Sharing the Final Week",
+      "lead": "A roster only works once the team sees it. Pick the format that matches how your crew checks shifts on their phones.",
+      "paragraphs": [
+        "The Free tier exports a watermarked PDF or printout directly from the tool, which is enough for a noticeboard, a group chat attachment, or a printed binder at the register. Open the print dialog and choose landscape orientation with background graphics enabled so highlighted shift blocks and role labels stay crisp. Because the employee schedule maker runs locally, generating and exporting again after a last-minute swap costs nothing and takes only a few seconds.",
+        "Paid Pro tiers are planned to add clean, unwatermarked PDF output plus CSV spreadsheets and calendar (.ics) files for team calendars. CSV works well when payroll or finance imports hours into another spreadsheet, while calendar files place individual shifts beside each person's personal appointments. Until checkout opens, Pro capabilities stay clearly marked Coming soon and no payment details are collected.",
+        "Whichever format you choose, publish one authoritative version and name it with the week-start date. Post it at the same time each week, note the cut-off for swap requests, and regenerate through the employee schedule maker when an approved change comes in so the printed sheet never disagrees with the screen."
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "From a staff list to a checked, printable schedule in five steps."
@@ -123,6 +247,18 @@
     {
       "question": "What happens when my team grows past the free limits?",
       "answer": "Free covers up to 5 staff for one week with watermarked PDF or print export only (CSV and .ics are not included on Free). Pro ($9/month or $90/year) lifts the limits to up to 50 staff and 52 weeks and adds watermark-free PDF, CSV and .ics exports. Pro is not on sale yet: checkout is opening soon and nothing is charged today. [See Pro plans](/pricing/)"
+    },
+    {
+      "question": "How far ahead should I publish a weekly roster?",
+      "answer": "Most small teams do well publishing one to two weeks ahead so people can plan childcare, appointments, and second jobs. Build the draft earlier, leave two days for staff to flag a genuine error in their recorded availability, then lock and export the final version so everyone reads the same copy."
+    },
+    {
+      "question": "What should I do when nobody can cover a shift?",
+      "answer": "An honest unfilled result is better than assigning someone who is off duty. First check whether the shift window is longer than necessary, then look for cross-trained staff with spare weekly hours. If demand genuinely exceeds your team’s available hours, hire temporary cover or reduce operating demand for that period rather than hiding the gap."
+    },
+    {
+      "question": "Should I schedule manually or use Generate Schedule first?",
+      "answer": "Generate a first draft automatically, then make targeted manual adjustments for context the numbers cannot capture, such as mentoring pairs or a new starter’s first solo close. Always review the conflicts, overtime, and unfilled counts again after manual edits, because a hand swap can quietly push one person over their weekly limit."
     }
   ],
   "schema": {
