@@ -324,24 +324,6 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
       data-operation="generate-schedule"
       data-state={runState === "working" ? "working" : error || pasteIssues.length > 0 ? "error" : runState}
     >
-      {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
-      <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
-        {PATTERNS.map((p) => (
-          <button
-            key={p.id}
-            id={`esm-pattern-${p.id}`}
-            name={`esm-pattern-${p.id}`}
-            type="button"
-            className={`esm-tab${pattern === p.id ? " esm-tab-active" : ""}`}
-            aria-pressed={pattern === p.id}
-            onClick={() => setPattern(p.id)}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <p className="esm-hint">{t.patternHint}</p>
-
       {/* Visual employee row editor — the primary staff input. */}
       <p className="esm-field-label" id="esm-rows-label">{t.toolTitle}</p>
       <div className="esm-rows" aria-labelledby="esm-rows-label">
@@ -395,6 +377,14 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
                   </label>
                 ))}
               </div>
+              <button
+                type="button"
+                className="esm-row-remove"
+                aria-label={`${row.name || t.nameAria}: ${t.removeEmployee}`}
+                onClick={() => removeRow(i)}
+              >
+                {t.removeEmployee}
+              </button>
             </details>
             {enableAvailability ? (
               <details className="esm-row-off esm-row-unavail">
@@ -453,38 +443,9 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
                 </div>
               </details>
             ) : null}
-            <button
-              type="button"
-              className="esm-row-remove"
-              aria-label={`${row.name || t.nameAria}: ${t.removeEmployee}`}
-              onClick={() => removeRow(i)}
-            >
-              ×
-            </button>
           </div>
         ))}
       </div>
-
-      <div className="esm-row-actions">
-        <button
-          type="button"
-          id="esm-add-employee"
-          name="esm-add-employee"
-          className="esm-button-quiet esm-pointer"
-          onClick={addRow}
-          disabled={atLimit}
-        >
-          + {t.addEmployee}
-        </button>
-        <button type="button" className="esm-button-quiet esm-pointer" onClick={resetSample}>
-          {t.resetToSample}
-        </button>
-        <button type="button" className="esm-button-quiet esm-pointer" onClick={clearAll}>
-          {t.clearAll}
-        </button>
-      </div>
-      {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
-      <p className="esm-note">{t.exampleCredit}</p>
 
       {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
       <details className="esm-more">
@@ -517,6 +478,43 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
             />
           </label>
         </div>
+      {/* Quick shift-pattern tabs, directly under the tool card's top edge. */}
+        <div className="esm-tabs" role="group" aria-label={t.patternLabel}>
+        {PATTERNS.map((p) => (
+          <button
+            key={p.id}
+            id={`esm-pattern-${p.id}`}
+            name={`esm-pattern-${p.id}`}
+            type="button"
+            className={`esm-tab${pattern === p.id ? " esm-tab-active" : ""}`}
+            aria-pressed={pattern === p.id}
+            onClick={() => setPattern(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+      <p className="esm-hint">{t.patternHint}</p>
+
+        <div className="esm-row-actions">
+          <button
+            type="button"
+            id="esm-add-employee"
+            name="esm-add-employee"
+            className="esm-button-quiet esm-pointer"
+            onClick={addRow}
+            disabled={atLimit}
+          >
+            + {t.addEmployee}
+          </button>
+          <button type="button" className="esm-button-quiet esm-pointer" onClick={resetSample}>
+            {t.resetToSample}
+          </button>
+          <button type="button" className="esm-button-quiet esm-pointer" onClick={clearAll}>
+            {t.clearAll}
+          </button>
+        </div>
+        {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
         <details className="esm-paste">
           <summary>{t.pasteTitle}</summary>
           <label className="esm-field" htmlFor="esmstaff">
@@ -686,6 +684,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </p>
         ) : null}
         {exportError ? <p className="esm-note esm-error" role="alert">{exportError}</p> : null}
+        <p className="esm-note">{t.exampleCredit}</p>
         <p className="esm-note">{t.printNote}</p>
       </div>
     </div>

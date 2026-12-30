@@ -65,7 +65,7 @@ export default function ProPage() {
           />
           <p>
             <a className="esm-button-primary" href={`#${toolId}`}>
-              Back to the tool
+              Generate Schedule
             </a>{" "}
             <a href="/">Use the free homepage schedule maker</a>
           </p>

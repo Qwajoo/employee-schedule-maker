@@ -47,7 +47,7 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
+                <span className="esm-plan-soon">Coming soon</span>
               }
             />
             <PlanCard
@@ -58,7 +58,7 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Pro checkout opening soon — not on sale yet</span>
+                <span className="esm-plan-soon">Coming soon</span>
               }
             />
           </Plans>
@@ -67,8 +67,7 @@ export default function PricingPage() {
               Continue with the free tool
             </a>
             <p>
-              Pro ($9/month or $90/year) is not on sale yet. Free scheduling for up to 5 staff, one-week
-              previews and watermarked PDF/print export (no CSV or .ics) stay open now with no sign-up.
+              Free scheduling for up to 5 staff and one-week previews stays open now with no sign-up.
             </p>
           </div>
           <p>

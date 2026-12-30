@@ -2,7 +2,7 @@
   "title": "Pricing – Employee Schedule Maker Pro",
   "description": "Free scheduling for up to 5 staff with watermarked PDF or print export only (no CSV or .ics). Pro ($9/month or $90/year) adds up to 50 staff, 52 weeks and watermark-free PDF, CSV and .ics exports. Pro is not on sale yet: checkout is opening soon and no charge is made today.",
   "h1": "Employee Schedule Maker Pro pricing",
-  "heroText": "Two ways to use Employee Schedule Maker: a free tier for a small team's weekly schedule with watermarked PDF/print export, and Pro for bigger teams, 52-week scheduling, watermark-free PDF, CSV and .ics exports. Both run in your browser — no software to install. Pro is not on sale yet (checkout opening soon, no charge). [Try the free tool first](/)",
+  "heroText": "Two ways to use Employee Schedule Maker: a free tier for a small team's weekly schedule, and Pro for bigger teams and 52-week scheduling. Both run in your browser — no software to install. [Try the free tool first](/)",
   "ctas": [
     {
       "label": "Continue with the free tool",
@@ -19,16 +19,16 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by team size and how far ahead you schedule. Free includes watermarked PDF or print export only (CSV and .ics are not included on Free). Pro is not on sale yet: Pro checkout is opening soon and no charge occurs before it opens.",
+      "body": "Pro is not on sale yet: checkout is opening soon, and no charge occurs before it opens.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "For teams of up to 5 staff scheduling one week at a time, with watermarked PDF/print export only.",
+          "body": "For one person making a single workweek schedule for a small team.",
           "bullets": [
             "One-click auto scheduling with conflict, overtime and labor-cost checks",
             "Up to 5 staff and 1 schedule week",
-            "Watermarked PDF and print export only (no CSV or .ics)",
-            "No sign-up, no card — everything runs in your browser"
+            "No sign-up, no card — everything runs in your browser",
+            "Watermarked PDF and print export only (no CSV or .ics)"
           ]
         },
         {
@@ -38,7 +38,6 @@
             "Up to 50 staff, schedules up to 52 weeks ahead",
             "Watermark-free PDF exports",
             "CSV and .ics exports included (not on Free)",
-            "Not on sale yet: checkout opening soon, no charge today",
             "Cancel anytime once Pro is live"
           ]
         },
@@ -48,8 +47,7 @@
           "bullets": [
             "Everything in Pro — 50 staff, 52 weeks, watermark-free PDF, CSV and .ics",
             "One payment covers the whole year",
-            "Save 17% versus paying monthly ($90/year vs $9/month)",
-            "Not on sale yet: checkout opening soon, no charge today"
+            "Save 17% versus paying monthly ($90/year vs $9/month)"
           ]
         }
       ]
@@ -57,7 +55,7 @@
     {
       "id": "comparison",
       "title": "What differs between Free and Pro",
-      "body": "The same solver and the same checks on both tiers; Pro changes the limits and the exports. Pro is coming soon and not yet on sale.",
+      "body": "The same solver and the same checks on both tiers; Pro changes the limits and the exports.",
       "table": {
         "caption": "Free vs Pro",
         "columns": [
