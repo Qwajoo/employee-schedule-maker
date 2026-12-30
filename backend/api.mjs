@@ -166,23 +166,80 @@ export function sellingEnabled(env) {
   return String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "false") === "true";
 }
 
-export async function handlePay(request, env) {
-  const url = new URL(request.url);
-  const route = url.pathname.replace(/^\/api\/pay\/?/, "");
-  if (request.method === "GET" && route === "plan") {
-    return json({
-      selling: sellingEnabled(env),
-      tiers: { free: PLAN_CATALOG.free, pro: { ...PLAN_CATALOG.pro, available: false } },
-      notice: sellingEnabled(env) ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
+function isBrowserNavigation(request) {
+  const secFetchMode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  return secFetchMode === "navigate" || accept.includes("text/html");
+}
+
+function checkoutPausedResponse(request, error, detail) {
+  if (isBrowserNavigation(request)) {
+    return new Response(null, {
+      status: 303,
+      headers: {
+        Location: "/pricing/?checkout=coming-soon",
+        "Cache-Control": "no-store",
+      },
     });
   }
-  const keysBound = Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
-  if (!keysBound) return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
-  if (!sellingEnabled(env)) {
-    return json({ error: "selling_paused", detail: "Pro checkout is in preparation; no charge occurs before it opens." }, 503);
+  return json({ error, detail }, 503);
+}
+
+export async function handlePay(request, env = {}) {
+  const url = new URL(request.url);
+  const route = url.pathname.replace(/^\/api\/pay\/?/, "").replace(/\/$/, "");
+  const selling = sellingEnabled(env);
+
+  if (route === "plan" || route === "plan/") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return json({ error: "method_not_allowed" }, 405);
+    }
+    return json({
+      provider: "waffo",
+      selling,
+      tiers: {
+        free: { ...PLAN_CATALOG.free, available: true },
+        pro: { ...PLAN_CATALOG.pro, available: selling },
+        "pro-annual": { ...PLAN_CATALOG.pro, period: "yearly", available: selling },
+      },
+      quotas: {
+        free: { maxStaff: PLAN_CATALOG.free.maxStaff, maxWeeks: PLAN_CATALOG.free.maxWeeks },
+        pro: { maxStaff: PLAN_CATALOG.pro.maxStaff, maxWeeks: PLAN_CATALOG.pro.maxWeeks },
+      },
+      notice: selling ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
+    });
   }
-  // Selling paused: the live Waffo checkout/return/webhook/portal handlers
-  // are implemented when the owner enables sales (SHIPSITE_PUBLIC_SALES_ALLOWED=true)
-  // and the store and webhook are registered at go-live.
-  return json({ error: "selling_paused", detail: "Checkout is not open yet." }, 503);
+
+  if (route === "status") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return json({ error: "method_not_allowed" }, 405);
+    }
+    const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+    const keysBound = Boolean(env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID)
+      && Boolean(env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY);
+    return json({
+      provider: "waffo",
+      mode,
+      project: env.SHIPSITE_PROJECT_ID || null,
+      keysBound,
+      selling,
+      storeIdConfigured: Boolean(env.WAFFO_STORE_ID),
+      products: {
+        pro: env.WAFFO_PRODUCT_PRO || null,
+        proAnnual: env.WAFFO_PRODUCT_PRO_ANNUAL || null,
+      },
+    });
+  }
+
+  // Waffo checkout is not open while merchant review is pending. Never send a
+  // visitor to a raw JSON error or to an external payment page while paused:
+  // browser navigations land back on /pricing/, page fetches keep JSON 503.
+  const keysBound = Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
+  if (!selling) {
+    return checkoutPausedResponse(request, "selling_paused", "Pro checkout is in preparation; no charge occurs before it opens.");
+  }
+  if (!keysBound) {
+    return checkoutPausedResponse(request, "payment_not_connected", "Checkout is not connected yet.");
+  }
+  return checkoutPausedResponse(request, "checkout_unavailable", "Checkout is not open yet.");
 }

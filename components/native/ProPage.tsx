@@ -1,4 +1,5 @@
 import { Section, Faq, inline } from "@/components/Layout";
+import CheckoutAction from "@/components/CheckoutAction";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
@@ -26,13 +27,9 @@ export default function ProPage() {
       <SiteHeader />
       <main id="main">
         <Section id="top" title={content.h1} level={1} lead={content.heroHint}>
-          <p>
-            <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta>
-              Pro monthly — $9/month
-            </a>{" "}
-            <a className="esm-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta>
-              Pro annual — $90/year
-            </a>
+          <p style={{ display: "flex", flexWrap: "wrap", gap: "1rem 1.5rem", alignItems: "flex-start" }}>
+            <CheckoutAction planId="pro" label="Pro monthly — $9/month" comingSoonLabel="Pro monthly — $9/month (coming soon)" />
+            <CheckoutAction planId="pro-annual" label="Pro annual — $90/year" comingSoonLabel="Pro annual — $90/year (coming soon)" />
           </p>
           {cta ? (
             <p>

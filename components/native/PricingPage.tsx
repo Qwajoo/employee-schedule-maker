@@ -1,4 +1,5 @@
 import { Section, Plans, PlanCard, Faq, inline } from "@/components/Layout";
+import CheckoutAction from "@/components/CheckoutAction";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import pricingContent from "@/content/pricing.json";
 
@@ -47,9 +48,11 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <a className="esm-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta>
-                  Subscribe monthly — $9/month
-                </a>
+                <CheckoutAction
+                  planId="pro"
+                  label="Subscribe monthly — $9/month"
+                  comingSoonLabel="Pro monthly — $9/month (coming soon)"
+                />
               }
             />
             <PlanCard
@@ -60,9 +63,11 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <a className="esm-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta>
-                  Subscribe yearly — $90/year
-                </a>
+                <CheckoutAction
+                  planId="pro-annual"
+                  label="Subscribe yearly — $90/year"
+                  comingSoonLabel="Pro annual — $90/year (coming soon)"
+                />
               }
             />
           </Plans>

@@ -829,3 +829,30 @@ a:hover { color: var(--accent-strong); }
 /* Design-floor repair: larger section display title and a 45-75 character measure. */
 :root { --ss-measure: 51ch; }
 .ss-section h1 { font-size: var(--step-5); }
+
+.esm-checkout-action {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+.esm-checkout-coming-soon[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.85;
+}
+.esm-checkout-coming-soon[aria-disabled="true"]:active {
+  transform: none;
+}
+.esm-checkout-note {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-soft, #334155);
+}
+.esm-checkout-free-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent, #2b4c7e);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
