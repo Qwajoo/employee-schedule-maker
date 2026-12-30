@@ -2,8 +2,9 @@
 //
 // Signature is verified on the raw request body BEFORE the body is parsed or
 // any storage / entitlement write happens:
-//   - Missing signing public key -> 503 webhook_not_configured (no DB writes,
-//     no delivery recorded, success never acknowledged).
+//   - Built-in published Waffo public keys are always available per environment;
+//     blank overrides are ignored and non-empty custom overrides are tried
+//     alongside the environment default, never causing a 503.
 //   - Missing, malformed, stale or non-matching X-Waffo-Signature -> 400
 //     invalid_signature (the route never throws on a bad callback).
 // After verification, events are fulfilled idempotently against this site's
@@ -20,21 +21,21 @@ import { PLAN_CATALOG, json } from "./api.mjs";
 const WAFFO_TEST_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZG
 b1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/
-6ZaqNo4KrYH0eRHXdggr4UERPIFr0AGBgy5R8yN0jWRpDxMZim8ydJor8f2hNTJ
-+9tVZ3VBWJC5bL5M5O+lwWmPEZ3Uu7kV38zgDmDMkRKJq9c4L4nTNgyYODbYHF0e
-43XedZt3+5M8LWeKRNg0B9kpSVrH90L2D5A1hVMC7l9yO7KvCb4ws8b/4lJ6Q4Z
-l6xUOIWlnBi6oC8gDJ3oY3rTYuDnBAX8mx+AVd1/55prGQjf2d95YbB+p6K7q92o
-4wIDAQAB
+SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgn
+F49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ
+5kD6DmGl+2GIVK01aChy2lk8pLv0yUMu18v44sLkO5M44TkGPJD9qG09wrvVG2wp
+OTVCn1n5pP8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4
+xwIDAQAB
 -----END PUBLIC KEY-----`;
 
 const WAFFO_PROD_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAupSl4+st45dCb/iA39BZ4P3X
-wkEMhOTZqbgqz4VgyL9cufl0/ZQa2Yf3mab79M4g5IGaYPy4TZsUT8Xivw+4m4efE/U
-p0Q5nbxcyfP1s8P0/l/c/cyaDeSO63kInLXN9/AA4pJbeSWDEJnDaJ2HuKNFifavmYow
-aijZOafpwMUCDpG9vr2QBxpoeJYHYuvHo7hd4H/lU2C3zdBDLLCyX4hi0/2dvf/otx5
-Tcfo8hbRe9BhhPz/qVIobI4OtPHLs+ICrRXXt4/PTWXAke2qk4shBO5PA4g4dm0VOb7
-WKeTfygOUidfADeDv7/qYcVf4YuXCVVi/27zImfVY1SWeJNCRkUrnucvxGe65XjS7wID
-AQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54
+iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNX
+iRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJ
+dwnQhcKdAL2v7h7IFnkVelQsKxDdb2PqX8xX/qwd01iXvMcpCCaXovUwZsxH2QN5
+ZKBTseJivbhUeyJCco4fdUyxOMHe2ybCVhyvim2uxAl1nkvL5L8RCWMCAV55LLo0
+9OhmLahz/DYNu13YLVP6dvIT09ZFBYU6Owj1NxdinTynlJCFS9VYwBgmftosSE1U
+dwIDAQAB
 -----END PUBLIC KEY-----`;
 
 const GRANTABLE_TIERS = new Set(Object.keys(PLAN_CATALOG).filter((tier) => tier !== "free"));
@@ -88,29 +89,26 @@ function firstNonEmpty(...values) {
   return null;
 }
 
-// Returns { key } on success or { missing: true } when an explicitly set
-// override is empty, so a misconfigured key never falls through silently to
-// another environment's key.
+// Always resolves at least the environment's built-in public key. Empty or
+// whitespace-only overrides count as unset. A non-empty custom override is
+// tried first and the environment's built-in default key is always also tried.
 function resolvePublicKey(env) {
   const production = String(env?.SHIPSITE_ENVIRONMENT ?? "preview") === "production";
+  const defaultKey = production ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY;
   const candidates = production
     ? [
-        ["WAFFO_WEBHOOK_PROD_PUBLIC_KEY", env?.WAFFO_WEBHOOK_PROD_PUBLIC_KEY],
-        ["PAYMENT_WEBHOOK_PUBLIC_KEY", env?.PAYMENT_WEBHOOK_PUBLIC_KEY],
-        ["WAFFO_WEBHOOK_PUBLIC_KEY", env?.WAFFO_WEBHOOK_PUBLIC_KEY],
+        env?.WAFFO_WEBHOOK_PROD_PUBLIC_KEY,
+        env?.PAYMENT_WEBHOOK_PUBLIC_KEY,
+        env?.WAFFO_WEBHOOK_PUBLIC_KEY,
       ]
     : [
-        ["WAFFO_WEBHOOK_TEST_PUBLIC_KEY", env?.WAFFO_WEBHOOK_TEST_PUBLIC_KEY],
-        ["PAYMENT_TEST_WEBHOOK_PUBLIC_KEY", env?.PAYMENT_TEST_WEBHOOK_PUBLIC_KEY],
-        ["WAFFO_WEBHOOK_PUBLIC_KEY", env?.WAFFO_WEBHOOK_PUBLIC_KEY],
+        env?.WAFFO_WEBHOOK_TEST_PUBLIC_KEY,
+        env?.PAYMENT_TEST_WEBHOOK_PUBLIC_KEY,
+        env?.WAFFO_WEBHOOK_PUBLIC_KEY,
       ];
-  for (const [name, value] of candidates) {
-    if (value !== undefined && value !== null && String(value).trim() === "") {
-      return { missing: true, name };
-    }
-    if (typeof value === "string" && value.trim()) return { key: value.trim() };
-  }
-  return { key: production ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY };
+  const override = firstNonEmpty(...candidates);
+  const keys = override && override !== defaultKey ? [override, defaultKey] : [defaultKey];
+  return { key: keys[0], keys };
 }
 
 function pemToDer(pem) {
@@ -165,10 +163,10 @@ async function verifyWaffoSignature(raw, header, publicKeyPem) {
       false,
       ["verify"],
     );
-  } catch (error) {
-    // A broken configured public key is a server configuration failure, never
-    // a reason to accept or grant anything; signalled separately by caller.
-    throw new Error("webhook_public_key_invalid");
+  } catch {
+    // An unimportable public key simply cannot verify this signature; callers
+    // try any remaining keys and otherwise refuse with 400 invalid_signature.
+    return false;
   }
   const payload = new TextEncoder().encode(`${timestamp}.${raw}`);
   for (const candidate of signatures) {
@@ -389,20 +387,20 @@ export async function handleWaffoWebhook(request, env) {
   try {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-    // Resolve the signing key before reading or writing anything else.
+    // Resolve candidate keys and verify before JSON parsing or any DB access.
     const resolved = resolvePublicKey(env);
-    if (resolved.missing || !resolved.key) {
-      console.error(`waffo-webhook-no-key: signing key missing (${resolved.name ?? "default"})`);
-      return json({ error: "webhook_not_configured" }, 503);
-    }
-
     const raw = await request.text();
+    const header = request.headers.get("x-waffo-signature");
     let valid = false;
-    try {
-      valid = await verifyWaffoSignature(raw, request.headers.get("x-waffo-signature"), resolved.key);
-    } catch (error) {
-      console.error("waffo-webhook-key-error:", error?.message ?? error);
-      return json({ error: "webhook_not_configured" }, 503);
+    for (const key of resolved.keys) {
+      try {
+        if (await verifyWaffoSignature(raw, header, key)) {
+          valid = true;
+          break;
+        }
+      } catch (error) {
+        console.error("waffo-webhook-key-error:", error?.message ?? error);
+      }
     }
     // Signature refusal comes first: 400, never 401/500/503 and zero writes.
     if (!valid) return json({ error: "invalid_signature" }, 400);
