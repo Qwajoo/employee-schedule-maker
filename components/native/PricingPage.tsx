@@ -66,6 +66,14 @@ export default function PricingPage() {
               }
             />
           </Plans>
+          <div className="esm-plans-billing-portal ss-card" style={{ marginTop: "1.5rem", padding: "1.25rem 1.5rem" }}>
+            <p style={{ marginBottom: "0.75rem" }}>
+              <a href="/api/pay/portal" data-shipsite-billing-portal className="esm-button-secondary">
+                Manage or cancel subscription
+              </a>
+            </p>
+            <p>Subscribers can manage or cancel their subscription anytime via the Manage or cancel subscription link on the Pricing page (/api/pay/portal), signing in if prompted.</p>
+          </div>
           <div className="esm-plans-free-cta">
             <a className="esm-button-primary" href="/#tool">
               Continue with the free tool
@@ -111,7 +119,15 @@ export default function PricingPage() {
                 </tbody>
               </table>
             </div>
-          </Section>
+          <div className="esm-plans-billing-portal ss-card" style={{ marginTop: "1.5rem", padding: "1.25rem 1.5rem" }}>
+            <p style={{ marginBottom: "0.75rem" }}>
+              <a href="/api/pay/portal" data-shipsite-billing-portal className="esm-button-secondary">
+                Manage or cancel subscription
+              </a>
+            </p>
+            <p>Already subscribed to Pro? Manage or cancel your subscription anytime (signing in if prompted). This billing portal link stays available even while new Pro checkout is paused.</p>
+          </div>
+        </Section>
         ) : null}
 
         {faq ? (

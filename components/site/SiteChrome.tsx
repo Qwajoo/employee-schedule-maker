@@ -83,6 +83,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
             </Fragment>
           ))}
         </div>
+        <p className="esm-footer-note"><a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel subscription</a></p>
         {config.footerNote ? <p className="esm-footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>

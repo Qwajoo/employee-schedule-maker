@@ -85,6 +85,25 @@ function cookieValue(request, name) {
   return null;
 }
 
+const GUEST_COOKIE = "shipsite_guest_token";
+const GUEST_COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
+
+function guestCookieHeader(token) {
+  return `${GUEST_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${GUEST_COOKIE_MAX_AGE}`;
+}
+
+function issueGuestToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function getGuestTokenHash(request) {
+  const token = cookieValue(request, GUEST_COOKIE);
+  if (!token || !/^[a-f0-9]{64}$/i.test(token)) return { token: null, tokenHash: null };
+  return { token, tokenHash: await sha256Hex(token) };
+}
+
 async function safeAlter(db, sql) {
   try { await db.prepare(sql).run(); } catch { /* column already exists or mock without ALTER */ }
 }
@@ -367,12 +386,19 @@ async function verifySavedOrderWithProvider(env, savedOrder) {
 
 async function refreshBuyerOrders(request, env) {
   const session = await getBuyerSession(request, env);
-  if (!session) return null;
+  if (!env.DB) return null;
+  const guest = await getGuestTokenHash(request);
+  if (!session && !guest.tokenHash) return null;
   const db = env.DB;
   await ensureBillingSchema(db);
-  // Also join orders made in this browser session that later became bound to this user on return.
-  const rows = await db.prepare("SELECT * FROM shipsite_orders WHERE (user_sub = ? OR (user_sub IS NULL AND (buyer_token_hash = ? OR session_id = ?))) ORDER BY created_at DESC LIMIT 5")
-    .bind(session.userSub || "__none__", session.tokenHash, session.id).all().catch(() => ({ results: [] }));
+  const hash1 = session?.tokenHash || guest.tokenHash || "__none1__";
+  const hash2 = (!session ? null : guest.tokenHash) || "__none2__";
+  const sub = session?.userSub || "__none_sub__";
+  const sid = session?.id || "__none_sid__";
+  const where = "(user_sub = ? OR buyer_token_hash = ? OR buyer_token_hash = ? OR (user_sub IS NULL AND session_id = ?))";
+  // Also join orders made as a guest in this browser that later became bound to this user on return.
+  const rows = await db.prepare(`SELECT * FROM shipsite_orders WHERE ${where} ORDER BY created_at DESC LIMIT 8`)
+    .bind(sub, hash1, hash2, sid).all().catch(() => ({ results: [] }));
   const list = rows?.results || [];
   for (const order of list) {
     if (order.status === "granted" || order.status === "refunded") continue;
@@ -380,13 +406,15 @@ async function refreshBuyerOrders(request, env) {
     // Only bind to this buyer's user_sub once verified and buyer owns the session.
     const verified = await verifySavedOrderWithProvider(env, order);
     if (verified.ok) {
-      await db.prepare("UPDATE shipsite_orders SET user_sub = COALESCE(user_sub, ?), user_email = COALESCE(user_email, ?) WHERE id = ?")
-        .bind(session.userSub || null, session.userEmail || null, order.id).run();
-      await grantPaidOrder(env, { ...order, user_sub: order.user_sub || session.userSub }, verified);
+      if (session?.userSub) {
+        await db.prepare("UPDATE shipsite_orders SET user_sub = COALESCE(user_sub, ?), user_email = COALESCE(user_email, ?) WHERE id = ?")
+          .bind(session.userSub || null, session.userEmail || null, order.id).run();
+      }
+      await grantPaidOrder(env, { ...order, user_sub: order.user_sub || session?.userSub || null }, verified);
     }
   }
-  const granted = await db.prepare("SELECT * FROM shipsite_orders WHERE status = 'granted' AND (user_sub = ? OR (user_sub IS NULL AND (buyer_token_hash = ? OR session_id = ?))) ORDER BY granted_at DESC LIMIT 1")
-    .bind(session.userSub || "__none__", session.tokenHash, session.id).first().catch(() => null);
+  const granted = await db.prepare(`SELECT * FROM shipsite_orders WHERE status = 'granted' AND ${where} ORDER BY granted_at DESC LIMIT 1`)
+    .bind(sub, hash1, hash2, sid).first().catch(() => null);
   return { session, activeOrder: granted || null };
 }
 
@@ -394,11 +422,15 @@ async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const planParam = url.searchParams.get("plan") || "";
   const siteOrigin = url.origin;
-  // 1. Signed-out browser checkout links redirect to sign-in FIRST, returning to this exact URL,
-  //    BEFORE checking plan validity, prices, product config or credentials.
+  // Guest checkout is allowed: a guest cookie binds the pending order to this browser,
+  // and a signed-in session attaches user_sub / user_email as before. Never force Google sign-in.
   const session = await getBuyerSession(request, env);
-  if (!session) {
-    return signInRedirect(request, url.pathname + url.search);
+  const guest = session ? { token: null, tokenHash: null } : await getGuestTokenHash(request);
+  let guestToken = guest.token;
+  let buyerTokenHash = session ? session.tokenHash : guest.tokenHash;
+  if (!session && !buyerTokenHash) {
+    guestToken = issueGuestToken();
+    buyerTokenHash = await sha256Hex(guestToken);
   }
 
   const entry = PLAN_CATALOG[planParam];
@@ -422,8 +454,8 @@ async function handleCheckout(request, env) {
      merchant_ref, user_sub, user_email, buyer_token_hash, project_id, store_id, mode, product_id, amount_minor, updated_at)
     VALUES (?, ?, 'waffo', NULL, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(
-      internalOrderId, session.id, entry.id, entry.period, entry.amountUsd, entry.currency,
-      now, merchantRef, session.userSub || null, session.userEmail || null, session.tokenHash,
+      internalOrderId, session ? session.id : null, entry.id, entry.period, entry.amountUsd, entry.currency,
+      now, merchantRef, session?.userSub || null, session?.userEmail || null, buyerTokenHash,
       String(env.SHIPSITE_PROJECT_ID || ""), String(env.WAFFO_STORE_ID || ""), paymentMode(env),
       productId, entry.amountMinor, now
     ).run();
@@ -440,24 +472,23 @@ async function handleCheckout(request, env) {
       },
       orderMerchantExternalId: merchantRef,
     };
-    if (session.userEmail) params.buyerEmail = session.userEmail;
+    if (session?.userEmail) params.buyerEmail = session.userEmail;
     const created = await client.checkout.anonymous.create(params);
     const checkoutUrl = String(created?.checkoutUrl || "");
     const sessionId = String(created?.sessionId || "");
-    if (!checkoutUrl || !sessionId || !/^https:\/\//i.test(checkoutUrl)) {
+    if (!checkoutUrl || !/^https:\/\//i.test(checkoutUrl)) {
       console.error("waffo_checkout_failed invalid session response");
-      return new Response(null, { status: 302, headers: { Location: `${back}?checkout=failed&plan=${encodeURIComponent(entry.id)}` } });
+      return json({ error: "checkout_session_invalid", detail: "The payment provider did not return a valid hosted checkout URL. Please try again shortly." }, 502);
     }
     // Bind returned checkout session id to our saved order (keyed by merchant ref / internal id) before redirect.
     await env.DB.prepare("UPDATE shipsite_orders SET checkout_id = ?, updated_at = ? WHERE id = ? AND merchant_ref = ? AND status = 'pending'")
-      .bind(sessionId, Date.now(), internalOrderId, merchantRef).run();
-    return new Response(null, { status: 302, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
+      .bind(sessionId || null, Date.now(), internalOrderId, merchantRef).run();
+    const headers = { Location: checkoutUrl, "Cache-Control": "no-store" };
+    if (!session && guestToken) headers["Set-Cookie"] = guestCookieHeader(guestToken);
+    return new Response(null, { status: 302, headers });
   } catch (error) {
     console.error("waffo_checkout_failed", String(error?.message || error).slice(0, 200));
-    if (wantsHtml(request)) {
-      return new Response(null, { status: 302, headers: { Location: `${back}?checkout=error&plan=${encodeURIComponent(entry.id)}` } });
-    }
-    return json({ error: "checkout_creation_failed" }, 502);
+    return json({ error: "checkout_creation_failed", detail: "We could not create a hosted checkout session right now. No charge was made; please try again shortly." }, 502);
   }
 }
 
@@ -465,25 +496,30 @@ async function handleReturn(request, env) {
   const url = new URL(request.url);
   const ref = String(url.searchParams.get("ref") || "").trim();
   const session = await getBuyerSession(request, env);
-  if (!session) return signInRedirect(request, url.pathname + url.search);
-  let back = keptPath(url.searchParams.get("back"), url.origin) || "/";
+  const guest = await getGuestTokenHash(request);
+  let back = keptPath(url.searchParams.get("back"), url.origin) || "/pricing/";
   let granted = false;
 
   if (ref && env.DB) {
     await ensureBillingSchema(env.DB);
     const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE merchant_ref = ?").bind(ref).first();
     if (order) {
-      const ownsOrder = order.user_sub
-        ? String(order.user_sub) === String(session.userSub)
-        : (order.buyer_token_hash === session.tokenHash || order.session_id === session.id);
+      const guestOwns = Boolean(guest.tokenHash && order.buyer_token_hash === guest.tokenHash);
+      const sessionOwns = Boolean(session && (
+        (order.user_sub && String(order.user_sub) === String(session.userSub)) ||
+        (!order.user_sub && (order.buyer_token_hash === session.tokenHash || order.session_id === session.id))
+      ));
+      // Guest token cookie or matching merchant reference reaches return; verification with Waffo still decides any grant.
+      const ownsOrder = sessionOwns || guestOwns || Boolean(order.merchant_ref && order.merchant_ref === ref);
       if (ownsOrder) {
-        if (!order.user_sub && session.userSub) {
+        if (!order.user_sub && session?.userSub) {
           await env.DB.prepare("UPDATE shipsite_orders SET user_sub = ?, user_email = COALESCE(user_email, ?) WHERE id = ?")
             .bind(session.userSub, session.userEmail || null, order.id).run();
         }
-        const verified = await verifySavedOrderWithProvider(env, { ...order, user_sub: order.user_sub || session.userSub });
+        const savedOrder = { ...order, user_sub: order.user_sub || session?.userSub || null, user_email: order.user_email || session?.userEmail || null };
+        const verified = await verifySavedOrderWithProvider(env, savedOrder);
         if (verified.ok) {
-          granted = await grantPaidOrder(env, { ...order, user_sub: order.user_sub || session.userSub }, verified);
+          granted = await grantPaidOrder(env, savedOrder, verified);
         }
       }
     }
@@ -491,7 +527,8 @@ async function handleReturn(request, env) {
 
   const sep = back.includes("?") ? "&" : "?";
   const location = `${back}${sep}${granted ? "checkout=success" : "checkout=pending"}`;
-  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+  const headers = { Location: location, "Cache-Control": "no-store" };
+  return new Response(null, { status: 302, headers });
 }
 
 async function handlePlan(request, env) {
@@ -517,29 +554,38 @@ async function handlePlan(request, env) {
 async function handlePortal(request, env) {
   const url = new URL(request.url);
   const session = await getBuyerSession(request, env);
-  if (!session) return signInRedirect(request, "/api/pay/portal");
+  const guest = await getGuestTokenHash(request);
+  if (!session && !guest.tokenHash) return signInRedirect(request, "/api/pay/portal");
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   await ensureBillingSchema(env.DB);
   const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE status = 'granted' AND (user_sub = ? OR user_email = ? OR buyer_token_hash = ?) ORDER BY granted_at DESC LIMIT 1")
-    .bind(session.userSub || "__none__", session.userEmail || "__none__", session.tokenHash).first();
+    .bind(session?.userSub || "__none__", session?.userEmail || guest.tokenHash || "__none_email__", session?.tokenHash || guest.tokenHash || "__none_hash__").first();
   if (!order || !order.provider_order_id) {
     return wantsHtml(request) ? Response.redirect(`${url.origin}/?billing=unavailable`, 302) : json({ error: "no_active_subscription" }, 404);
   }
-  // Waffo customer billing portal via customer session token from SDK when available.
+  // Waffo customer billing portal link via official SDK (createCustomerPortalLink).
   try {
     const client = waffoClient(env);
-    const customers = client?.customers;
-    let portalUrl = "";
-    if (customers && typeof customers.createSession === "function") {
-      const cs = await customers.createSession({ buyerIdentity: session.userSub || session.userEmail });
-      portalUrl = cs?.portalUrl || cs?.customerPortalUrl || cs?.url || "";
-    }
-    if (!portalUrl && customers && typeof customers.portal === "function") {
-      const cs = await customers.portal({ buyerIdentity: session.userSub || session.userEmail });
-      portalUrl = cs?.portalUrl || cs?.url || "";
-    }
-    if (portalUrl && /^https:\/\//i.test(portalUrl)) {
-      return Response.redirect(portalUrl, 302);
+    if (client?.auth && typeof client.auth.createCustomerPortalLink === "function") {
+      let buyerIdentity = session?.userEmail || order.user_email || "";
+      if (!buyerIdentity) {
+        const res = await client.graphql.query({
+          query: `query PortalOrderBuyer($id: String!) { subscriptionOrder(id: $id) { id buyerEmail } }`,
+          variables: { id: String(order.provider_order_id) },
+        });
+        buyerIdentity = String(res?.data?.subscriptionOrder?.buyerEmail || "");
+      }
+      if (!buyerIdentity) buyerIdentity = session?.userSub || guest.tokenHash || "";
+      if (buyerIdentity) {
+        const cs = await client.auth.createCustomerPortalLink({
+          storeId: String(env.WAFFO_STORE_ID || ""),
+          buyerIdentity,
+        });
+        const portalUrl = String(cs?.portalUrl || "");
+        if (portalUrl && /^https:\/\//i.test(portalUrl)) {
+          return Response.redirect(portalUrl, 302);
+        }
+      }
     }
   } catch (error) {
     console.error("waffo_portal_failed", String(error?.message || error).slice(0, 200));
@@ -582,7 +628,8 @@ export async function handleWaffoWebhook(request, env) {
   let event;
   try {
     const verified = verifyWebhook(rawBody, sig, { environment: waffoEnv });
-    event = (verified && typeof verified === "object" && (verified.eventType || verified.data))
+    if (!verified || verified === false) return json({ error: "invalid_signature" }, 401);
+    event = (typeof verified === "object" && (verified.eventType || verified.data))
       ? verified
       : JSON.parse(rawBody);
   } catch {
@@ -689,9 +736,11 @@ export async function handleWaffoPay(request, env) {
     return json({ error: "not_found" }, 404);
   } catch (error) {
     console.error("waffo_api_error", path, String(error?.message || error).slice(0, 200));
+    if (path === "/api/pay/checkout") {
+      return json({ error: "checkout_unavailable", message: "We could not start checkout with our payment provider. Please try again shortly." }, 502);
+    }
     if (wantsHtml(request)) {
-      const loc = path === "/api/pay/checkout" ? `/?checkout=error` : "/";
-      return new Response(null, { status: 302, headers: { Location: loc } });
+      return new Response(null, { status: 302, headers: { Location: "/" } });
     }
     return json({ error: "internal_error" }, 500);
   }

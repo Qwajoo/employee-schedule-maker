@@ -28,7 +28,7 @@
     {
       "id": "pro-plan",
       "title": "Pro subscriptions",
-      "body": "Pro is billed at $9 a month or $90 a year through Waffo once checkout opens; checkout is in preparation, so no charge happens before it opens. A subscription can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Prices are in US dollars and exclude any tax your region adds. Details on starting and stopping a subscription are on the pricing page."
+      "body": "Pro is billed at $9 a month or $90 a year through Waffo once checkout opens; checkout is in preparation, so no charge happens before it opens. A subscription can be cancelled at any time; cancelling stops future charges and access runs to the end of the paid period. Subscribers can manage or cancel their subscription anytime via the \"Manage or cancel subscription\" link on the Pricing page (pointing to /api/pay/portal), signing in if prompted. Prices are in US dollars and exclude any tax your region adds."
     },
     {
       "id": "term-termination-breach",
