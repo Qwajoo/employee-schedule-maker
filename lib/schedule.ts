@@ -6,7 +6,8 @@
 export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
 export type Shift = { label: string; start: string; end: string; hours: number };
-export type StaffMember = { name: string; role: string; daysOff: number[] };
+export type UnavailableBlock = { day: number; start: string; end: string };
+export type StaffMember = { name: string; role: string; daysOff: number[]; unavailable?: UnavailableBlock[] };
 export type Assignment = { day: number; shiftIndex: number; staffIndex: number | null };
 export type PersonHours = { name: string; role: string; shifts: number; hours: number; overtime: number; cost: number };
 
@@ -94,6 +95,53 @@ export function sampleStaff(): StaffMember[] {
   ];
 }
 
+function clockMinutes(value: string): number {
+  const parts = value.split(":");
+  const h = Number.parseInt(parts[0] || "0", 10);
+  const m = Number.parseInt(parts[1] || "0", 10);
+  return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+}
+
+// True when a shift on weekday `day` overlaps any specific unavailable block.
+// Day indices match DAY_NAMES (0 = Monday ... 6 = Sunday); overnight intervals
+// on either the shift or the block are expanded past midnight before comparing.
+export function overlapsUnavailable(
+  blocks: UnavailableBlock[] | undefined,
+  day: number,
+  shiftStart: string,
+  shiftEnd: string,
+): boolean {
+  if (!blocks || blocks.length === 0) return false;
+  const s0 = clockMinutes(shiftStart);
+  let dur = clockMinutes(shiftEnd) - s0;
+  if (dur <= 0) dur += 24 * 60;
+  for (const block of blocks) {
+    const b0 = clockMinutes(block.start);
+    let b1 = clockMinutes(block.end);
+    if (b1 <= b0) b1 += 24 * 60;
+    const delta0 = (((day - block.day) % 7) + 7) % 7;
+    for (const delta of [delta0, delta0 - 7]) {
+      const a0 = delta * 1440 + s0;
+      const a1 = a0 + dur;
+      if (a0 < b1 && b0 < a1) return true;
+    }
+  }
+  return false;
+}
+
+// The five-person availability sample described on /employee-availability-schedule-maker/:
+// recurring days off plus specific unavailable morning/evening windows that never
+// overlap the shifts each person is given on the Restaurant pattern.
+export function availabilityStaff(): StaffMember[] {
+  return [
+    { name: "Maya", role: "cook", daysOff: [6], unavailable: [{ day: 2, start: "17:00", end: "21:00" }] },
+    { name: "Ben", role: "cook", daysOff: [5, 6], unavailable: [{ day: 2, start: "09:00", end: "12:00" }] },
+    { name: "Cleo", role: "server", daysOff: [4], unavailable: [{ day: 0, start: "17:00", end: "21:00" }] },
+    { name: "Diego", role: "server", daysOff: [1, 3], unavailable: [{ day: 5, start: "09:00", end: "12:00" }] },
+    { name: "Elena", role: "cook", daysOff: [6], unavailable: [{ day: 3, start: "17:00", end: "21:00" }] },
+  ];
+}
+
 export function sampleStaffText(): string {
   return staffToText(sampleStaff());
 }
@@ -167,6 +215,7 @@ export function generateScheduleFromStaff(staff: StaffMember[], options: Schedul
       const candidates: number[] = [];
       for (let i = 0; i < staff.length; i++) {
         if (staff[i].daysOff.includes(day)) continue;
+        if (overlapsUnavailable(staff[i].unavailable, day, shifts[s].start, shifts[s].end)) continue;
         candidates.push(i);
       }
       if (candidates.length === 0) {

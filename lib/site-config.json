@@ -251,6 +251,17 @@
       "navLabel": "Make a Work Schedule",
       "lastModified": "2026-12-29",
       "canonical": "/how-to-make-a-work-schedule/"
+    },
+    {
+      "path": "/employee-availability-schedule-maker/",
+      "contentKey": "employee-availability-schedule-maker",
+      "role": "tool_variant",
+      "title": "Employee Availability Schedule Maker – Days Off & Unavailable",
+      "description": "Build a weekly schedule around employee days off and unavailable days. Edit a 5-person example, auto-generate shifts, and check hours, cost and conflicts.",
+      "index": true,
+      "navLabel": "Availability Maker",
+      "lastModified": "2026-12-30",
+      "canonical": "/employee-availability-schedule-maker/"
     }
   ],
   "nav": [
@@ -273,6 +284,10 @@
     {
       "label": "Make a Work Schedule",
       "href": "/how-to-make-a-work-schedule/"
+    },
+    {
+      "label": "Availability Maker",
+      "href": "/employee-availability-schedule-maker/"
     }
   ],
   "navGroups": [],
@@ -1000,6 +1015,10 @@
         {
           "label": "Make a Work Schedule",
           "href": "/how-to-make-a-work-schedule/"
+        },
+        {
+          "label": "Availability Maker",
+          "href": "/employee-availability-schedule-maker/"
         }
       ]
     },

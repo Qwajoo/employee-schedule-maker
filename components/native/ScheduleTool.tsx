@@ -111,8 +111,32 @@ function icsOf(result: ScheduleResult) {
   return out.join("\r\n");
 }
 
-export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
-  const [rows, setRows] = useState<StaffMember[]>(() => sampleStaff());
+export type StaffPreset = { id: string; label: string; staff: StaffMember[] };
+
+type ScheduleToolProps = {
+  strings: UiStrings;
+  initialStaff?: StaffMember[];
+  presets?: StaffPreset[];
+  enableAvailability?: boolean;
+  persistKey?: string;
+};
+
+export default function ScheduleTool({ strings: t, initialStaff, presets, enableAvailability = false, persistKey }: ScheduleToolProps) {
+  const defaultRows = initialStaff ?? sampleStaff();
+  const [rows, setRows] = useState<StaffMember[]>(() => {
+    if (persistKey && typeof window !== "undefined") {
+      try {
+        const saved = window.localStorage.getItem(persistKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch { /* ignore storage errors */ }
+    }
+    return defaultRows;
+  });
+  const [dirty, setDirty] = useState(false);
+  const [activePreset, setActivePreset] = useState<string>(presets?.[0]?.id ?? "");
   const [pattern, setPattern] = useState<PatternId>(DEFAULT_OPTIONS.pattern);
   const [maxHours, setMaxHours] = useState(DEFAULT_OPTIONS.maxHoursPerWeek);
   const [rate, setRate] = useState(DEFAULT_OPTIONS.hourlyRate);
@@ -125,6 +149,18 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   // (components/SiteEvents.tsx) sees idle → working → success/error and
   // reports task_start and task_complete once per visitor-triggered run.
   const [runState, setRunState] = useState<"idle" | "working" | "success" | "error">("idle");
+
+  useEffect(() => {
+    if (!persistKey || !dirty) return;
+    try { window.localStorage.setItem(persistKey, JSON.stringify(rows)); } catch { /* ignore */ }
+  }, [persistKey, rows, dirty]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [dirty]);
 
   const atLimit = rows.length >= FREE_ROW_LIMIT;
 
@@ -150,11 +186,13 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
   }, [rows]);
 
   const setRow = (i: number, patch: Partial<StaffMember>) => {
+    setDirty(true);
     setError("");
     setRows((prev) => prev.map((row, j) => (j === i ? { ...row, ...patch } : row)));
   };
 
   const toggleOff = (i: number, day: number) => {
+    setDirty(true);
     setError("");
     setRows((prev) =>
       prev.map((row, j) => {
@@ -167,13 +205,26 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
     );
   };
 
+  const updateBlocks = (i: number, blocks: { day: number; start: string; end: string }[]) =>
+    setRow(i, { unavailable: blocks });
+
+  const applyPreset = (preset: StaffPreset) => {
+    setRows(preset.staff.map((m) => ({ ...m, daysOff: [...m.daysOff], unavailable: (m.unavailable ?? []).map((b) => ({ ...b })) })));
+    setActivePreset(preset.id);
+    setDirty(false);
+    setError("");
+    if (persistKey) { try { window.localStorage.setItem(persistKey, JSON.stringify(preset.staff)); } catch { /* ignore */ } }
+  };
+
   const addRow = () => {
     if (atLimit) return;
+    setDirty(true);
     setError("");
     setRows((prev) => [...prev, { name: "", role: "", daysOff: [] }]);
   };
 
   const removeRow = (i: number) => {
+    setDirty(true);
     setError("");
     setRows((prev) => prev.filter((_, j) => j !== i));
   };
@@ -345,6 +396,63 @@ export default function ScheduleTool({ strings: t }: { strings: UiStrings }) {
                 ))}
               </div>
             </details>
+            {enableAvailability ? (
+              <details className="esm-row-off esm-row-unavail">
+                <summary style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>
+                  {"Unavailable hours: "}
+                  {(row.unavailable ?? []).length > 0
+                    ? (row.unavailable ?? []).map((b) => `${DAY_SHORT[b.day]} ${b.start}-${b.end}`).join(", ")
+                    : t.daysOffNone}
+                </summary>
+                <div className="esm-avail-list" style={{ display: "grid", gap: 8, paddingBlock: 8 }}>
+                  {(row.unavailable ?? []).map((block, bi) => (
+                    <div key={bi} className="esm-avail-block" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                      <select
+                        aria-label={`${row.name || t.nameAria} unavailable day`}
+                        value={block.day}
+                        style={{ minHeight: 44 }}
+                        onChange={(e) => updateBlocks(i, (row.unavailable ?? []).map((b, j) => j === bi ? { ...b, day: Number(e.target.value) } : b))}
+                      >
+                        {DAY_SHORT.map((label, d) => <option key={d} value={d}>{label}</option>)}
+                      </select>
+                      <input
+                        type="time"
+                        aria-label={`${row.name || t.nameAria} unavailable from`}
+                        value={block.start}
+                        style={{ minHeight: 44 }}
+                        onChange={(e) => updateBlocks(i, (row.unavailable ?? []).map((b, j) => j === bi ? { ...b, start: e.target.value } : b))}
+                      />
+                      <input
+                        type="time"
+                        aria-label={`${row.name || t.nameAria} unavailable to`}
+                        value={block.end}
+                        style={{ minHeight: 44 }}
+                        onChange={(e) => updateBlocks(i, (row.unavailable ?? []).map((b, j) => j === bi ? { ...b, end: e.target.value } : b))}
+                      />
+                      <button
+                        type="button"
+                        className="esm-chip"
+                        style={{ minHeight: 44, minWidth: 44 }}
+                        aria-label={`Remove unavailable time ${bi + 1} for ${row.name || t.nameAria}`}
+                        onClick={() => updateBlocks(i, (row.unavailable ?? []).filter((_, j) => j !== bi))}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                  <div>
+                    <button
+                      type="button"
+                      className="esm-chip"
+                      style={{ minHeight: 44 }}
+                      onClick={() => updateBlocks(i, [...(row.unavailable ?? []), { day: 1, start: "09:00", end: "12:00" }])}
+                    >
+                      Add unavailable hours
+                    </button>
+                  </div>
+                </div>
+              </details>
+            ) : null}
             <button
               type="button"
               className="esm-row-remove"

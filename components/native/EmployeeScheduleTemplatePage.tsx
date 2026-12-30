@@ -53,6 +53,8 @@ export default function EmployeeScheduleTemplatePage() {
 
         <Section id="faq" title="Template questions, answered">
           <p>
+            Planning around days off and specific unavailable hours? Try the{" "}
+            <a href="/employee-availability-schedule-maker/">Employee Availability Schedule Maker</a>.
             Working with rotating shift patterns instead? Try the <a href="/shift-schedule-maker/">Shift Schedule Maker</a>.
             Starting from a blank week? Read our step-by-step guide on{" "}
             <a href="/how-to-make-a-work-schedule/">how to make a work schedule</a>.
