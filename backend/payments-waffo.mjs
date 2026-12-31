@@ -187,6 +187,18 @@ async function grantWaffoEntitlement(db, order, { providerOrderId, periodEnd } =
   }
 }
 
+// First caller wins; INSERT OR IGNORE's changes tell them apart.
+async function markOrderPurchaseSeen(db, key) {
+  try {
+    const r = await db.prepare(
+      "INSERT OR IGNORE INTO shipsite_relay_events (id, processed_at) VALUES (?, ?)"
+    ).bind(key, Date.now()).run();
+    return (r?.meta?.changes ?? 0) === 1;
+  } catch {
+    return true; // dedupe storage hiccup: record rather than silently drop
+  }
+}
+
 async function recordPurchase(env, order) {
   try {
     await recordServerEvent(env, "purchase", {
@@ -601,7 +613,13 @@ export async function handleWaffoWebhook(request, env) {
       return json({ received: true, refused: true });
     }
     await markEventSeen(env.DB, dedupeKey);
-    await recordPurchase(env, order);
+    // Deduplicate retries by provider order and event kind: a re-notification
+    // of a payment this store already recorded (fresh event id, same order)
+    // grants idempotently but must not log a second purchase event.
+    const purchaseKey = `waffo:${waffo.storeId}:${mode}:purchase:${order.id}:${
+      typeof data?.orderId === "string" ? data.orderId : ""}`;
+    const firstPurchase = await markOrderPurchaseSeen(env.DB, purchaseKey);
+    if (firstPurchase) await recordPurchase(env, order);
     return json({ received: true, granted: order.id });
   }
 
