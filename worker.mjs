@@ -201,7 +201,7 @@ async function retainedStyle(request, response, env, ctx) {
 import { handleContact, handleEvents, handlePay } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
-import { fulfillStripeEvent, handleStripeWebhook } from "./backend/fulfillment.mjs";
+import { fulfillStripeEvent } from "./backend/fulfillment.mjs";
 import { handleAuthFallback } from "./backend/auth-fallback.mjs";
 
 export default {
@@ -228,8 +228,9 @@ export default {
       }
       if (pathname === "/api/_site/contact") return handleContact(request, env);
       if (pathname === "/api/_site/events") return handleEvents(request, env);
-      if (pathname === "/api/pay/webhook") return handleStripeWebhook(request, env);
-      if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
+      // All /api/pay/* routes — webhook, status, plan, checkout, return, portal —
+  // are served by the real Waffo handlers (backend/payments-waffo.mjs).
+  if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
       return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

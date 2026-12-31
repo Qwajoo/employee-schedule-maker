@@ -1,12 +1,13 @@
 // Employee Schedule Maker: the site's own API routes.
 // Contact storage and first-party events need the site's D1 database (env.DB).
-// Payments: the owner's Waffo account. Selling is paused while the store
-// review is open (site-config publicSalesAllowed = false), so the paid
-// routes answer 503 with an honest code and no checkout exists anywhere in
-// the UI. The tool itself never calls any of these: scheduling is
-// deterministic and runs entirely in the browser.
+// Payments: the owner's Waffo account (backend/payments-waffo.mjs serves every
+// /api/pay route when the keys and product ids are bound). The tool itself
+// never calls these: scheduling is deterministic and runs entirely in the
+// browser.
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+
+import { handleWaffoPay } from "./payments-waffo.mjs";
 
 export function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
@@ -156,7 +157,8 @@ export async function handleEvents(request, env) {
 // Free tier limits (site fact table): 5 staff, 1 week, watermarked preview.
 // Pro: up to 50+ staff, multi-week/rolling year, clean HD print PDF,
 // Excel/CSV/.ics exports, full hours + overtime labour cost report.
-// $9/mo or $90/yr, no trial. Selling paused until checkout goes live.
+// $9/mo or $90/yr, no trial. Checkout is served by backend/payments-waffo.mjs
+// and opens only when the Waffo keys and both product ids are bound.
 export const PLAN_CATALOG = {
   free: { tier: "free", maxStaff: 5, maxWeeks: 1, watermark: true, exports: ["pdf"], price: null },
   pro: { tier: "pro", maxStaff: 50, maxWeeks: 52, watermark: false, exports: ["pdf", "xlsx", "csv", "ics"], price: { monthly: 9, yearly: 90, currency: "USD" } },
@@ -166,23 +168,8 @@ export function sellingEnabled(env) {
   return String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "false") === "true";
 }
 
+// Real Waffo payment handlers live in backend/payments-waffo.mjs; this entry
+// point keeps the worker dispatch shape unchanged.
 export async function handlePay(request, env) {
-  const url = new URL(request.url);
-  const route = url.pathname.replace(/^\/api\/pay\/?/, "");
-  if (request.method === "GET" && route === "plan") {
-    return json({
-      selling: sellingEnabled(env),
-      tiers: { free: PLAN_CATALOG.free, pro: { ...PLAN_CATALOG.pro, available: false } },
-      notice: sellingEnabled(env) ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
-    });
-  }
-  const keysBound = Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
-  if (!keysBound) return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
-  if (!sellingEnabled(env)) {
-    return json({ error: "selling_paused", detail: "Pro checkout is in preparation; no charge occurs before it opens." }, 503);
-  }
-  // Selling paused: the live Waffo checkout/return/webhook/portal handlers
-  // are implemented when the owner enables sales (SHIPSITE_PUBLIC_SALES_ALLOWED=true)
-  // and the store and webhook are registered at go-live.
-  return json({ error: "selling_paused", detail: "Checkout is not open yet." }, 503);
+  return handleWaffoPay(request, env);
 }

@@ -1,6 +1,7 @@
 import { Section, Plans, PlanCard, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import pricingContent from "@/content/pricing.json";
+import { CheckoutButton, BillingPortal } from "@/components/native/BillingActions";
 
 type FaqEntryJson = { question: string; answer: string };
 
@@ -47,7 +48,7 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <CheckoutButton tier="pro" className="esm-button-primary" label="Subscribe — $9/month" />
               }
             />
             <PlanCard
@@ -58,11 +59,12 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <CheckoutButton tier="pro_annual" className="esm-button-primary" label="Subscribe — $90/year" />
               }
             />
           </Plans>
           <div className="esm-plans-free-cta">
+            <BillingPortal className="esm-button-secondary" />
             <a className="esm-button-primary" href="/#tool">
               Continue with the free tool
             </a>
