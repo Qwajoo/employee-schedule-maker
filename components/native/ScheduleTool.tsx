@@ -143,6 +143,10 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   const [runId, setRunId] = useState(0);
   const [paste, setPaste] = useState(() => staffToText(sampleStaff()));
   const [pasteIssues, setPasteIssues] = useState<string[]>([]);
+  // Plain mode renders each employee as one text line ("Name | role | days off"),
+  // so the first screen keeps the inputs, the generate action and the fold; the
+  // draft keeps the caret stable while parseStaff rebuilds the row underneath.
+  const [lineDrafts, setLineDrafts] = useState<Record<number, string>>({});
   const [error, setError] = useState("");
   const [announce, setAnnounce] = useState("");
   // The tool's own run state, committed to data-state so the measurement kit
@@ -162,11 +166,12 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty]);
 
+  const activeRows = rows.filter((r) => r.name.trim() !== "");
   const atLimit = rows.length >= FREE_ROW_LIMIT;
 
   const result = useMemo(
     () =>
-      generateScheduleFromStaff(rows, {
+      generateScheduleFromStaff(activeRows, {
         pattern,
         maxHoursPerWeek: maxHours,
         hourlyRate: rate,
@@ -205,6 +210,36 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
     );
   };
 
+  // One line per employee in plain mode; parseStaff stays the single source of
+  // truth for the "Name | role | days off" format (staffToText formats it back).
+  const rowLine = (row: StaffMember) => {
+    if (row.name.trim() === "" && row.role.trim() === "" && row.daysOff.length === 0) return "";
+    return staffToText([row]);
+  };
+
+  const setRowLine = (i: number, text: string) => {
+    setLineDrafts((prev) => ({ ...prev, [i]: text }));
+    setRow(i, {});
+    if (text.trim() === "") {
+      setRows((prev) => prev.map((row, j) => (j === i ? { name: "", role: "", daysOff: [] } : row)));
+      return;
+    }
+    const { staff } = parseStaff(text.replace(/[\u2010-\u2015\u2212]/g, "-"));
+    if (staff.length > 0) {
+      setRows((prev) =>
+        prev.map((row, j) => (j === i ? { ...row, name: staff[0].name, role: staff[0].role, daysOff: staff[0].daysOff } : row)),
+      );
+    }
+  };
+
+  const clearLineDraft = (i: number) => {
+    setLineDrafts((prev) => {
+      const next = { ...prev };
+      delete next[i];
+      return next;
+    });
+  };
+
   const updateBlocks = (i: number, blocks: { day: number; start: string; end: string }[]) =>
     setRow(i, { unavailable: blocks });
 
@@ -217,9 +252,15 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   };
 
   const addRow = () => {
-    if (atLimit) return;
     setDirty(true);
     setError("");
+    const blank = rows.findIndex((r) => r.name.trim() === "" && r.role.trim() === "" && r.daysOff.length === 0);
+    if (blank >= 0) {
+      const el = document.getElementById(`esm-line-${blank}`) ?? document.getElementById(`esm-name-${blank}`);
+      el?.focus();
+      return;
+    }
+    if (rows.length >= FREE_ROW_LIMIT) return;
     setRows((prev) => [...prev, { name: "", role: "", daysOff: [] }]);
   };
 
@@ -235,7 +276,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   };
 
   const clearAll = () => {
-    setRows([]);
+    setRows([{ name: "", role: "", daysOff: [] }]);
   };
 
   const onPasteChange = (text: string) => {
@@ -251,7 +292,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   };
 
   const generate = () => {
-    if (rows.length === 0) {
+    if (activeRows.length === 0) {
       setError(t.errorNoStaff);
       setAnnounce(t.errorNoStaff);
       setRunState("error");
@@ -327,7 +368,8 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
       {/* Visual employee row editor — the primary staff input. */}
       <p className="esm-field-label" id="esm-rows-label">{t.toolTitle}</p>
       <div className="esm-rows" aria-labelledby="esm-rows-label">
-        {rows.map((row, i) => (
+        {rows.map((row, i) =>
+          enableAvailability ? (
           <div className="esm-row" key={i}>
             <div className="esm-row-main">
               <input
@@ -444,7 +486,22 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
               </details>
             ) : null}
           </div>
-        ))}
+          ) : (
+            <div className="esm-row" key={i}>
+              <input
+                id={`esm-line-${i}`}
+                name={`esm-line-${i}`}
+                className="esm-input esm-input-line"
+                type="text"
+                value={lineDrafts[i] ?? rowLine(row)}
+                aria-label={`${t.nameAria}, ${t.roleAria}, ${t.daysOffLabel}`}
+                placeholder={i === 0 ? "Ada | cook | Sat, Sun" : "Ben | server | —"}
+                onChange={(e) => setRowLine(i, e.target.value)}
+                onBlur={() => clearLineDraft(i)}
+              />
+            </div>
+          )
+        )}
       </div>
 
       {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
@@ -554,7 +611,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
         data-tool-action="generate"
         onClick={generate}
       >
-        {rows.length === 0 ? t.generateNotReady : t.generateReady}
+        {activeRows.length === 0 ? t.generateNotReady : t.generateReady}
       </button>
       {error ? (
         <p className="esm-error" role="alert" data-tool-error>
@@ -611,6 +668,23 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </table>
         </div>
 
+        {/* Exports sit directly under the solved week so they stay in the
+            first screen; the hours/overtime table folds beneath them. */}
+        <div className="esm-exports">
+          <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
+            {t.printExport}
+          </button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
+            {isPro ? t.csvExport : t.csvExportPro}
+          </button>
+          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
+            {isPro ? t.icsExport : t.icsExportPro}
+          </button>
+          <p className="esm-note esm-feedback">
+            Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
+          </p>
+        </div>
+
         <details className="esm-hours-fold">
           <summary>
             {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
@@ -661,21 +735,6 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
             unfilled: result.checks.unfilled,
           })}
         </p>
-
-        <div className="esm-exports">
-          <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
-            {t.printExport}
-          </button>
-          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportCsv}>
-            {isPro ? t.csvExport : t.csvExportPro}
-          </button>
-          <button type="button" className="esm-button-secondary esm-pointer" onClick={exportIcs}>
-            {isPro ? t.icsExport : t.icsExportPro}
-          </button>
-          <p className="esm-note esm-feedback">
-            Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
-          </p>
-        </div>
         {exportNotice && !isPro ? (
           <p className="esm-note" role="status" data-export-pro-notice="">
             {t.proExportNotice}{" "}

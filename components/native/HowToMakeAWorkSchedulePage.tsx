@@ -1,9 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Cards, Faq, Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import ScheduleTool from "@/components/native/ScheduleTool";
 import SectionTable, { sectionTable } from "@/components/native/SectionTable";
-import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/how-to-make-a-work-schedule.json";
 
 type CtaJson = { label: string; href: string; primary?: boolean };
@@ -67,7 +65,15 @@ export default function HowToMakeAWorkSchedulePage() {
         </Section>
 
         <Section id="tool" title="Work schedule editor">
-          <ScheduleTool strings={uiStringsFor("en")} />
+          <p>
+            The editor lives on the home page, pre-filled with the five-person example this guide walks through —
+            each step below maps to a live input, the Monday–Sunday grid and the checks and totals.
+          </p>
+          <div className="esm-cta-row">
+            <a className="esm-button-primary" href="/#tool">
+              {ctas[0]?.label ?? "Make my work schedule"}
+            </a>
+          </div>
         </Section>
 
         {sections.map((section) => (
