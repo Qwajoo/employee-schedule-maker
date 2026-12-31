@@ -47,7 +47,7 @@ export default function PricingPage() {
               billing="month"
               features={proItem?.bullets ?? [proItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta className="esm-plan-soon" aria-disabled="true" inert>Coming soon</a>
               }
             />
             <PlanCard
@@ -58,7 +58,7 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <span className="esm-plan-soon">Coming soon</span>
+                <a href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" data-shipsite-cta className="esm-plan-soon" aria-disabled="true" inert>Coming soon</a>
               }
             />
           </Plans>
