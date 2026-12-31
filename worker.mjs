@@ -202,6 +202,7 @@ import { handleContact, handleEvents, handlePay } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { fulfillStripeEvent, handleStripeWebhook } from "./backend/fulfillment.mjs";
+import { handleWaffoWebhook } from "./backend/waffo-webhook.mjs";
 import { handleAuthFallback } from "./backend/auth-fallback.mjs";
 
 export default {
@@ -228,7 +229,11 @@ export default {
       }
       if (pathname === "/api/_site/contact") return handleContact(request, env);
       if (pathname === "/api/_site/events") return handleEvents(request, env);
-      if (pathname === "/api/pay/webhook") return handleStripeWebhook(request, env);
+      if (pathname === "/api/pay/webhook") {
+        return env.PAYMENT_PROVIDER === "stripe"
+          ? handleStripeWebhook(request, env)
+          : handleWaffoWebhook(request, env);
+      }
       if (pathname.startsWith("/api/pay/")) return handlePay(request, env);
       return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
