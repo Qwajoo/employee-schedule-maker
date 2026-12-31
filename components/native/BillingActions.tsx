@@ -1,102 +1,35 @@
-"use client";
-
-import { useState } from "react";
-
-type PayResponse = { url?: string; error?: string; detail?: string };
-
-async function startPay(endpoint: string, body?: unknown): Promise<PayResponse> {
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "same-origin",
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  return (await res.json().catch(() => ({}))) as PayResponse;
-}
-
-function isRedirectUrl(url: string) {
-  return url.startsWith("https://");
-}
-
+// The pricing page's real checkout and billing-portal links. These are plain
+// anchors, not fetch-buttons: the Shipsite funnel reports a click on
+// a[data-shipsite-checkout][data-shipsite-cta] and the Worker answers
+// GET /api/pay/checkout?plan=<tier id> for the browser itself — a redirect to
+// sign-in when signed out, a redirect to Waffo's hosted checkout when not —
+// so navigation works without JavaScript.
 export function CheckoutButton({
   tier,
   className,
   label,
 }: {
-  tier: "pro" | "pro_annual";
+  tier: "pro" | "pro-annual";
   className: string;
   label: string;
 }) {
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-
-  async function start() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const data = await startPay("/api/pay/checkout", { tier });
-      if (typeof data.url === "string" && isRedirectUrl(data.url)) {
-        window.location.assign(data.url);
-        return;
-      }
-      setMessage(data.detail || data.error || "Checkout is not available right now. Please try again later.");
-    } catch {
-      setMessage("Checkout is not available right now. Please try again later.");
-    }
-    setBusy(false);
-  }
-
   return (
-    <span className="esm-buy">
-      <button
-        type="button"
-        className={className}
-        data-shipsite-checkout
-        data-shipsite-tier={tier}
-        onClick={start}
-        disabled={busy}
-      >
-        {busy ? "Starting checkout…" : label}
-      </button>
-      {message ? (
-        <span className="esm-plan-soon" role="status">
-          {message}
-        </span>
-      ) : null}
-    </span>
+    <a
+      className={className}
+      href={`/api/pay/checkout?plan=${tier}`}
+      data-shipsite-checkout
+      data-product={tier}
+      data-shipsite-cta
+    >
+      {label}
+    </a>
   );
 }
 
 export function BillingPortal({ className }: { className: string }) {
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-
-  async function open() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const data = await startPay("/api/pay/portal");
-      if (typeof data.url === "string" && isRedirectUrl(data.url)) {
-        window.location.assign(data.url);
-        return;
-      }
-      setMessage(data.detail || "No active subscription was found for this browser.");
-    } catch {
-      setMessage("The billing portal could not be opened. Please try again.");
-    }
-    setBusy(false);
-  }
-
   return (
-    <span className="esm-buy">
-      <button type="button" className={className} data-shipsite-billing-portal onClick={open} disabled={busy}>
-        {busy ? "Opening billing portal…" : "Manage or cancel subscription"}
-      </button>
-      {message ? (
-        <span className="esm-plan-soon" role="status">
-          {message}
-        </span>
-      ) : null}
-    </span>
+    <a className={className} href="/api/pay/portal" data-shipsite-billing-portal>
+      Manage or cancel subscription
+    </a>
   );
 }

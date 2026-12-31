@@ -27,7 +27,7 @@ import {
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const BUYER_COOKIE = "esm_buyer";
-const GRANTABLE_TIERS = new Set(["pro", "pro_annual"]);
+const GRANTABLE_TIERS = new Set(["pro", "pro-annual"]);
 
 function httpResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -36,8 +36,8 @@ function httpResponse(data, status = 200, extraHeaders = {}) {
   });
 }
 
-function redirect(location) {
-  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+function redirect(location, extraHeaders = {}) {
+  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store", ...extraHeaders } });
 }
 
 function buyerFromCookie(request) {
@@ -64,7 +64,7 @@ async function digestOrderId(orderId) {
 function tierPrice(tier) {
   const price = PLAN_CATALOG.pro?.price ?? {};
   if (tier === "pro") return { period: "monthly", amount: price.monthly };
-  if (tier === "pro_annual") return { period: "yearly", amount: price.yearly };
+  if (tier === "pro-annual") return { period: "yearly", amount: price.yearly };
   return null;
 }
 
@@ -185,7 +185,7 @@ async function recordPurchase(env, order) {
 export async function handleWaffoStatus(request, env) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
   const waffo = resolveWaffo(env);
-  const selling = waffo.keysBound && Boolean(waffo.products.pro && waffo.products.pro_annual);
+  const selling = waffo.keysBound && Boolean(waffo.products.pro && waffo.products["pro-annual"]);
   const buyer = buyerFromCookie(request);
   const entitlements = buyer && env.DB ? await entitlementsFor(env.DB, buyer) : [];
   const price = PLAN_CATALOG.pro?.price ?? {};
@@ -196,14 +196,14 @@ export async function handleWaffoStatus(request, env) {
     project: waffo.project,
     store: waffo.storeId,
     selling,
-    products: { pro: waffo.products.pro || null, pro_annual: waffo.products.pro_annual || null },
+    products: { pro: waffo.products.pro || null, "pro-annual": waffo.products["pro-annual"] || null },
     tiers: {
       free: PLAN_CATALOG.free,
       pro: { ...PLAN_CATALOG.pro, available: selling && Boolean(waffo.products.pro) },
-      pro_annual: {
-        tier: "pro_annual",
+      "pro-annual": {
+        tier: "pro-annual",
         price: { yearly: price.yearly ?? null, currency: "USD" },
-        available: selling && Boolean(waffo.products.pro_annual),
+        available: selling && Boolean(waffo.products["pro-annual"]),
       },
     },
     entitlements,
@@ -215,21 +215,59 @@ export async function handleWaffoStatus(request, env) {
 export async function handleWaffoPlan(request, env) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
   const waffo = resolveWaffo(env);
-  const selling = waffo.keysBound && Boolean(waffo.products.pro && waffo.products.pro_annual);
+  const selling = waffo.keysBound && Boolean(waffo.products.pro && waffo.products["pro-annual"]);
   const buyer = buyerFromCookie(request);
   const entitlements = buyer && env.DB ? await entitlementsFor(env.DB, buyer) : [];
   const price = PLAN_CATALOG.pro?.price ?? {};
+
+  const planLimits = (entry) => ({
+    maxStaff: entry?.maxStaff ?? null,
+    maxWeeks: entry?.maxWeeks ?? null,
+    watermark: Boolean(entry?.watermark),
+    exports: Array.isArray(entry?.exports) ? entry.exports : [],
+  });
+  const plans = {
+    free: { tier: "free", price: { monthly: 0, currency: "USD" }, limits: planLimits(PLAN_CATALOG.free) },
+    pro: { tier: "pro", price: { monthly: price.monthly ?? null, currency: "USD" }, limits: planLimits(PLAN_CATALOG.pro) },
+    "pro-annual": { tier: "pro-annual", price: { yearly: price.yearly ?? null, currency: "USD" }, limits: planLimits(PLAN_CATALOG.pro) },
+  };
+
+  // ?session_id=<provider checkout session id>: was that purchase ever
+  // granted, and what became of it (the return page's poll)?
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (sessionId && env.DB) {
+    const order = await env.DB.prepare(
+      "SELECT id, tier, status FROM shipsite_orders WHERE session_id = ? ORDER BY created_at DESC LIMIT 1"
+    ).bind(sessionId).first().catch(() => null);
+    const granted = Boolean(order) && order.status !== "pending";
+    return json({
+      status: order?.status ?? "pending",
+      plan: granted ? order.tier : null,
+      paid: granted,
+    });
+  }
+
+  const active = entitlements.find((e) => e.tier && e.tier !== "free");
+  const paid = Boolean(active);
+  const plan = active?.tier ?? null;
+  const limits = (paid && plans[plan]?.limits) || planLimits(PLAN_CATALOG.free);
   return json({
+    paid,
+    plan,
+    limits,
+    used: {},
+    plans,
     selling,
     provider: "waffo",
+    offers: [],
     notice: selling ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
     tiers: {
       free: PLAN_CATALOG.free,
       pro: { ...PLAN_CATALOG.pro, available: selling && Boolean(waffo.products.pro) },
-      pro_annual: {
-        tier: "pro_annual",
+      "pro-annual": {
+        tier: "pro-annual",
         price: { yearly: price.yearly ?? null, currency: "USD" },
-        available: selling && Boolean(waffo.products.pro_annual),
+        available: selling && Boolean(waffo.products["pro-annual"]),
       },
     },
     entitlements,
@@ -241,26 +279,58 @@ export async function handleWaffoPlan(request, env) {
 // amount and currency, binds the returned session to the persisted merchant
 // reference, THEN returns the redirect URL.
 export async function handleWaffoCheckout(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  // GET ?plan=<tier id> is the pricing page's real anchor flow: the browser
+  // navigates and this Worker redirects it (sign-in first when signed out,
+  // then Waffo's hosted checkout). POST JSON stays for API callers.
+  if (request.method !== "GET" && request.method !== "POST") {
+    return json({ error: "method_not_allowed" }, 405, { Allow: "GET, POST" });
+  }
+  const url = new URL(request.url);
+  const isGet = request.method === "GET";
+  const browser = (request.headers.get("accept") ?? "").includes("text/html");
+  // Every browser-facing failure goes back to the pricing page with a status,
+  // never raw JSON.
+  const backToPricing = (status) => redirect(`${url.origin}/pricing/?checkout=${status}`);
   const waffo = resolveWaffo(env);
-  if (!waffo.keysBound) return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
-  let body;
-  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-  const tier = String(body?.tier ?? "");
+  if (!waffo.keysBound) {
+    return browser ? backToPricing("unavailable")
+      : json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
+  }
+  let body = null;
+  let tier = "";
+  if (isGet) {
+    tier = String(url.searchParams.get("plan") ?? "").trim();
+  } else {
+    try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+    tier = String(body?.tier ?? "");
+  }
   const price = tierPrice(tier);
-  if (!price || !GRANTABLE_TIERS.has(tier)) return json({ error: "unknown_plan", tier }, 400);
+  if (!price || !GRANTABLE_TIERS.has(tier)) {
+    return browser ? backToPricing("unknown_plan") : json({ error: "unknown_plan", tier }, 400);
+  }
   const requestedPeriod = typeof body?.period === "string" ? body.period.trim().toLowerCase() : "";
   if (requestedPeriod && requestedPeriod !== price.period) {
     return json({ error: "wrong_interval", detail: `This plan bills ${price.period}.`, tier }, 400);
   }
-  const { productId } = productForTier(waffo, tier);
-  if (!productId) return json({ error: "product_not_configured", tier }, 503);
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-  await ensureTables(env.DB);
-
+  // A signed-out browser link goes to sign-in FIRST — returning to this exact
+  // checkout URL — before any price or product lookup. The opaque buyer
+  // session is minted here and set on this redirect response, so it survives
+  // the sign-in round trip and the signed-in return flows straight on to
+  // Waffo's hosted checkout bound to the same buyer.
   let buyer = buyerFromCookie(request);
   const freshBuyer = !buyer;
   if (freshBuyer) buyer = newBuyerIdentity();
+  if (isGet && browser && freshBuyer) {
+    const signIn = new URL("/api/auth/google/start", url.origin);
+    signIn.searchParams.set("returnTo", url.toString());
+    return redirect(signIn.toString(), { "Set-Cookie": buyerCookie(buyer) });
+  }
+
+  const { productId } = productForTier(waffo, tier);
+  if (!productId) return browser ? backToPricing("unavailable") : json({ error: "product_not_configured", tier }, 503);
+  if (!env.DB) return browser ? backToPricing("unavailable") : json({ error: "storage_unavailable" }, 503);
+  await ensureTables(env.DB);
+
   const reference = generateMerchantReference();
   const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "");
 
@@ -275,7 +345,8 @@ export async function handleWaffoCheckout(request, env) {
     waffo.storeId, waffo.mode, waffo.project, buyer).run();
   if ((insert?.meta?.changes ?? 0) !== 1) {
     console.error("waffo-checkout-order-insert-unverified:", orderId);
-    return json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
+    return browser ? backToPricing("error")
+      : json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
   }
 
   // Checkout returns to THIS origin (the verified preview/production host),
@@ -300,11 +371,15 @@ export async function handleWaffoCheckout(request, env) {
     });
   } catch (error) {
     console.error("waffo-checkout-create-failed:", error?.message ?? error);
-    return json({ error: "checkout_failed", detail: "The checkout could not be started. Please try again." }, 502);
+    return browser ? backToPricing("failed")
+      : json({ error: "checkout_failed", detail: "The checkout could not be started. Please try again." }, 502);
   }
   const checkoutUrl = typeof session?.checkoutUrl === "string" ? session.checkoutUrl : "";
   const sessionId = typeof session?.sessionId === "string" ? session.sessionId : "";
-  if (!checkoutUrl || !sessionId) return json({ error: "checkout_failed", detail: "The checkout could not be started." }, 502);
+  if (!checkoutUrl || !sessionId) {
+    return browser ? backToPricing("failed")
+      : json({ error: "checkout_failed", detail: "The checkout could not be started." }, 502);
+  }
 
   // Bind the returned session to the persisted reference before any redirect.
   const bound = await env.DB.prepare(
@@ -312,7 +387,8 @@ export async function handleWaffoCheckout(request, env) {
   ).bind(sessionId, orderId, reference).run();
   if ((bound?.meta?.changes ?? 0) !== 1) {
     console.error("waffo-checkout-session-bind-unverified:", orderId);
-    return json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
+    return browser ? backToPricing("error")
+      : json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
   }
 
   try {
@@ -326,6 +402,7 @@ export async function handleWaffoCheckout(request, env) {
   }
 
   const headers = freshBuyer ? { "Set-Cookie": buyerCookie(buyer) } : {};
+  if (isGet) return redirect(checkoutUrl, headers);
   return httpResponse({ url: checkoutUrl }, 200, headers);
 }
 
@@ -536,12 +613,25 @@ export async function handleWaffoWebhook(request, env) {
 // POST /api/pay/portal — the Waffo subscription management/cancel link for a
 // subscribed buyer (this browser's guest identity).
 export async function handleWaffoPortal(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  // data-shipsite-billing-portal is a real anchor: GET with a browser Accept
+  // redirects to Waffo's hosted portal; JSON callers keep the API contract.
+  if (request.method !== "GET" && request.method !== "POST") {
+    return json({ error: "method_not_allowed" }, 405, { Allow: "GET, POST" });
+  }
+  const url = new URL(request.url);
+  const browser = (request.headers.get("accept") ?? "").includes("text/html");
+  const noPortal = (status) => redirect(`${url.origin}/pricing/?portal=${status}`);
   const buyer = buyerFromCookie(request);
-  if (!buyer) return json({ error: "no_subscription", detail: "No active subscription was found for this browser." }, 403);
+  if (!buyer) {
+    return browser ? noPortal("none")
+      : json({ error: "no_subscription", detail: "No active subscription was found for this browser." }, 403);
+  }
   const waffo = resolveWaffo(env);
-  if (!waffo.keysBound) return json({ error: "payment_not_connected", detail: "Billing management is not connected yet." }, 503);
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (!waffo.keysBound) {
+    return browser ? noPortal("unavailable")
+      : json({ error: "payment_not_connected", detail: "Billing management is not connected yet." }, 503);
+  }
+  if (!env.DB) return browser ? noPortal("unavailable") : json({ error: "storage_unavailable" }, 503);
   let entitlement = null;
   try {
     entitlement = await env.DB.prepare(
@@ -551,16 +641,17 @@ export async function handleWaffoPortal(request, env) {
     console.error("waffo-portal-lookup-failed:", error?.message ?? error);
     return json({ error: "storage_failed" }, 500);
   }
-  if (!entitlement) return json({ error: "no_subscription", detail: "No active subscription was found for this browser." }, 404);
+  if (!entitlement) return browser ? noPortal("none") : json({ error: "no_subscription", detail: "No active subscription was found for this browser." }, 404);
   try {
     const client = createWaffoClient(waffo);
     const link = await client.auth.createCustomerPortalLink({ storeId: waffo.storeId, buyerIdentity: buyer });
     const portalUrl = typeof link?.portalUrl === "string" ? link.portalUrl : "";
     if (!portalUrl) throw new Error("no_portal_url");
-    return json({ url: portalUrl });
+    return browser ? redirect(portalUrl) : json({ url: portalUrl });
   } catch (error) {
     console.error("waffo-portal-failed:", error?.message ?? error);
-    return json({ error: "portal_failed", detail: "The billing portal could not be opened. Please try again." }, 502);
+    return browser ? noPortal("failed")
+      : json({ error: "portal_failed", detail: "The billing portal could not be opened. Please try again." }, 502);
   }
 }
 

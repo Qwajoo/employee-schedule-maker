@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 type Item = { label: ReactNode; href: string };
 
@@ -37,6 +38,9 @@ export default function MobileMenu({ items }: { items: Item[] }) {
           {items.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
           ))}
+          <div className="esm-menu-account" onClick={(e) => e.stopPropagation()}>
+            <AccountArea layout="list" />
+          </div>
         </nav>
       ) : null}
     </div>
