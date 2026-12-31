@@ -687,6 +687,7 @@ a:hover { color: var(--accent-strong); }
 .esm-row-main { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; }
 .esm-input-name { flex: 1 1 130px; width: auto; }
 .esm-input-role { flex: 1 1 110px; width: auto; }
+.esm-input-line { flex: 1 1 100%; width: 100%; min-width: 0; }
 .esm-row-remove {
   min-width: 36px;
   min-height: 40px;
