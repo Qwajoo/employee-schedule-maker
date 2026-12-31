@@ -57,6 +57,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-c2287521-ca4-employee-schedu.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_c2287521-ca4"
 WAFFO_STORE_ID = "STO_1G2ta6ivtHp0LDO9FGgRfQ"
+WAFFO_PRODUCT_PRO = "PROD_0gBB30aagJ0Sg3StrKALtj"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_2NnFKb5r9dC1fHfBRkllQ9"
 
 [env.production]
 name = "employeeschedulemaker-app"

@@ -176,7 +176,26 @@ export async function handlePay(request, env) {
       notice: sellingEnabled(env) ? null : "Pro checkout is in preparation; no charge occurs before it opens.",
     });
   }
-  const keysBound = Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
+  const isPreview = env.SHIPSITE_ENVIRONMENT !== "production";
+  const merchantId = isPreview ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = isPreview ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  const keysBound = Boolean(merchantId && privateKey);
+  if (request.method === "GET" && route === "status") {
+    const proId = isPreview ? env.WAFFO_PRODUCT_PRO || null : env.WAFFO_PRODUCT_PRO || null;
+    const annualId = isPreview ? env.WAFFO_PRODUCT_PRO_ANNUAL || null : env.WAFFO_PRODUCT_PRO_ANNUAL || null;
+    return json({
+      provider: "waffo",
+      mode: isPreview ? "test" : "live",
+      keysBound,
+      selling: false,
+      publicSalesAllowed: isPreview ? false : Boolean(sellingEnabled(env)),
+      project: env.SHIPSITE_PROJECT_ID || null,
+      storeId: env.WAFFO_STORE_ID || null,
+      products: { pro: proId, "pro-annual": annualId },
+      WAFFO_PRODUCT_PRO: proId,
+      WAFFO_PRODUCT_PRO_ANNUAL: annualId,
+    });
+  }
   if (!keysBound) return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
   if (!sellingEnabled(env)) {
     return json({ error: "selling_paused", detail: "Pro checkout is in preparation; no charge occurs before it opens." }, 503);
