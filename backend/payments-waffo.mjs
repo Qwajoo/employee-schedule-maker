@@ -85,6 +85,25 @@ function ensureTables(db) {
           status TEXT NOT NULL DEFAULT 'pending',
           created_at INTEGER NOT NULL
         )`).run();
+      // Idempotent upgrade for databases created before migrations/0005:
+      // the CREATE TABLE IF NOT EXISTS above leaves an older shipsite_orders
+      // without the checkout columns, and the INSERT below would throw
+      // "no such column" as an uncaught Error 1101. Adding an existing
+      // column throws "duplicate column name" — that is success here.
+      for (const column of [
+        "merchant_reference TEXT",
+        "provider_session_id TEXT",
+        "store_id TEXT",
+        "mode TEXT",
+        "project_id TEXT",
+        "buyer_subject TEXT",
+      ]) {
+        try {
+          await db.prepare(`ALTER TABLE shipsite_orders ADD COLUMN ${column}`).run();
+        } catch {
+          // Column already exists.
+        }
+      }
       await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_entitlements (
           subject TEXT NOT NULL,
           tier TEXT NOT NULL,
@@ -113,7 +132,9 @@ async function eventSeen(db, key) {
 }
 
 async function markEventSeen(db, key) {
-  await db.prepare("INSERT INTO shipsite_relay_events (id, processed_at) VALUES (?, ?)").bind(key, Date.now()).run();
+  // Concurrent duplicate deliveries race on the PRIMARY KEY; INSERT OR IGNORE
+  // lets the loser treat the row as seen instead of throwing.
+  await db.prepare("INSERT OR IGNORE INTO shipsite_relay_events (id, processed_at) VALUES (?, ?)").bind(key, Date.now()).run();
 }
 
 async function entitlementsFor(db, subject) {
@@ -323,22 +344,34 @@ export async function handleWaffoCheckout(request, env) {
   const { productId } = productForTier(waffo, tier);
   if (!productId) return browser ? backToPricing("unavailable") : json({ error: "product_not_configured", tier }, 503);
   if (!env.DB) return browser ? backToPricing("unavailable") : json({ error: "storage_unavailable" }, 503);
-  await ensureTables(env.DB);
+  try {
+    await ensureTables(env.DB);
+  } catch (error) {
+    console.error("waffo-checkout-ensure-tables-failed:", error?.message ?? error);
+    return browser ? backToPricing("error")
+      : json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
+  }
 
   const reference = generateMerchantReference();
   const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "");
 
   // The order is persisted BEFORE the buyer leaves for the hosted checkout:
   // buyer session, project, store, mode, tier, period, approved amount, currency.
-  const insert = await env.DB.prepare(
-    `INSERT INTO shipsite_orders
-       (id, session_id, provider, provider_order_id, tier, period, amount_usd, currency,
-        status, created_at, merchant_reference, provider_session_id, store_id, mode, project_id, buyer_subject)
-     VALUES (?, ?, 'waffo', NULL, ?, ?, ?, ?, 'pending', ?, ?, NULL, ?, ?, ?, ?)`
-  ).bind(orderId, buyer, tier, price.period, price.amount, "USD", Date.now(), reference,
-    waffo.storeId, waffo.mode, waffo.project, buyer).run();
-  if ((insert?.meta?.changes ?? 0) !== 1) {
-    console.error("waffo-checkout-order-insert-unverified:", orderId);
+  try {
+    const insert = await env.DB.prepare(
+      `INSERT INTO shipsite_orders
+         (id, session_id, provider, provider_order_id, tier, period, amount_usd, currency,
+          status, created_at, merchant_reference, provider_session_id, store_id, mode, project_id, buyer_subject)
+       VALUES (?, ?, 'waffo', NULL, ?, ?, ?, ?, 'pending', ?, ?, NULL, ?, ?, ?, ?)`
+    ).bind(orderId, buyer, tier, price.period, price.amount, "USD", Date.now(), reference,
+      waffo.storeId, waffo.mode, waffo.project, buyer).run();
+    if ((insert?.meta?.changes ?? 0) !== 1) {
+      console.error("waffo-checkout-order-insert-unverified:", orderId);
+      return browser ? backToPricing("error")
+        : json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
+    }
+  } catch (error) {
+    console.error("waffo-checkout-order-insert-failed:", error?.message ?? error);
     return browser ? backToPricing("error")
       : json({ error: "storage_failed", detail: "The checkout could not be started. Please try again." }, 500);
   }
@@ -517,7 +550,12 @@ export async function handleWaffoWebhook(request, env) {
   const event = verifyWaffoWebhook(raw, signature);
   if (!event) return json({ error: "invalid_signature" }, 400);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-  await ensureTables(env.DB);
+  try {
+    await ensureTables(env.DB);
+  } catch (error) {
+    console.error("waffo-webhook-ensure-tables-failed:", error?.message ?? error);
+    return json({ error: "storage_failed" }, 500);
+  }
 
   const waffo = resolveWaffo(env);
   const data = event?.data ?? {};
@@ -649,16 +687,30 @@ export async function handleWaffoPortal(request, env) {
   }
 }
 
-// The single /api/pay/* entry point worker.mjs routes to.
+// The single /api/pay/* entry point worker.mjs routes to. A throw here is
+// Error 1101 for the visitor; every handler failure lands on a real answer:
+// browser callers go back to pricing with checkout=error, the provider's
+// webhook gets a 500 it will retry, API callers get JSON.
 export async function handleWaffoPay(request, env) {
   const url = new URL(request.url);
-  switch (url.pathname.replace(/^\/api\/pay\/?/, "")) {
-    case "webhook": return handleWaffoWebhook(request, env);
-    case "status": return handleWaffoStatus(request, env);
-    case "plan": return handleWaffoPlan(request, env);
-    case "checkout": return handleWaffoCheckout(request, env);
-    case "return": return handleWaffoReturn(request, env);
-    case "portal": return handleWaffoPortal(request, env);
-    default: return json({ error: "not_found" }, 404);
+  try {
+    switch (url.pathname.replace(/^\/api\/pay\/?/, "")) {
+      case "webhook": return handleWaffoWebhook(request, env);
+      case "status": return handleWaffoStatus(request, env);
+      case "plan": return handleWaffoPlan(request, env);
+      case "checkout": return handleWaffoCheckout(request, env);
+      case "return": return handleWaffoReturn(request, env);
+      case "portal": return handleWaffoPortal(request, env);
+      default: return json({ error: "not_found" }, 404);
+    }
+  } catch (error) {
+    console.error("waffo-pay-unhandled:", url.pathname, error?.message ?? error);
+    const isWebhook = url.pathname.startsWith("/api/pay/webhook");
+    const browser = !isWebhook && (request.headers.get("accept") ?? "").includes("text/html");
+    if (browser) return redirect(new URL("/pricing/?checkout=error", url.origin).toString());
+    return json(
+      { error: isWebhook ? "webhook_failed" : "checkout_failed", detail: "The checkout could not be started. Please try again." },
+      500,
+    );
   }
 }

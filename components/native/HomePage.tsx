@@ -12,9 +12,19 @@ type FaqEntryJson = { question: string; answer: string };
 function Prose({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n{2,}/).filter((block) => block.trim()).map((block, i) => (
-        <p key={i}>{inline(block)}</p>
-      ))}
+      {text.split(/\n{2,}/).filter((block) => block.trim()).map((block, i) => {
+        const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+        if (lines.length > 1 && lines.every((line) => line.startsWith("- "))) {
+          return (
+            <ul key={i}>
+              {lines.map((line, j) => (
+                <li key={j}>{inline(line.slice(2))}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={i}>{inline(block)}</p>;
+      })}
     </>
   );
 }
