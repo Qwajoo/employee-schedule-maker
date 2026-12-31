@@ -90,7 +90,7 @@ export default function HowToMakeAWorkSchedulePage() {
         <Section id="faq" title="Work schedule questions">
           <p>
             Want a ready-made weekly grid? Start from the <a href="/employee-schedule-template/">Employee Schedule Template</a>,{" "}
-            or compare patterns with the <a href="/shift-schedule-maker/">Shift Schedule Maker</a>.
+            or compare patterns with the <a href="/shift-schedule-maker/">shift schedule maker</a>.
           </p>
           <Faq
             items={(content.faq as FaqEntryJson[]).map((entry) => ({
