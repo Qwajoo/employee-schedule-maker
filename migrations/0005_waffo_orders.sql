@@ -7,8 +7,6 @@ ALTER TABLE shipsite_orders ADD COLUMN provider_session_id TEXT;
 ALTER TABLE shipsite_orders ADD COLUMN store_id TEXT;
 ALTER TABLE shipsite_orders ADD COLUMN mode TEXT;
 ALTER TABLE shipsite_orders ADD COLUMN project_id TEXT;
-ALTER TABLE shipsite_orders ADD COLUMN provider TEXT DEFAULT 'waffo';
-ALTER TABLE shipsite_orders ADD COLUMN provider_order_id TEXT;
 ALTER TABLE shipsite_orders ADD COLUMN buyer_subject TEXT;
 CREATE INDEX IF NOT EXISTS idx_shipsite_orders_merchant_reference
   ON shipsite_orders (merchant_reference);
