@@ -200,7 +200,7 @@ function Avatar({ user }: { user: AccountUser }) {
   return (
     <span aria-hidden="true" style={look.avatar}>
       {user.picture && !broken
-        ? <img src={user.picture} alt="" width={32} height={32} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ? <img src={user.picture} alt={user.name ? `${user.name} avatar` : "Account avatar"} width={32} height={32} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         : displayName(user).charAt(0).toUpperCase()}
     </span>
   );

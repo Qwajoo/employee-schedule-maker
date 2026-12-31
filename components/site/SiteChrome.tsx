@@ -34,7 +34,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
       <div className="esm-header-inner">
         <a className="esm-brand" href="/" aria-label={`${brand} home`}>
           {config.brandLogo
-            ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+            ? <img className="brand-logo" src={config.brandLogo} alt={`${brand} logo`} width={28} height={28} />
             : <BrandMark />}
           <span>{brand}</span>
         </a>
@@ -61,7 +61,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
           <div>
             <a className="esm-brand" href="/" aria-label={`${brand} home`}>
               {config.brandLogo
-                ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+                ? <img className="brand-logo" src={config.brandLogo} alt={`${brand} logo`} width={28} height={28} />
                 : <BrandMark />}
               <span>{brand}</span>
             </a>

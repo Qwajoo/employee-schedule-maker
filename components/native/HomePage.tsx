@@ -9,6 +9,16 @@ type Item = { title: string; body: string };
 type Step = { title: string; body: string };
 type FaqEntryJson = { question: string; answer: string };
 
+function Prose({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n{2,}/).filter((block) => block.trim()).map((block, i) => (
+        <p key={i}>{inline(block)}</p>
+      ))}
+    </>
+  );
+}
+
 export default function HomePage() {
   const content = homeContent;
   const section = (id: string) => content.sections.find((s) => s.id === id);
@@ -37,7 +47,7 @@ export default function HomePage() {
 
         {answerSections.map((answer) => (
           <Section key={answer.id} id={answer.id} title={answer.title}>
-            {answer.body}
+            <Prose text={answer.body} />
             {(answer as { sampleSummary?: string }).sampleSummary ? (
               <p>{(answer as { sampleSummary?: string }).sampleSummary}</p>
             ) : null}
@@ -75,6 +85,9 @@ export default function HomePage() {
             lead={inline(howItWorks.body)}
             band
           >
+            {(howItWorks as { details?: string }).details ? (
+              <Prose text={(howItWorks as { details?: string }).details ?? ""} />
+            ) : null}
           </Section>
         ) : null}
 
