@@ -835,9 +835,9 @@
       "Given a staff list with roles, availability constraints and required shifts for one or more weeks, generate a complete schedule that fills every required shift with no double-booking, availability conflicts or max-hours breaches, using a deterministic in-browser solver."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1056,13 +1056,6 @@
   "footerNote": "Employee Schedule Maker is an independent tool, not affiliated with any scheduling platform. Schedules are built and stay in your browser; estimates such as labor cost are planning aids, not payroll or legal advice.",
   "attribution": false,
   "contactEmail": "hello@employeeschedulemaker.app",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ],
-    "reviewPricing": true
-  },
   "analyticsTags": {
     "ga4": "G-8Y85XGM94Z",
     "clarity": "zyv1b1qnzd",

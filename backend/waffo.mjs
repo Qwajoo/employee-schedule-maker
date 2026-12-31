@@ -7,7 +7,7 @@ import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 const PLAN_PRODUCT_VARS = {
   pro: "WAFFO_PRODUCT_PRO",
-  pro_annual: "WAFFO_PRODUCT_PRO_ANNUAL",
+  "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
 };
 
 // Resolve the Waffo bindings this Worker runs with. keysBound gates every paid
@@ -19,7 +19,7 @@ export function resolveWaffo(env) {
   const storeId = env.WAFFO_STORE_ID || "";
   const products = {
     pro: env[PLAN_PRODUCT_VARS.pro] || "",
-    pro_annual: env[PLAN_PRODUCT_VARS.pro_annual] || "",
+    "pro-annual": env[PLAN_PRODUCT_VARS["pro-annual"]] || "",
   };
   return {
     environment: isProduction ? "production" : "preview",

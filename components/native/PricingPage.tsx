@@ -59,7 +59,7 @@ export default function PricingPage() {
               billing="year"
               features={proYearItem?.bullets ?? [proYearItem?.body]}
               action={
-                <CheckoutButton tier="pro_annual" className="esm-button-primary" label="Subscribe — $90/year" />
+                <CheckoutButton tier="pro-annual" className="esm-button-primary" label="Subscribe — $90/year" />
               }
             />
           </Plans>
