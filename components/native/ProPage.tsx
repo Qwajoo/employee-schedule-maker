@@ -20,6 +20,15 @@ export default function ProPage() {
   const toolSection = embeddedToolSection ?? sections.find((section) => section.id === toolId);
   const middleSections = sections.filter((section) => section.id !== toolId && section.id !== "back-to-tool");
   const faqTitle = "faqTitle" in content && content.faqTitle ? content.faqTitle : "Pro questions, answered";
+  // The frozen design names five jump anchors for this page. Each one lands on
+  // the rendered section whose content the anchor describes.
+  const anchorBySection: Record<string, string> = {
+    [toolId]: "auto-scheduling",
+    "max-hours": "checks",
+    "hours-cost-totals": "totals",
+    "free-comparison": "browser-local",
+  };
+  const anchorFor = (sectionId: string) => anchorBySection[sectionId];
 
   return (
     <>
@@ -37,6 +46,7 @@ export default function ProPage() {
 
         {toolSection ? (
           <Section id={toolId} title={toolSection.title}>
+            <span id={anchorFor(toolId)} aria-hidden="true" />
             <ScheduleTool strings={uiStringsFor("en")} />
             <p>{inline(content.heroText)}</p>
             {toolSection.body ? <p>{inline(toolSection.body)}</p> : null}
@@ -52,6 +62,7 @@ export default function ProPage() {
 
         {middleSections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+            {anchorFor(section.id) ? <span id={anchorFor(section.id)} aria-hidden="true" /> : null}
             <SectionTable table={sectionTable(section)} />
           </Section>
         ))}
@@ -63,7 +74,7 @@ export default function ProPage() {
               answer: inline(entry.answer),
             }))}
           />
-          <p>
+          <p id="back-to-tool">
             <a className="esm-button-primary" href={`#${toolId}`}>
               Generate Schedule
             </a>{" "}

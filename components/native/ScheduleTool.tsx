@@ -9,7 +9,8 @@
 //   2. a visual employee row editor (name, role, unavailable-day toggles, remove)
 //   3. "More options": max hours, hourly rate, and the advanced paste-as-text box
 //   4. Generate Schedule — re-runs the solver from the current rows
-//   5. the solved week grid, hours/overtime/cost table, checks line, exports
+//   5. the solved week grid and checks line; exports and the hours/cost table
+//      appear after the visitor runs Generate Schedule once (first-screen budget)
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -153,6 +154,9 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   // (components/SiteEvents.tsx) sees idle → working → success/error and
   // reports task_start and task_complete once per visitor-triggered run.
   const [runState, setRunState] = useState<"idle" | "working" | "success" | "error">("idle");
+  // Exports and the hours/cost table stay out of the first screen until the
+  // visitor has run the solver once, keeping the opening controls at budget.
+  const [hasRun, setHasRun] = useState(false);
 
   useEffect(() => {
     if (!persistKey || !dirty) return;
@@ -300,6 +304,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
     }
     setError("");
     setRunState("working");
+    setHasRun(true);
     setRunId((n) => n + 1);
     setAnnounce(
       formatMessage(t.resultAnnounce, {
@@ -572,27 +577,24 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </button>
         </div>
         {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
-        <details className="esm-paste">
-          <summary>{t.pasteTitle}</summary>
-          <label className="esm-field" htmlFor="esmstaff">
-            <span className="esm-field-label">{t.staffLabel}</span>
-            <textarea
-              id="esmstaff"
-              name="esmstaff"
-              className="esm-textarea"
-              data-tool-input="esmstaff"
-              rows={5}
-              value={paste}
-              onChange={(e) => onPasteChange(e.target.value)}
-            />
-          </label>
-          <p className="esm-hint">{t.toolHint}</p>
-          {pasteIssues.length > 0 ? (
-            <p className="esm-error">
-              {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
-            </p>
-          ) : null}
-        </details>
+        <label className="esm-field" htmlFor="esmstaff">
+          <span className="esm-field-label">{t.staffLabel}</span>
+          <textarea
+            id="esmstaff"
+            name="esmstaff"
+            className="esm-textarea"
+            data-tool-input="esmstaff"
+            rows={5}
+            value={paste}
+            onChange={(e) => onPasteChange(e.target.value)}
+          />
+        </label>
+        <p className="esm-hint">{t.toolHint}</p>
+        {pasteIssues.length > 0 ? (
+          <p className="esm-error">
+            {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
+          </p>
+        ) : null}
       </details>
       {pasteIssues.length > 0 ? (
         <p className="esm-error" role="alert" data-tool-error>
@@ -668,8 +670,9 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </table>
         </div>
 
-        {/* Exports sit directly under the solved week so they stay in the
-            first screen; the hours/overtime table folds beneath them. */}
+        {/* Exports and the hours/overtime table appear once the visitor has
+            run the solver, keeping the opening screen at the control budget. */}
+        {hasRun ? (
         <div className="esm-exports">
           <button type="button" id="esm-free-pdf" className="esm-button-secondary esm-pointer" onClick={exportPdf}>
             {t.printExport}
@@ -684,7 +687,9 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
             Schedule sorted? <a href="/contact/">Tell us how it went</a> — feedback shapes what we improve next.
           </p>
         </div>
+        ) : null}
 
+        {hasRun ? (
         <details className="esm-hours-fold">
           <summary>
             {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
@@ -727,6 +732,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </table>
           </div>
         </details>
+        ) : null}
 
         <p className="esm-checks">
           {formatMessage(t.checksLine, {
