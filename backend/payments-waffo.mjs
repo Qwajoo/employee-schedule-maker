@@ -280,8 +280,8 @@ export async function handleWaffoPlan(request, env) {
 // reference, THEN returns the redirect URL.
 export async function handleWaffoCheckout(request, env) {
   // GET ?plan=<tier id> is the pricing page's real anchor flow: the browser
-  // navigates and this Worker redirects it (sign-in first when signed out,
-  // then Waffo's hosted checkout). POST JSON stays for API callers.
+  // navigates and this Worker redirects it straight on to Waffo's hosted
+  // checkout (no sign-in needed). POST JSON stays for API callers.
   if (request.method !== "GET" && request.method !== "POST") {
     return json({ error: "method_not_allowed" }, 405, { Allow: "GET, POST" });
   }
@@ -312,19 +312,13 @@ export async function handleWaffoCheckout(request, env) {
   if (requestedPeriod && requestedPeriod !== price.period) {
     return json({ error: "wrong_interval", detail: `This plan bills ${price.period}.`, tier }, 400);
   }
-  // A signed-out browser link goes to sign-in FIRST — returning to this exact
-  // checkout URL — before any price or product lookup. The opaque buyer
-  // session is minted here and set on this redirect response, so it survives
-  // the sign-in round trip and the signed-in return flows straight on to
-  // Waffo's hosted checkout bound to the same buyer.
+  // Checkout requires no sign-in: a fresh browser (no buyer cookie yet) gets
+  // an opaque buyer session minted here and set on the eventual
+  // redirect/JSON response, so it flows straight on to Waffo's hosted
+  // checkout bound to the same buyer.
   let buyer = buyerFromCookie(request);
   const freshBuyer = !buyer;
   if (freshBuyer) buyer = newBuyerIdentity();
-  if (isGet && browser && freshBuyer) {
-    const signIn = new URL("/api/auth/google/start", url.origin);
-    signIn.searchParams.set("returnTo", url.toString());
-    return redirect(signIn.toString(), { "Set-Cookie": buyerCookie(buyer) });
-  }
 
   const { productId } = productForTier(waffo, tier);
   if (!productId) return browser ? backToPricing("unavailable") : json({ error: "product_not_configured", tier }, 503);
