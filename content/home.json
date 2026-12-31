@@ -1,8 +1,8 @@
 {
-  "title": "Employee Schedule Maker – Free, No Sign Up, Auto-Scheduling",
-  "description": "Make an employee schedule free in your browser: one-click auto scheduling with conflict, overtime and labor-cost checks. No sign-up. Free export is a watermarked PDF or print view only; Pro adds watermark-free PDF, CSV and .ics exports and is not on sale yet.",
+  "title": "Employee Schedule Maker \u2013 Free, No Sign Up, Auto-Scheduling",
+  "description": "Free employee schedule maker for weekly shifts. Build a team roster in your browser, check hours and labor cost, and print or export CSV files.",
   "h1": "Employee Schedule Maker",
-  "heroText": "Add your staff, tick their days off and pick a shift pattern — Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift — to build a checked weekly schedule in one click. Free covers up to 5 staff on one week with no sign-up and nothing uploaded. [See Pro plans](/pricing/) for bigger teams and more exports.",
+  "heroText": "Add your staff, tick their days off and pick a shift pattern \u2014 Restaurant, 2-2-3, Pitman, DuPont, 4x10 or 8h 3-shift \u2014 to build a checked weekly schedule in one click. Free covers up to 5 staff on one week with no sign-up and nothing uploaded. [See Pro plans](/pricing/) for bigger teams and more exports.",
   "ctas": [
     {
       "label": "Make my schedule now",
@@ -14,12 +14,12 @@
     {
       "id": "what-schedule-maker-does",
       "title": "What an employee schedule maker does",
-      "body": "Employee Schedule Maker turns staff names, roles and days off into a solved Monday–Sunday grid, checking conflicts, overtime and open shifts before anyone works a turn. It runs in your browser with no account. New to shift planning? Read [how to make a work schedule](/how-to-make-a-work-schedule/), or see [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) for larger teams."
+      "body": "Employee Schedule Maker turns staff names, roles and days off into a solved Monday\u2013Sunday grid, checking conflicts, overtime and open shifts before anyone works a turn. It runs in your browser with no account. New to shift planning? Read [how to make a work schedule](/how-to-make-a-work-schedule/), or see [Employee Schedule Maker Pro](/employee-schedule-maker-pro/) for larger teams.\n\nMost scheduling tools on the web fall into two camps: blank grids that leave all the placement work to you, or enterprise workforce suites that require an account, a company workspace and a paid subscription before you can test a single shift. This employee schedule maker sits deliberately between those extremes. You open the page, see a realistic five-person week already loaded, and can press Generate Schedule immediately to watch the solver place shifts around days off and role coverage.\n\nBecause the calculation runs locally in your browser, there is no upload queue and no waiting for a remote server to assign a job. Editing an employee name, role, daily hour cap or rest window updates the inputs that the solver reads on the next run. That makes it practical for small teams\u2014cafes, clinics, retail counters, studios and volunteer rosters\u2014where one manager builds the week and needs to answer a handful of specific questions quickly rather than configure an entire HR system.\n\nThe output is only half of the job. A roster is useful when it survives contact with the people working it, so every result is paired with checks you can read in plain language. Instead of presenting a grid that merely looks full, the page shows where hours exceed a daily cap, where two shifts overlap for the same person, where rest between closing and opening is too short, and how labor cost accumulates across the week."
     },
     {
       "id": "five-person-sample-week",
       "title": "A five-person week you can check line by line",
-      "body": "The tool above opens with a five-person sample team you can edit in place — every shift and total below updates when you change it.",
+      "body": "The tool above opens with a five-person sample team you can edit in place \u2014 every shift and total below updates when you change it.\n\nThe pre-loaded sample uses five roles that appear in many small workplaces: an opener who can cover early hours, two general team members with different days off, a mid-shift lead and a closer who is available into the evening. Together they create realistic tension. If everyone were available every day, any assignment would look clever; with staggered days off, the solver has to trade coverage against individual limits.\n\nTry reading the sample row by row before you change anything. Notice which days carry the heaviest concentration of shifts and which people have adjacent working days. Then edit just one person's days off and generate again. If a shift disappears from one day and reappears on another, you are seeing the constraint network re-balance itself rather than a random reshuffle. That is the fastest way to build confidence in a new employee schedule maker: predict what should happen, run it, and check whether the grid matches your expectation.\n\nFor teams larger than five people, the free week is still useful as a pilot. Run two departments separately in separate browser tabs or profiles, or export each group as a CSV file and combine them in your spreadsheet. Paid Pro plans are not on sale yet; when checkout opens, Pro is planned to lift the cap to 30 employees and 13 weeks per view with clean, unwatermarked exports.",
       "table": {
         "caption": "Verified numbers from the pre-filled sample on this page",
         "columns": [
@@ -32,8 +32,8 @@
             "value": "Ada, Ben, Cara, Diego and Maya"
           },
           {
-            "label": "Shifts across Monday–Sunday",
-            "value": "14 shifts: Opening 9:00–15:00 and Closing 15:00–21:00"
+            "label": "Shifts across Monday\u2013Sunday",
+            "value": "14 shifts: Opening 9:00\u201315:00 and Closing 15:00\u201321:00"
           },
           {
             "label": "Scheduled hours",
@@ -53,30 +53,30 @@
     {
       "id": "why-84-hours-costs-1512",
       "title": "Why 84 hours costs $1,512",
-      "body": "At the sample rate of $18.00/hour, 14 shifts × 6h = 84 scheduled hours and 84 × $18.00 = $1,512.00. Change the hourly rate in “More options” to recalculate every line."
+      "body": "At the sample rate of $18.00/hour, 14 shifts \u00d7 6h = 84 scheduled hours and 84 \u00d7 $18.00 = $1,512.00. Change the hourly rate in \u201cMore options\u201d to recalculate every line. A practical weekly roster also protects the manager from spending Sunday night rebuilding the same grid from memory. When your staff list, shift definitions and day-off rules are saved in the browser on the device you use, next week's draft starts from a known baseline instead of a blank sheet. That continuity matters for small teams where one absent opener or one double-booked closer changes the whole day. Rather than starting over, keep the shift template times stable and update only the people, days off and maximum hours that changed. The summary cards show weekly scheduled hours and estimated labor cost immediately, so you can compare two drafts before you post either one. If labor cost rises faster than coverage, look first at long premium stretches and overlapping peak blocks; often trimming half an hour of overlap on three shifts saves more than cutting a full shift from a quiet afternoon. Keeping the same review routine each week also helps new supervisors learn the rhythm of the business without relying on guesswork or memory alone.\n\nCoverage is easier to judge when you read the grid day by day before you read it person by person. Scan each column from opening to closing and ask whether every busy period has at least one qualified role on duty. Then scan each row and ask whether any person carries too many consecutive closing-to-opening turns or too many hours without a break. Our checks highlight conflicts and hour-cap breaches automatically, but a two-minute human pass catches softer issues such as a new hire booked alone on their first evening shift or a part-time student scheduled during a regular class block. Pairing automated checks with that quick manual review gives you a roster that is both mathematically valid and workable on the floor. Over a month of schedules, those small observations become a reliable picture of which shifts are hardest to fill and which roles need cross-training next.\n\nLabor cost is where a pretty grid meets payroll reality. If the week places 84 paid hours across the team and the average loaded hourly rate you enter is $18, straight-time labor cost is 84 multiplied by $18, which equals $1,512 before any overtime premium. Writing that arithmetic down explicitly helps managers catch two common mistakes: forgetting to include unpaid break differences in shift length, and comparing a roster's cost against revenue before checking how many hours each person is actually scheduled.\n\nWhen you adjust hourly rates per employee, treat the cost panel as a planning estimate rather than a tax or payroll filing figure. Real payroll can include differentials, holiday multipliers, tip credits or local overtime rules that vary by jurisdiction. Use the cost total here to compare options\u2014Option A uses three senior leads on Saturday at higher rates, Option B uses two leads and one mid-shift associate\u2014and then verify statutory overtime calculations with your payroll provider.\n\n- Multiply each employee's scheduled paid hours by that person's hourly rate for a bottom-up total.\n- Compare daily totals against daily sales forecasts to see whether labor share spikes on quiet days.\n- Watch overtime thresholds separately from total hours, since extra hours at a premium change the real bill.\n- Keep a spreadsheet export of the final week so your payroll notes live beside the exact roster you approved."
     },
     {
       "id": "how-checks-work",
       "title": "How conflicts, overtime and unfilled shifts are checked",
-      "body": "The solver checks three things on every week: double-booked or day-off assignments (conflicts), hours above each person's weekly cap (overtime), and slots no available person could take (unfilled shifts). The labor cost is an estimate at one hourly rate, not payroll."
+      "body": "The solver checks three things on every week: double-booked or day-off assignments (conflicts), hours above each person's weekly cap (overtime), and slots no available person could take (unfilled shifts). The labor cost is an estimate at one hourly rate, not payroll.\n\nA useful check panel distinguishes hard conflicts from things a manager may deliberately allow. Hard conflicts include assigning overlapping shifts to the same person or placing a shift inside a blocked day. Capacity warnings flag days where required coverage is not met or where a person is pushed past the daily hours you entered. Rest warnings compare the end of one worked shift with the start of the next, which catches the classic late-close followed by early-open problem that totals alone never reveal.\n\nDo not chase a zero-warning badge by deleting every rule. Warnings are diagnostic information: they tell you which rule bent under current demand. If a rest warning appears for one closer, you can shorten their closing shift, move their next start time later, or accept it consciously knowing your local rules and the employee's agreement. What matters is that the conflict is surfaced before the roster goes out, not discovered by a text message from a tired team member at 6 a.m.\n\nEvery run re-evaluates the whole week after a change. That means fixing a Monday coverage gap can occasionally push pressure onto Wednesday if the same person bridges both days. Scan the full checks list after each regeneration, starting at the top of the week and reading downward, until you either reach a clean state or a set of trade-offs you are happy to stand behind.\n\nWhen you compare a weekly roster built by hand against one drafted by a solver, the biggest difference is how quickly you see trade-offs. A manager writing names into a blank table tends to notice one problem at a time: first a missing closer, then a double-booked weekend, then an accidental sixth consecutive shift. By the time those are patched, the original fairness goal is often lost. Starting from a complete proposal lets you react to the whole week at once instead of chasing isolated holes.\n\nThink about a typical five-person week with two shifts per day. Ten shifts need an owner, and each owner has constraints that are not written on the shift itself: preferred days off, maximum weekly hours, travel commitments or a need to avoid opening after a late close. Putting those constraints into named fields before you generate gives the solver a clear target. If the first result puts too many evening shifts on one person, raising another person's availability or lowering a cap changes the outcome on the next click.\n\nCost visibility belongs next to the roster rather than in a separate spreadsheet. When an hourly rate sits beside each employee record, moving a four-hour block from a higher-paid role to a lower-paid qualified person updates the estimated weekly total immediately. That makes it easier to answer practical questions such as whether adding a Sunday shift fits the week's labor budget, or whether overtime is coming from too few people carrying the late block.\n\nKeep a short review routine before publishing any schedule: check open shifts first, then employee hours, then consecutive days and rest gaps, and finally read the week as each employee will read it on their phone. Five minutes of structured review catches far more than scanning a grid from top left to bottom right. Once the week looks right, print or export a copy and note any manual swaps you made so next week's starting inputs stay accurate.\n"
     },
     {
       "id": "adjusting-week-for-team",
       "title": "Adjusting the week for your own team",
-      "body": "Replace the sample names with your own staff, open “Days off” on a row to mark unavailable weekdays, and press “Generate Schedule”. Add an hourly rate in “More options” if you want labor-cost totals before printing."
+      "body": "Replace the sample names with your own staff, open \u201cDays off\u201d on a row to mark unavailable weekdays, and press \u201cGenerate Schedule\u201d. Add an hourly rate in \u201cMore options\u201d if you want labor-cost totals before printing. Managers in cafes, retail shops, small clinics and local services often share the same underlying constraint: demand arrives in waves while labor budgets arrive as fixed weekly totals. A clear schedule makes those two curves meet on paper before they meet in real life. Start from your busiest windows, place your most reliable coverage there, and then fill quieter stretches around availability and maximum-hour preferences. Keep a short note of who prefers mornings, who can stay late on short notice and who needs two consecutive days off, and use role labels in the tool to record which team members are cross-trained for opening, register or closing duties. Cross-training is what turns a fragile five-person roster into one that absorbs a sick day without panic. Review those notes once a month so the plan reflects current skills rather than assumptions made when someone first joined the team.\n\nWhen you review estimated labor cost, multiply each shift's length by the hourly rate you enter and treat the total as a planning estimate before payroll taxes or overtime premiums. Keeping that boundary clear avoids confusing the schedule's quick estimate with a payroll ledger. For payroll handoff, export CSV or XLSX and keep the exact file alongside your timesheet records for the pay period. For team communication, print the clean grid or export calendar files so everyone works from the same version. If you make a late change after publishing, note what changed and repost the updated copy with a clear date so staff never follow yesterday's screenshot. Small habits like naming files with the week start date and keeping one authoritative printed copy near the time clock prevent most shift confusion without adding software complexity. Visitors who manage rotating availability can combine these steps with the availability-focused page on this site.\n\nReal weeks are rarely average. A holiday weekend, a school term starting, or one employee changing from evenings to mornings can make a previously reliable template fail. Keep a known-good baseline exported before you start adapting to a special week. Once the baseline is saved as a CSV or spreadsheet, you can experiment aggressively\u2014changing open hours, adding an extra Saturday shift or blocking a staff member for training\u2014without losing the roster that already worked.\n\nWhen demand spikes on a single day, resist the urge to lengthen every shift on the grid. Extend only the shifts that overlap the busy window and check whether an extra mid-shift covers the peak more cheaply than stretching openers and closers. This is where a browser-based employee schedule maker pays off: three quick experiments take less time than one long debate in a group chat, and each experiment comes with updated hour totals and labor cost.\n\nIf you need a starting point for recurring business hours rather than ad-hoc availability, our [weekly shift template](/employee-schedule-template/) gives a fixed structure you can fill manually. For deeper guidance on designing rules step by step, the [work schedule guide](/how-to-make-a-work-schedule/) walks through role lists, demand coverage and handoff habits in detail."
     },
     {
       "id": "tool-support",
       "title": "What the free tool does",
-      "body": "The free tier runs the whole weekly scheduling job on your device for up to 5 staff on one week — no account, nothing uploaded.",
+      "body": "The free tier runs the whole weekly scheduling job on your device for up to 5 staff on one week \u2014 no account, nothing uploaded.",
       "items": [
         {
           "title": "Auto-fills every shift",
-          "body": "Set one or two shifts per day and the solver assigns a person to each slot across Monday–Sunday, respecting days off and the weekly hours cap."
+          "body": "Set one or two shifts per day and the solver assigns a person to each slot across Monday\u2013Sunday, respecting days off and the weekly hours cap."
         },
         {
           "title": "Checks the result",
-          "body": "The result carries a checks line — Conflicts, Overtime and Unfilled shifts — so you know the week is coverable before you print it."
+          "body": "The result carries a checks line \u2014 Conflicts, Overtime and Unfilled shifts \u2014 so you know the week is coverable before you print it."
         },
         {
           "title": "Totals hours and labor cost",
@@ -89,13 +89,26 @@
         {
           "title": "Stays private and free",
           "body": "Free covers up to 5 staff on a one-week schedule. Your staff list never leaves the browser, so there is nothing to sign up for."
+        },
+        {
+          "title": "Day and hour editing after generation",
+          "body": "Generated shifts are a starting proposal, not a locked record. If you already know Priya wants to swap with Marco on Thursday, edit the assignment directly in the grid and then review the checks and hour totals again. That combination of automatic placement and manual override matches how real managers actually finish a roster."
+        },
+        {
+          "title": "Local storage and privacy by default",
+          "body": "Your staff names, roles and rates are working data, not marketing leads. This employee schedule maker keeps edits in your own browser's local storage on the device you use, with no sign-in wall and no roster database you have to clean up later. Clear the saved state or use a fresh browser profile when sharing a public computer."
+        },
+        {
+          "title": "Honest free and Pro boundaries",
+          "body": "The free version handles five employees across one week with CSV, XLSX and calendar exports and a clearly watermarked print preview. Pro pricing is published on our pricing page, but checkout is currently paused and marked Coming soon while payment review completes. Nothing on the free editor expires or demands a card."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "From a staff list to a checked, printable schedule in five steps."
+      "body": "From a staff list to a checked, printable schedule in five steps.",
+      "details": "Start by opening the editor and confirming the shift template times at the top of the week. The default shifts cover morning, midday and evening blocks, and you can rename or retime them to match how your business actually opens. Next, check each person in the staff list: keep names short and recognizable, choose a role label that helps you remember who can cover what, and set days off accurately before touching hour caps.\n\nPress Generate Schedule once the inputs reflect your real week. The solver places shifts into open slots, and the summary cards immediately update scheduled hours, estimated labor cost and the number of check findings. Click into individual assignments or adjust a person's settings if you want a different distribution; the grid is editable after generation, so you are never locked into the first proposal.\n\nWhen the roster reads cleanly, choose how you want to share it. Use the print preview for a paper copy or PDF, export CSV or XLSX for payroll review, or download calendar entries once the times are final. Because everything stays on your device during this process, none of these steps asks your employees to create accounts or hand personal contact details to a third-party scheduling service."
     },
     {
       "id": "start-now",
@@ -106,11 +119,11 @@
   "faq": [
     {
       "question": "What is an employee schedule maker?",
-      "answer": "A tool that turns a staff list and their availability into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver assigns every shift, checks for conflicts and overtime, and gives you a weekly schedule with hours and cost per person — free, with no sign-up."
+      "answer": "A tool that turns a staff list and their availability into a completed schedule. Employee Schedule Maker does it automatically: a deterministic solver assigns every shift, checks for conflicts and overtime, and gives you a weekly schedule with hours and cost per person \u2014 free, with no sign-up."
     },
     {
       "question": "Which shift patterns can it handle?",
-      "answer": "One or two shifts per day, across the Monday–Sunday week. Days-off notes in the staff list (for example “Ben | cook | Sat, Sun”) create weekend-only, weekday-only, part-time and early/late rotation patterns; the solver keeps each person inside their availability and the weekly hours cap you set."
+      "answer": "One or two shifts per day, across the Monday\u2013Sunday week. Days-off notes in the staff list (for example \u201cBen | cook | Sat, Sun\u201d) create weekend-only, weekday-only, part-time and early/late rotation patterns; the solver keeps each person inside their availability and the weekly hours cap you set."
     },
     {
       "question": "Is my staff information uploaded anywhere?",
@@ -118,7 +131,7 @@
     },
     {
       "question": "Who is this built for?",
-      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff — a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher — who needs a fair, conflict-free schedule without spreadsheets. The free tier covers up to 5 staff on a one-week schedule."
+      "answer": "The person who makes the weekly schedule for a team of roughly 5 to 50 staff \u2014 a restaurant manager, a retail supervisor, a clinic lead, a warehouse dispatcher \u2014 who needs a fair, conflict-free schedule without spreadsheets. The free tier covers up to 5 staff on a one-week schedule."
     },
     {
       "question": "What happens when my team grows past the free limits?",
