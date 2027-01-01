@@ -29,7 +29,7 @@ function Prose({ text }: { text: string }) {
   );
 }
 
-export default function HomePage() {
+export default function HomePage({ route }: { route?: { lastModified?: string } } = {}) {
   const content = homeContent;
   const section = (id: string) => content.sections.find((s) => s.id === id);
   const answerSections = [
@@ -123,7 +123,7 @@ export default function HomePage() {
           />
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter lastUpdated={route?.lastModified} />
     </>
   );
 }

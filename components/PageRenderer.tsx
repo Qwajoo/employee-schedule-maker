@@ -342,7 +342,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  const lastChecked = latestCheckedAt(content) ?? route.lastModified ?? null;
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,
