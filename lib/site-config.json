@@ -262,6 +262,17 @@
       "navLabel": "Availability Maker",
       "lastModified": "2026-12-30",
       "canonical": "/employee-availability-schedule-maker/"
+    },
+    {
+      "path": "/2-2-3-shift-schedule/",
+      "contentKey": "2-2-3-shift-schedule",
+      "role": "tool_variant",
+      "title": "2-2-3 Shift Schedule – Free Generator & Sample Week",
+      "description": "Build a 2-2-3 Panama shift schedule for one week in your browser: see who works and who rests, check gaps after a swap, and verify hours by hand.",
+      "index": true,
+      "navLabel": "2-2-3 Shift Schedule",
+      "lastModified": "2026-12-31",
+      "canonical": "/2-2-3-shift-schedule/"
     }
   ],
   "nav": [
@@ -280,6 +291,10 @@
     {
       "label": "Shift schedule maker",
       "href": "/shift-schedule-maker/"
+    },
+    {
+      "label": "2-2-3 Shift Schedule",
+      "href": "/2-2-3-shift-schedule/"
     },
     {
       "label": "Make a Work Schedule",

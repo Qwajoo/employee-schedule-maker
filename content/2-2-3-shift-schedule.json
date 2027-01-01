@@ -1,0 +1,145 @@
+{
+  "title": "2-2-3 Shift Schedule – Free Generator & Sample Week",
+  "description": "Build a 2-2-3 Panama shift schedule for one week in your browser: see who works and who rests, check gaps after a swap, and verify hours by hand.",
+  "h1": "2-2-3 Shift Schedule",
+  "heroText": "The live tool on this page is preset to the 2-2-3 (Panama) pattern, with a five-person sample team and a finished Monday–Sunday week already generated. Inspect the grid first, then press **Generate Schedule** after any change and read the checks line for unfilled shifts. Everything runs locally in your browser — no sign-up, nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Generate Schedule",
+      "href": "/2-2-3-shift-schedule/",
+      "primary": true
+    },
+    {
+      "label": "Open the main shift schedule maker",
+      "href": "/shift-schedule-maker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-week-or-full-rotation",
+      "title": "Can you check a full 2-2-3 rotation in one week?",
+      "body": "Yes, for this week — with one boundary stated up front. This page is written for the small-team supervisor who needs to see who works and who rests over the next seven days. The tool above answers that on the first screen: a 2-2-3 shift schedule for a sample five-person team is already generated, and you can read every cell, hours total and check without pressing anything.\n\nThe boundary is one week. The complete 2-2-3 pattern spans two weeks: each crew lives on a fourteen-day cycle — two days on, two off, three on, then the mirrored half. The grid here runs Monday to Sunday, so what you see is one half of that cycle rendered for the current week. To view the other half, plan the following week as its own run and carry the pattern forward yourself; the solver fills one week per generation.\n\nAll calculation runs locally in your browser. The roster, availability and results never leave your device, no account is required, and regenerating works offline once the page has loaded. It is the same solver behind the main [shift schedule maker](/shift-schedule-maker/), loaded here with the Panama starting setup instead of the default preset, so the behaviour you verify on this page matches the home tool.\n\nEverything described below is an interaction, not a claim to take on faith: read a row, mark a day off, press **Generate Schedule**, and read the checks line. If a statement and your screen ever disagree, trust the screen on the current version of the tool."
+    },
+    {
+      "id": "sample-team-and-settings",
+      "title": "The sample team and settings behind the demo",
+      "body": "The 2-2-3 shift schedule example on this page runs on the live five-person sample roster that ships with the tool, with its days off exactly as preset — no fictional team invented for the demonstration. Because the solver is deterministic, the same settings reproduce the same week every time, which is what makes the checks below repeatable: change nothing, and your grid matches the one described here.\n\nBefore relying on any worked result, open the tool and confirm the settings against your own screen. The list below is what the demonstration was run with; a different roster or preset changes the solver's inputs and, with them, the result.",
+      "items": [
+        {
+          "title": "Pattern tab: 2-2-3 / Panama",
+          "body": "Selecting this tab loads the Panama starting setup: two 12-hour shifts, one day and one night. It sets the starting shift lengths for the current grid; it does not enforce a multi-week rotation on its own."
+        },
+        {
+          "title": "Shift times: 12-hour day and night",
+          "body": "Every filled cell in the sample week is one of these two 12-hour shifts, so each shift worked adds twelve hours to that person's weekly total."
+        },
+        {
+          "title": "Team size: five employees",
+          "body": "The free tier previews a schedule for up to five people for a single week, and the sample roster uses exactly that: five named employees you can rename, restrict and regenerate."
+        },
+        {
+          "title": "Week: Monday to Sunday",
+          "body": "The grid starts on Monday. Reads like \"works Monday and Tuesday\" in the walkthrough below refer to that same Monday-start week."
+        },
+        {
+          "title": "Days off: preset, untouched",
+          "body": "The sample employees' unavailability stays as the preset defines it. The worked example in the next section reads those days off as they are; the section after that changes one deliberately."
+        }
+      ]
+    },
+    {
+      "id": "read-one-employees-week",
+      "title": "One employee's week, day by day",
+      "body": "Reading a 2-2-3 shift schedule row is easiest one employee at a time. Pick an employee on the first crew — one whose row starts the week on shift. Their seven days read as a clean on-off-on shape, and the handover partner on the second crew mirrors it. Walk the row against the list below, then do the same for the partner to see how the two halves fit together.",
+      "items": [
+        {
+          "title": "Monday — works",
+          "body": "A filled cell: the first of two straight 12-hour shifts opening the week."
+        },
+        {
+          "title": "Tuesday — works",
+          "body": "The second shift day. Two down, and the week's front-loaded stretch is done."
+        },
+        {
+          "title": "Wednesday — off",
+          "body": "An empty cell. This is the first of the two rest days that give the pattern its name."
+        },
+        {
+          "title": "Thursday — off",
+          "body": "The second rest day. The handover partner's row shows the exact opposite: Wednesday and Thursday are their working days."
+        },
+        {
+          "title": "Friday to Sunday — works",
+          "body": "Three consecutive 12-hour shifts close the week. This three-on tail is why weekly hours run high for employees on this half of the rotation."
+        },
+        {
+          "title": "The weekly total, checked by hand",
+          "body": "Count the filled cells in the row: five shifts at twelve hours each come to 60 hours for the week, and the grid's hours column should agree. The mirrored partner shows two shifts and 24 hours — the same twelve hours per shift, on the opposite days."
+        },
+        {
+          "title": "Why the two crews interlock",
+          "body": "Your rest days are your partner's working days and the other way round, so the team keeps coverage through the week while half of it rests. That interlock is the practical appeal of a 2-2-3 shift schedule for a small team."
+        }
+      ]
+    },
+    {
+      "id": "change-a-day-off",
+      "title": "Change one day off and compare before and after",
+      "body": "The fastest way to stress-test a 2-2-3 shift schedule is a single deliberate change. Pick an employee on the second crew — one who is actually working on Wednesday in the sample — since the first crew rests that day. Then run this before-and-after on the live grid:\n\n1. Read the current week first: note the employee's Wednesday cell, the open-shift count in the checks area, and each person's weekly hours.\n2. Mark Wednesday as a day off for that employee in the roster.\n3. Press **Generate Schedule** and compare the new grid to the one you just read.\n\nWhat changes: the employee's Wednesday shift disappears from their row and their weekly hours drop by twelve. If no available employee can take that Wednesday 12-hour shift, the cell stays empty, the open-shift count rises, and the checks line reports the unfilled shift outright rather than leaving you to spot it. Because the first crew is off on Wednesday in this rotation, coverage for that day comes from the second crew — so removing its Wednesday worker is the quickest way to see the conflict and open-shift checks fire.\n\nWhat does not change silently: nobody's hours move without a visible cell change, and the checks line is re-evaluated on the regeneration you just ran, not carried over from the previous grid. If the solver reassigns the shift to another available employee instead of leaving it open, that shows up as a new filled cell and a higher weekly total in the substitute's row — compare cell by cell to confirm which happened on your screen."
+    },
+    {
+      "id": "verify-it-yourself",
+      "title": "Every claim on this page, as tool interactions",
+      "body": "Nothing above needs to be trusted from copy alone. Each result is reproducible as an interaction on the live 2-2-3 shift schedule tool at the top of this page, in a minute or two:\n\n- Read the same employee's seven-day on/off sequence and confirm it matches the day-by-day walk two sections back.\n- Read the handover table, or the partner's row, to confirm the mirrored rest days.\n- Edit the roster — rename the sample employees or adjust their days off — to make it yours.\n- Change one day off as shown above, regenerate, and read the checks line for the unfilled-shift and conflict reports.\n- Re-read the weekly hours column and confirm the twelve-hour drop where you removed a shift.\n\nIf you regenerate again without further edits, the solver returns the same result once more — that determinism is what lets you treat the checks line as evidence rather than a one-off. The point of the page is that the grid, the hours and the checks are all read from the working tool itself; the prose only tells you where to look."
+    },
+    {
+      "id": "limits-and-troubleshooting",
+      "title": "Limits and troubleshooting",
+      "body": "The weekly demo has deliberate edges. Knowing them keeps a surprising result from looking like a bug.",
+      "items": [
+        {
+          "title": "The preset sets starting shifts, not a rotation engine",
+          "body": "The 2-2-3 / Panama tab loads the week's starting shift lengths for the 2-2-3 shift schedule grid. It does not schedule future weeks or enforce the fourteen-day cycle across separate runs — carry the pattern forward yourself, one generated week at a time."
+        },
+        {
+          "title": "A day-off edit can end as an open shift",
+          "body": "If the checks line reports an unfilled shift after regeneration, either restore the availability you removed, mark another employee available for that day, or accept the gap and staff it outside the tool. The check is a report, not an auto-fix."
+        },
+        {
+          "title": "Different inputs, different result",
+          "body": "Renaming staff, changing days off, or switching preset tabs changes the solver's inputs, so a different grid afterwards is expected behaviour, not instability. Identical inputs still reproduce an identical week."
+        }
+      ]
+    },
+    {
+      "id": "generate-your-week",
+      "title": "Generate your own 2-2-3 week",
+      "body": "Scroll back to the tool at the top of this page and make the sample yours: replace the five sample names with your team, mark real days off, keep the 2-2-3 / Panama tab selected, and press **Generate Schedule** to build a 2-2-3 shift schedule for your actual team. Read the grid the way this page did — row by row for hours, across for daily coverage — then read the checks line before sending the week to anyone. If the reports are clean, the week is ready; if a shift shows unfilled, restore availability or mark someone available for that day and regenerate.\n\nWhen you would rather start from a blank week or a different preset than the Panama setup, the main [shift schedule maker](/shift-schedule-maker/) holds the same tool with its default example. For this pattern, everything you need — the preset, the five-person demo, the day-off test and the checks — stays on this page, in your browser, free."
+    },
+    {
+      "id": "swap-a-shift-between-two-people",
+      "title": "Swap a shift between two people",
+      "body": "A day off tests what happens when work disappears. A swap tests what happens when work changes hands, and that is the harder case to judge by eye, because one swap moves three things at once: two weekly hours totals and the coverage of the day itself.\n\nThe 2-2-3 shift schedule demo on this page is the safest place to rehearse it. Pick an employee whose row shows a shift partway through the week and note the weekly hours on that row. Mark that single date as a day off for them. Then clear the same date from a second employee's days off and press Generate Schedule. Read the two rows again, side by side: the first employee's total has dropped, the second's has risen, and the checks line reports whether the day itself stayed covered or came back as an unfilled shift. Comparing before and after is three numbers — the two weekly hours totals and whatever the checks line says about that one date."
+    },
+    {
+      "id": "when-a-swap-leaves-a-gap",
+      "title": "When a swap leaves a gap",
+      "body": "Not every swap lands cleanly. If freeing the date for the second employee is not enough — because the days off the rest of the team already carries leave nobody available that date — the checks line says so, and the grid shows the gap rather than papering over it.\n\nThere are two ways back to a clean week: restore one of the two day-offs you changed, or free the same date for a different employee instead. Either way, press Generate Schedule once and the whole week rebuilds from the roster as it now stands, so a failed swap costs you one button press, not the schedule.\n\nDo not confuse this with the plain day-off case from the section above. There, one edit removes one person's labour and the tool tells you what is left open. Here, two edits have to balance each other, which is exactly why the swap is the stricter test of the pattern — and why it is worth running on the sample team before you run it on yours."
+    },
+    {
+      "id": "other-rotations-on-the-maker",
+      "title": "Other rotations on the maker",
+      "body": "This page rehearses one pattern. The shift schedule maker home page (/shift-schedule-maker/) holds the other rotations, and the 2-2-3 shift schedule you practised here travels well: the same roster edits, the same generate button and the same checks line apply whatever preset you load there. Treat the sample week on this page as the rehearsal and the maker as the stage — names, days off and the generate-and-check rhythm carry over unchanged."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does my grid look different from the worked example on this page?",
+      "answer": "The sample reflects the preset roster and settings exactly as loaded. Any edit — renamed staff, changed days off, a different preset tab — changes the solver's inputs, and the grid changes with them. Restore the original settings and the original result returns, because identical inputs reproduce an identical week."
+    },
+    {
+      "question": "How do I plan the second week of the rotation?",
+      "answer": "Run it as its own generated week: employees who worked the two-on, two-off, three-on half move to the mirrored sequence — two off, two on, three off — so each crew's rest days become its working days. Enter that availability for the next week's grid and generate."
+    }
+  ]
+}
