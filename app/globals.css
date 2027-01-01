@@ -443,22 +443,18 @@ a:hover { color: var(--accent-strong); }
 .esm-hours th { font-size: 14px; color: var(--muted); }
 .esm-hours td.num, .esm-hours th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .esm-hours tfoot td { font-weight: 700; border-bottom: none; }
-.esm-hours-fold { margin-top: 8px; }
-.esm-hours-fold > summary {
-  cursor: pointer;
+.esm-hours-heading {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+  margin-top: 8px;
   font-family: "Anybody", "Onest", sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: var(--text);
 }
-.esm-hours-fold > summary:hover { color: var(--accent); }
-.esm-hours-fold[open] > summary { margin-bottom: 4px; }
 @media print {
-  .esm-hours-fold > summary { display: none; }
-  .esm-hours-fold::details-content { content-visibility: visible; display: block; }
+  .esm-hours-heading { min-height: auto; margin-block: 4px; }
 }
 
 /* quick shift-pattern tabs: a wrapping row with gaps and a visible selected state */
