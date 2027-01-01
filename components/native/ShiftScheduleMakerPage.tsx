@@ -85,7 +85,9 @@ export default function ShiftScheduleMakerPage() {
           <p>
             Scheduling around days off and specific unavailable hours? Try the{" "}
             <a href="/employee-availability-schedule-maker/">Employee Availability Schedule Maker</a>.
-            Also see the <a href="/employee-schedule-template/">Employee Schedule Template</a> and{" "}
+            Need the 2-2-3 (Panama) rotation specifically? The dedicated{" "}
+            <a href="/2-2-3-shift-schedule/">2-2-3 shift schedule</a> page opens this same editor preloaded with
+            that preset. Also see the <a href="/employee-schedule-template/">Employee Schedule Template</a> and{" "}
             <a href="/employee-schedule-maker-pro/">Employee Schedule Maker Pro</a>.
           </p>
         </Section>

@@ -12,6 +12,7 @@ import ProPage from "./ProPage";
 import EmployeeScheduleTemplatePage from "./EmployeeScheduleTemplatePage";
 import HowToMakeAWorkSchedulePage from "./HowToMakeAWorkSchedulePage";
 import ShiftScheduleMakerPage from "./ShiftScheduleMakerPage";
+import TwoTwoThreeShiftSchedulePage from "./TwoTwoThreeShiftSchedulePage";
 import EmployeeAvailabilityScheduleMakerPage from "./EmployeeAvailabilityScheduleMakerPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/employee-schedule-template/": EmployeeScheduleTemplatePage,
   "/how-to-make-a-work-schedule/": HowToMakeAWorkSchedulePage,
   "/shift-schedule-maker/": ShiftScheduleMakerPage,
+  "/2-2-3-shift-schedule/": TwoTwoThreeShiftSchedulePage,
   "/employee-availability-schedule-maker/": EmployeeAvailabilityScheduleMakerPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

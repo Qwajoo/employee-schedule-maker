@@ -120,9 +120,10 @@ type ScheduleToolProps = {
   presets?: StaffPreset[];
   enableAvailability?: boolean;
   persistKey?: string;
+  initialPattern?: PatternId;
 };
 
-export default function ScheduleTool({ strings: t, initialStaff, presets, enableAvailability = false, persistKey }: ScheduleToolProps) {
+export default function ScheduleTool({ strings: t, initialStaff, presets, enableAvailability = false, persistKey, initialPattern }: ScheduleToolProps) {
   const defaultRows = initialStaff ?? sampleStaff();
   const [rows, setRows] = useState<StaffMember[]>(() => {
     if (persistKey && typeof window !== "undefined") {
@@ -138,7 +139,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   });
   const [dirty, setDirty] = useState(false);
   const [activePreset, setActivePreset] = useState<string>(presets?.[0]?.id ?? "");
-  const [pattern, setPattern] = useState<PatternId>(DEFAULT_OPTIONS.pattern);
+  const [pattern, setPattern] = useState<PatternId>(initialPattern ?? DEFAULT_OPTIONS.pattern);
   const [maxHours, setMaxHours] = useState(DEFAULT_OPTIONS.maxHoursPerWeek);
   const [rate, setRate] = useState(DEFAULT_OPTIONS.hourlyRate);
   const [runId, setRunId] = useState(0);
