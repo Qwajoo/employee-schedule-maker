@@ -55,7 +55,13 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
   );
 }
 
-export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
+function formatLastUpdated(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+export function SiteFooter({ config = siteConfig, lastUpdated }: { config?: SiteConfig; lastUpdated?: string }) {
   return (
     <footer className="esm-footer">
       <div className="esm-footer-inner">
@@ -84,6 +90,11 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
           ))}
         </div>
         {config.footerNote ? <p className="esm-footer-note">{config.footerNote}</p> : null}
+        {lastUpdated ? (
+          <p className="esm-footer-note">
+            Last updated: <time dateTime={lastUpdated}>{formatLastUpdated(lastUpdated)}</time>
+          </p>
+        ) : null}
       </div>
     </footer>
   );

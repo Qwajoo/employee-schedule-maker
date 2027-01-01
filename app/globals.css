@@ -249,7 +249,7 @@ a:hover { color: var(--accent-strong); }
   width: 100%;
   min-height: 132px;
   resize: vertical;
-  border: 1px solid #94A3B8;
+  border: 1px solid #64748B;
   border-radius: var(--radius-inner);
   background: var(--surface);
   color: var(--text);
