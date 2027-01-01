@@ -10,7 +10,7 @@ type SectionJson = { id: string; title: string; body: string; items?: { title: s
 
 const proColumn = ["Up to 50", "Up to 52 weeks", "Watermark-free", "Included", "Included", "Included", "Not needed"];
 
-export default function PricingPage() {
+export default function PricingPage({ route }: { route: { lastModified?: string } }) {
   const content = pricingContent;
   const sections = content.sections as SectionJson[];
   const plans = sections.find((s) => s.id === "plans");
@@ -123,7 +123,7 @@ export default function PricingPage() {
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter lastUpdated={route.lastModified} />
     </>
   );
 }
