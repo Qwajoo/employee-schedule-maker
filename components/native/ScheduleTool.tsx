@@ -147,7 +147,6 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   // Plain mode renders each employee as one text line ("Name | role | days off"),
   // so the first screen keeps the inputs, the generate action and the fold; the
   // draft keeps the caret stable while parseStaff rebuilds the row underneath.
-  const [lineDrafts, setLineDrafts] = useState<Record<number, string>>({});
   const [error, setError] = useState("");
   const [announce, setAnnounce] = useState("");
   // The tool's own run state, committed to data-state so the measurement kit
@@ -214,36 +213,6 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
     );
   };
 
-  // One line per employee in plain mode; parseStaff stays the single source of
-  // truth for the "Name | role | days off" format (staffToText formats it back).
-  const rowLine = (row: StaffMember) => {
-    if (row.name.trim() === "" && row.role.trim() === "" && row.daysOff.length === 0) return "";
-    return staffToText([row]);
-  };
-
-  const setRowLine = (i: number, text: string) => {
-    setLineDrafts((prev) => ({ ...prev, [i]: text }));
-    setRow(i, {});
-    if (text.trim() === "") {
-      setRows((prev) => prev.map((row, j) => (j === i ? { name: "", role: "", daysOff: [] } : row)));
-      return;
-    }
-    const { staff } = parseStaff(text.replace(/[\u2010-\u2015\u2212]/g, "-"));
-    if (staff.length > 0) {
-      setRows((prev) =>
-        prev.map((row, j) => (j === i ? { ...row, name: staff[0].name, role: staff[0].role, daysOff: staff[0].daysOff } : row)),
-      );
-    }
-  };
-
-  const clearLineDraft = (i: number) => {
-    setLineDrafts((prev) => {
-      const next = { ...prev };
-      delete next[i];
-      return next;
-    });
-  };
-
   const updateBlocks = (i: number, blocks: { day: number; start: string; end: string }[]) =>
     setRow(i, { unavailable: blocks });
 
@@ -260,7 +229,7 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
     setError("");
     const blank = rows.findIndex((r) => r.name.trim() === "" && r.role.trim() === "" && r.daysOff.length === 0);
     if (blank >= 0) {
-      const el = document.getElementById(`esm-line-${blank}`) ?? document.getElementById(`esm-name-${blank}`);
+      const el = document.getElementById(`esm-name-${blank}`) ?? document.getElementById("esmstaff");
       el?.focus();
       return;
     }
@@ -363,6 +332,24 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
   const totalCost = result.hours.reduce((sum, p) => sum + p.cost, 0);
   const totalOvertime = result.hours.reduce((sum, p) => sum + p.overtime, 0);
 
+  // The staff list as text is the tool's single declared input: shown directly
+  // on the first screen in plain mode, and kept in "More options" beside the
+  // visual row editor on availability pages.
+  const pasteField = (
+    <label className="esm-field" htmlFor="esmstaff">
+      <span className="esm-field-label">{t.staffLabel}</span>
+      <textarea
+        id="esmstaff"
+        name="esmstaff"
+        className="esm-textarea"
+        data-tool-input="esmstaff"
+        rows={5}
+        value={paste}
+        onChange={(e) => onPasteChange(e.target.value)}
+      />
+    </label>
+  );
+
   return (
     <div
       className="esm-tool"
@@ -370,11 +357,23 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
       data-operation="generate-schedule"
       data-state={runState === "working" ? "working" : error || pasteIssues.length > 0 ? "error" : runState}
     >
-      {/* Visual employee row editor — the primary staff input. */}
+      {/* Plain mode: the staff list itself is the first-screen input, one
+          person per line; availability pages keep the visual row editor. */}
       <p className="esm-field-label" id="esm-rows-label">{t.toolTitle}</p>
+      {!enableAvailability ? (
+        <>
+          {pasteField}
+          <p className="esm-hint">{t.toolHint}</p>
+          {pasteIssues.length > 0 ? (
+            <p className="esm-error">
+              {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+      {enableAvailability ? (
       <div className="esm-rows" aria-labelledby="esm-rows-label">
-        {rows.map((row, i) =>
-          enableAvailability ? (
+        {rows.map((row, i) => (
           <div className="esm-row" key={i}>
             <div className="esm-row-main">
               <input
@@ -491,25 +490,11 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
               </details>
             ) : null}
           </div>
-          ) : (
-            <div className="esm-row" key={i}>
-              <input
-                id={`esm-line-${i}`}
-                name={`esm-line-${i}`}
-                className="esm-input esm-input-line"
-                type="text"
-                value={lineDrafts[i] ?? rowLine(row)}
-                aria-label={`${t.nameAria}, ${t.roleAria}, ${t.daysOffLabel}`}
-                placeholder={i === 0 ? "Ada | cook | Sat, Sun" : "Ben | server | —"}
-                onChange={(e) => setRowLine(i, e.target.value)}
-                onBlur={() => clearLineDraft(i)}
-              />
-            </div>
-          )
-        )}
+        ))}
       </div>
+      ) : null}
 
-      {/* Advanced options stay folded: caps, rate and the paste-as-text box. */}
+      {/* Advanced options stay folded: caps, rate, pattern and list actions. */}
       <details className="esm-more">
         <summary>{t.optionsOpen}</summary>
         <div className="esm-more-grid">
@@ -577,23 +562,16 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
           </button>
         </div>
         {atLimit ? <p className="esm-note">{t.freeRowsNote}</p> : null}
-        <label className="esm-field" htmlFor="esmstaff">
-          <span className="esm-field-label">{t.staffLabel}</span>
-          <textarea
-            id="esmstaff"
-            name="esmstaff"
-            className="esm-textarea"
-            data-tool-input="esmstaff"
-            rows={5}
-            value={paste}
-            onChange={(e) => onPasteChange(e.target.value)}
-          />
-        </label>
-        <p className="esm-hint">{t.toolHint}</p>
-        {pasteIssues.length > 0 ? (
-          <p className="esm-error">
-            {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
-          </p>
+        {enableAvailability ? (
+          <>
+            {pasteField}
+            <p className="esm-hint">{t.toolHint}</p>
+            {pasteIssues.length > 0 ? (
+              <p className="esm-error">
+                {formatMessage(t.errorLine, { line: "1", problem: pasteIssues[0] })}
+              </p>
+            ) : null}
+          </>
         ) : null}
       </details>
       {pasteIssues.length > 0 ? (
@@ -690,12 +668,12 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
         ) : null}
 
         {hasRun ? (
-        <details className="esm-hours-fold">
-          <summary>
-            {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
-            {t.colOvertime}: {totalOvertime}h
-          </summary>
-          <div className="esm-scroll">
+        <>
+        <p className="esm-hours-heading">
+          {t.hoursHeading} — {t.totalLabel}: {totalHours}h · ${totalCost.toFixed(2)} ·{" "}
+          {t.colOvertime}: {totalOvertime}h
+        </p>
+        <div className="esm-scroll">
             <table className="esm-hours">
             <thead>
               <tr>
@@ -730,8 +708,8 @@ export default function ScheduleTool({ strings: t, initialStaff, presets, enable
               </tr>
             </tfoot>
           </table>
-          </div>
-        </details>
+        </div>
+        </>
         ) : null}
 
         <p className="esm-checks">
