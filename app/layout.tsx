@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { AnalyticsTags } from "@/components/AnalyticsTags";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <AnalyticsTags />
+      <SiteEvents />
       {children}
     </>
   );

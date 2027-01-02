@@ -42,7 +42,10 @@ export function attemptId(): string {
 /** The site's consent control calls this once the visitor agrees (measurement mode "session"). */
 export function allowMeasurement(allowed = true): void {
   const w = win();
-  if (!w || measurementMode !== "session" || w.__shipsiteConsent === allowed) return;
+  if (!w || measurementMode === "none" || w.__shipsiteConsent === allowed) return;
+  // Aggregate mode counts anonymously without prior opt-in; only an explicit
+  // withdrawal (and a later re-grant of it) toggles its in-memory flag.
+  if (measurementMode !== "session" && allowed !== false && w.__shipsiteConsent === undefined) return;
   w.__shipsiteConsent = allowed;
   delete w.__shipsitePricingVisible;
   pending.clear();
@@ -86,6 +89,7 @@ export function automated(nav: any = win()?.navigator): boolean {
 /** Anonymous counts and linking a visit to an order have separate permissions. */
 export function mayReport(): boolean {
   if (measurementMode === "none" || privacySignal()) return false;
+  if (win()?.__shipsiteConsent === false) return false;
   if (measurementMode === "session") return win()?.__shipsiteConsent === true;
   return true;
 }
@@ -253,7 +257,7 @@ function watchOwnReports(): void {
     w.setTimeout(() => { if (press === current) press = undefined; }, 0);
   }, true);
   w.addEventListener?.("pagehide", () => { for (const send of pending) send(); });
-  if (measurementMode === "session") w.addEventListener?.("shipsite:analytics-consent", (event: CustomEvent) => allowMeasurement(event.detail === true));
+  w.addEventListener?.("shipsite:analytics-consent", (event: CustomEvent) => allowMeasurement(event.detail === true));
   try {
     const send = w.fetch;
     if (typeof send === "function") w.fetch = (...args: any[]) => {
