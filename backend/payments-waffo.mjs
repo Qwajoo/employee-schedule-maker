@@ -435,7 +435,7 @@ export async function handleWaffoCheckout(request, env) {
       provider: "waffo",
       order_id: await digestOrderId(orderId),
       tier,
-    });
+    }, { probe: request.headers.get("x-shipsite-probe") === "1" });
   } catch (error) {
     console.error("checkout-started-event-failed:", error?.message ?? error);
   }
